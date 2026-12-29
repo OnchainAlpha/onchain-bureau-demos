@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Split a caption into editable text slides for an Instagram carousel preview. Set the word budget, pick a color theme and page through the story."
+    />
+    <title>Instagram carousel maker | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/instagram-carousel-maker/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #ffc09c;
+      }
+      article .row {
+        margin-top: 16px;
+      }
+      #slide {
+        max-width: 275px;
+        aspect-ratio: 4/5;
+        padding: 20px;
+        margin: auto;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      #slide.peach {
+        background: #ffcaac;
+        color: #412624;
+      }
+      #slide.moss {
+        background: #c9e6ac;
+        color: #173b2c;
+      }
+      #slide.ink {
+        background: #242247;
+        color: #ede4ff;
+      }
+      #slide .row,
+      #tail {
+        margin: 0;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font: 11px var(--mono);
+      }
+      #slide h2 {
+        font:
+          29px/1.12 Georgia,
+          serif;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      #slide h2.compact {
+        font-size: 21px;
+      }
+      #position {
+        font: 14px var(--mono);
+      }
+      @media (max-width: 455px) {
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .nav button {
+          padding: 7px;
+        }
+        .nav {
+          gap: 4px;
+        }
+        #slide h2 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Carousel preview / Demo</span>
+      </header>
+      <h1>Shape one post into <em>a carousel.</em></h1>
+      <p class="lead">
+        Split a caption into editable text slides for an Instagram carousel preview. Set the word
+        budget, pick a color theme and page through the story.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Slide theme" class="choice">
+          <button id="peach">Peach</button><button id="moss">Moss</button
+          ><button id="ink">Ink</button>
+        </div>
+        <label
+          >Words per slide <input id="budget" type="range" min="5" max="25" value="15" /><output
+            id="count"
+            for="budget"
+          ></output
+        ></label>
+      </div>
+      <div class="grid">
+        <article>
+          <label for="draft" class="label">Source post</label
+          ><textarea id="draft" rows="9" maxlength="1600" autocomplete="off"></textarea>
+          <p>
+            Use a blank line for a deliberate slide break. Edit the source to update all slides.
+          </p>
+          <div class="row">
+            <button id="restore">Reset sample</button><span class="tag" id="total"></span>
+          </div>
+        </article>
+        <article>
+          <div id="slide" class="peach">
+            <div class="row"><span>Studio notes</span><span id="index"></span></div>
+            <h2 id="story"></h2>
+            <span id="tail"></span>
+          </div>
+          <div class="row nav">
+            <button id="back">← Back</button><span id="position"></span
+            ><button id="next">Next →</button>
+          </div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This independent Wirebrain preview uses a fictional studio story. It creates local text
+        layouts only. No account connects and no carousel is published.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20instagram-carousel-maker"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const sample =
+        "Three small changes that made our studio easier to work in.\n\nWe moved the paper beside the press and saved a trip across the room.\n\nWe hung tools where we use them and labeled the empty spaces.\n\nWe left one shelf empty for tomorrow’s work.";
+      let index = 0,
+        theme = "peach";
+      function render() {
+        const budget = Number(get("budget").value),
+          slides = splitSlides(get("draft").value, budget);
+        index = Math.max(0, Math.min(index, slides.length - 1));
+        const text = slides[index] || "Add a few words to start.";
+        for (const id of ["peach", "moss", "ink"])
+          get(id).setAttribute("aria-pressed", String(theme === id));
+        get("slide").className = theme;
+        get("count").value = budget;
+        get("story").textContent = text;
+        get("story").className = text.length > 90 ? "compact" : "";
+        get("index").textContent = slides.length ? String(index + 1).padStart(2, "0") : "—";
+        get("tail").textContent = !slides.length
+          ? "Preview"
+          : index === slides.length - 1
+            ? "End of story"
+            : "Read on →";
+        get("total").textContent = slides.length + (slides.length === 1 ? " slide" : " slides");
+        get("position").textContent = (slides.length ? index + 1 : 0) + " / " + slides.length;
+        get("back").disabled = index === 0;
+        get("next").disabled = index + 1 >= slides.length;
+        get("result").textContent = slides.length
+          ? "Slide " +
+            (index + 1) +
+            " of " +
+            slides.length +
+            " · " +
+            text.split(" ").length +
+            (text.includes(" ") ? " words · " : " word · ") +
+            theme +
+            " theme."
+          : "Enter a caption to build your slides.";
+      }
+      for (const id of ["peach", "moss", "ink"])
+        get(id).onclick = () => {
+          theme = id;
+          render();
+        };
+      get("draft").oninput = get("budget").oninput = () => {
+        index = 0;
+        render();
+      };
+      get("next").onclick = () => {
+        index++;
+        render();
+      };
+      get("back").onclick = () => {
+        index--;
+        render();
+      };
+      get("restore").onclick = () => {
+        index = 0;
+        theme = "peach";
+        get("budget").value = 15;
+        get("draft").value = sample;
+        render();
+      };
+      get("restore").onclick();
+    </script>
+  </body>
+</html>

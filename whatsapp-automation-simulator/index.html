@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Trace a fictional WhatsApp support request through business hours, human handoff and opt-out rules. Test routing offline without connecting a phone."
+    />
+    <title>WhatsApp Automation Simulator for Support Routing | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/whatsapp-automation-simulator/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #8de7bf;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      textarea {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 14px;
+        white-space: pre-wrap;
+        margin-top: 5px;
+      }
+      .step strong {
+        font-weight: 500;
+        line-height: 1.35;
+        font-size: 17px;
+      }
+      .step .tag {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .warn {
+        color: var(--warm);
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .bubble {
+        background: #214039;
+        border-radius: 14px 14px 14px 3px;
+        padding: 14px 17px;
+        margin: 12px 0;
+        white-space: pre-wrap;
+        color: #f2f6f5;
+      }
+      .bubble.visitor {
+        background: var(--bg);
+        border-radius: 14px 14px 3px 14px;
+        margin-left: 28px;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      .row h2 {
+        margin-bottom: 0;
+      }
+      article .row:first-child {
+        margin-bottom: 16px;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+      #hour {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Support / Simulation</span>
+      </header>
+      <h1>Which <em>support queue</em> fits?</h1>
+      <p class="lead">
+        Route a fictional WhatsApp inquiry to a workshop team. Change the arrival time, request a
+        human or stop contact to see which rule wins.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Incoming request</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label class="field"
+            >Question<select id="topic">
+              <option value="access">Workshop access</option>
+              <option value="booking">Change a booking</option>
+              <option value="billing">Duplicate charge</option>
+            </select></label
+          >
+          <label class="field"
+            >Arrival day<select id="day">
+              <option value="0">Monday</option>
+              <option value="1">Tuesday</option>
+              <option value="2">Wednesday</option>
+              <option value="3">Thursday</option>
+              <option value="4">Friday</option>
+              <option value="5">Saturday</option>
+              <option value="6">Sunday</option>
+            </select></label
+          >
+          <div class="row">
+            <label for="hour">Studio clock</label><output id="time" for="hour"></output>
+          </div>
+          <input id="hour" type="range" min="0" max="23" />
+          <button id="late">Friday after hours</button>
+          <label class="check"><input type="checkbox" id="human" />Person requested</label>
+          <label class="check"><input type="checkbox" id="optOut" />Contact opted out</label>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Routing preview</h2>
+            <span class="tag">Mon–Fri · 09–17</span>
+          </div>
+          <p id="question" class="bubble visitor"></p>
+          <div class="step">
+            <span class="tag">01 · Contact status</span><strong id="contact"></strong>
+          </div>
+          <div class="step">
+            <span class="tag">02 · Studio hours</span><strong id="hours"></strong>
+          </div>
+          <div class="step">
+            <span class="tag">03 · Suggested desk</span><strong id="queue"></strong>
+            <p id="reason"></p>
+          </div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The studio has no holiday or time-zone adjustments. The timeline previews an internal review
+        only. No queue, appointment or reply is created. Independent Wirebrain simulation with
+        fictional data. No accounts, external connections or messages sent.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20whatsapp-automation-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function render() {
+        const settings = {
+          day: Number(get("day").value),
+          hour: Number(get("hour").value),
+          topic: get("topic").value,
+          human: get("human").checked,
+          optOut: get("optOut").checked,
+        };
+        const route = routeSupport(settings);
+        get("time").value = String(settings.hour).padStart(2, "0") + ":00";
+        put(
+          "question",
+          settings.optOut
+            ? "Please stop contacting me."
+            : {
+                access: "Where is the workshop entrance?",
+                booking: "Can I switch workshop dates?",
+                billing: "Why was I charged twice?",
+              }[settings.topic] + (settings.human ? " I’d like to speak with a person." : ""),
+        );
+        put("contact", settings.optOut ? "Opted out" : "Inbound question only");
+        put("hours", route.open ? "Open" : "Closed");
+        put("queue", route.queue || "No assignment");
+        put("reason", route.reason);
+        put(
+          "result",
+          route.queue
+            ? route.queue + " · Next manual review · " + route.next + "."
+            : "Opted out. No follow-up or assignment.",
+        );
+      }
+      function reset() {
+        get("topic").value = "access";
+        get("day").value = "4";
+        get("hour").value = 16;
+        get("human").checked = get("optOut").checked = false;
+        render();
+      }
+      for (const id of ["day", "hour", "topic", "human", "optOut"]) get(id).oninput = render;
+      get("late").onclick = () => {
+        get("day").value = "4";
+        get("hour").value = 18;
+        render();
+      };
+      get("reset").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

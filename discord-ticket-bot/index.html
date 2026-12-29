@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Work through a fictional workshop support queue. Filter by category, claim a question for a desk, resolve it and reopen it for another review."
+    />
+    <title>Discord ticket bot simulator with categories and ownership | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/discord-ticket-bot/" />
+    <style>
+      body {
+        --accent: #a9e3be;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      .actions {
+        margin: 14px 0;
+      }
+      .actions button {
+        background: var(--bg);
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      .cardline {
+        border-left: 2px solid var(--accent);
+        padding: 10px 12px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+        margin: 12px 0;
+      }
+      .math {
+        overflow-wrap: anywhere;
+      }
+      #tickets button {
+        display: block;
+        width: 100%;
+        margin-bottom: 8px;
+        text-align: left;
+      }
+      #tickets small {
+        font-size: 14px;
+        display: block;
+        margin-top: 3px;
+        color: inherit;
+      }
+      #historyList {
+        margin-top: 8px;
+      }
+      #historyList p {
+        font-size: 14px;
+        padding: 4px 0;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Discord / Simulation</span>
+      </header>
+      <h1>Who owns <em>the next ticket?</em></h1>
+      <p class="lead">
+        Work through a fictional workshop support queue. Filter by category, claim a question for a
+        desk, resolve it and reopen it for another review.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label
+          >Category<select id="category">
+            <option>All</option>
+            <option>Venue</option>
+            <option>Materials</option>
+            <option>Schedule</option>
+          </select></label
+        >
+        <label
+          >Acting desk<select id="desk">
+            <option>Maple</option>
+            <option>Cedar</option>
+          </select></label
+        ><button id="reset">Reset queue</button>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Ticket queue</h2>
+            <span class="tag" id="counts"></span>
+          </div>
+          <div id="tickets"></div>
+        </article>
+        <article>
+          <h2 id="heading">Ticket detail</h2>
+          <div class="cardline" id="question"></div>
+          <div class="actions">
+            <button id="claim">Claim</button><button id="resolve">Resolve</button
+            ><button id="reopen">Reopen</button>
+          </div>
+          <p id="permission"></p>
+          <p class="math">Recent transitions</p>
+          <div id="historyList"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline simulation keeps a fictional queue in memory. Desk selection models ownership
+        only. No account is authenticated, no real ticket changes and no reply leaves the page.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20discord-ticket-bot"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      let tickets = queue(),
+        selected = 101;
+      function draw() {
+        const category = get("category").value,
+          desk = get("desk").value;
+        const visible = tickets.filter((t) => category === "All" || t.category === category);
+        if (!visible.some((t) => t.id === selected)) selected = visible[0].id;
+        const ticket = tickets.find((t) => t.id === selected);
+        get("tickets").replaceChildren();
+        show(
+          "counts",
+          visible.filter((t) => t.status === "Open").length + " open / " + visible.length,
+        );
+        for (const item of visible) {
+          const button = document.createElement("button");
+          button.setAttribute("aria-pressed", item.id === selected);
+          button.textContent = "#" + item.id + " · " + item.category;
+          const status = document.createElement("small");
+          status.textContent = item.status + " · " + (item.owner ?? "Unassigned");
+          button.append(status);
+          button.onclick = () => {
+            selected = item.id;
+            draw();
+          };
+          get("tickets").append(button);
+        }
+        show("heading", "#" + ticket.id + " · " + ticket.category);
+        show("question", ticket.question);
+        get("claim").disabled = ticket.status !== "Open";
+        get("resolve").disabled = ticket.status !== "Claimed" || ticket.owner !== desk;
+        get("reopen").disabled = ticket.status !== "Resolved";
+        show(
+          "permission",
+          ticket.status === "Open"
+            ? "Either desk can claim this ticket."
+            : ticket.status === "Claimed"
+              ? "Only " + ticket.owner + " can resolve this ticket."
+              : "Reopening returns the ticket to the unassigned queue.",
+        );
+        get("historyList").replaceChildren();
+        for (const entry of ticket.history.slice(-4).reverse()) {
+          const p = document.createElement("p");
+          p.textContent = entry;
+          get("historyList").append(p);
+        }
+        show(
+          "result",
+          "Ticket #" +
+            ticket.id +
+            " · " +
+            ticket.status +
+            " · " +
+            (ticket.owner ?? "Unassigned") +
+            ". Acting desk · " +
+            desk +
+            ".",
+        );
+      }
+      for (const action of ["claim", "resolve", "reopen"])
+        get(action).onclick = () => {
+          tickets = tickets.map((t) =>
+            t.id === selected ? transition(t, action, get("desk").value) : t,
+          );
+          draw();
+        };
+      get("desk").onchange = get("category").onchange = draw;
+      get("reset").onclick = () => {
+        tickets = queue();
+        selected = 101;
+        get("category").value = "All";
+        get("desk").value = "Maple";
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Walk through a fictional Facebook Messenger conversation. Choose a pickup window, check shop hours or switch to a human handoff and review the exact draft."
+    />
+    <title>Facebook Messenger bot simulator | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/facebook-messenger-bot/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #aabfff;
+      }
+      article h2 {
+        margin-bottom: 5px;
+      }
+      #chat {
+        margin: 18px 0;
+      }
+      #chat p {
+        color: #eaf1fa;
+        max-width: 89%;
+        width: fit-content;
+        padding: 11px 15px;
+        border-radius: 17px;
+        margin: 9px 0;
+        background: #263743;
+      }
+      #chat p.shopper {
+        background: #324e8f;
+        margin-left: auto;
+      }
+      #choices,
+      #trail {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        align-items: center;
+      }
+      #trail {
+        margin: 13px 0 18px;
+        font: 14px var(--mono);
+        color: var(--accent);
+      }
+      #choices button {
+        font-size: 15px;
+      }
+      #hint {
+        font-size: 14px;
+      }
+      #stop {
+        color: var(--warm);
+      }
+      @media (max-width: 440px) {
+        .controls button {
+          font-size: 14px;
+          padding: 8px;
+        }
+        #chat p {
+          max-width: 96%;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Pickup conversation / Demo</span>
+      </header>
+      <h1>Help a shopper <em>plan a pickup.</em></h1>
+      <p class="lead">
+        Walk through a fictional Facebook Messenger conversation. Choose a pickup window, check shop
+        hours or switch to a human handoff and review the exact draft.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <button id="restart">Restart example</button><button id="back">Back one step</button
+        ><button id="stop">Stop conversation</button>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Paper Finch</h2>
+            <span class="tag">Shop simulation</span>
+          </div>
+          <div id="chat"></div>
+          <div id="choices" role="group" aria-label="Shopper choices"></div>
+        </article>
+        <article>
+          <h2>Conversation path</h2>
+          <div id="trail"></div>
+          <div class="step">
+            <label for="draft">Exact shop reply for review</label
+            ><textarea rows="4" id="draft" maxlength="400" autocomplete="off"></textarea>
+            <label><input id="review" type="checkbox" />I reviewed this wording</label>
+          </div>
+          <p id="hint"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Independent Wirebrain simulation with a fictional shop. No Messenger account connects. The
+        demo sends no messages, makes no reservations and saves no customer details.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20facebook-messenger-bot"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      let historySteps = [];
+      let current;
+      function status() {
+        const enabled = Boolean(current.draft && get("draft").value.trim());
+        get("review").disabled = !enabled;
+        const messages = {
+          home: "Choose a shopper question to begin.",
+          pickup: "Choose a pickup window to continue.",
+          hours: "Shop hours shown. Continue to pickup or handoff.",
+          early: "Morning pickup preview. No reservation was made.",
+          late: "Afternoon pickup preview. No reservation was made.",
+          help: "Human handoff preview. No request was sent.",
+          stop: "Opt-out selected. This simulated conversation has stopped.",
+        };
+        get("result").textContent =
+          messages[current.state] + (get("review").checked ? " Wording reviewed locally." : "");
+        get("hint").textContent =
+          current.state === "stop"
+            ? "Start a fresh fictional example to explore another branch."
+            : "Edits apply to this draft only. Choosing another branch resets the draft and review mark.";
+      }
+      function choose(id) {
+        historySteps.push(id);
+        render();
+      }
+      function render() {
+        current = pickupConversation(historySteps);
+        const stopped = current.state === "stop";
+        get("back").disabled = stopped || !historySteps.length;
+        get("stop").disabled = stopped;
+        get("chat").replaceChildren();
+        for (const turn of current.chat.slice(-4)) {
+          const bubble = element("p", turn.text, turn.role);
+          bubble.setAttribute(
+            "aria-label",
+            (turn.role === "shop" ? "Shop preview. " : "Shopper. ") + turn.text,
+          );
+          get("chat").append(bubble);
+        }
+        get("choices").replaceChildren();
+        for (const option of current.choices) {
+          const btn = element("button", option.label);
+          btn.id = option.id;
+          btn.onclick = () => choose(option.id);
+          get("choices").append(btn);
+        }
+        get("trail").textContent = current.trail.join(" → ");
+        get("draft").value = current.draft;
+        get("draft").disabled = stopped;
+        get("review").checked = false;
+        status();
+      }
+      get("draft").oninput = () => {
+        get("review").checked = false;
+        status();
+      };
+      get("review").onchange = status;
+      get("back").onclick = () => {
+        if (current.state !== "stop") {
+          historySteps.pop();
+          render();
+        }
+      };
+      get("stop").onclick = () => choose("stop");
+      get("restart").onclick = () => {
+        historySteps = [];
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

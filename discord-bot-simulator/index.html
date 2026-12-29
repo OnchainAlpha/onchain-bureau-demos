@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Try three fictional slash commands for a workshop club. Inspect the arguments, preview the reply and see how a missing or invalid value changes the result."
+    />
+    <title>Discord bot simulator for slash commands and argument checks | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/discord-bot-simulator/" />
+    <style>
+      body {
+        --accent: #a7bdff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row,
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      .actions {
+        margin: 14px 0;
+      }
+      .actions button {
+        background: var(--bg);
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      .cardline {
+        border-left: 2px solid var(--accent);
+        padding: 10px 12px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+        margin: 12px 0;
+      }
+      .math {
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Discord / Simulation</span>
+      </header>
+      <h1>Which command <em>handles this?</em></h1>
+      <p class="lead">
+        Try three fictional slash commands for a workshop club. Inspect the arguments, preview the
+        reply and see how a missing or invalid value changes the result.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="row">
+          <button id="teams">Split teams</button><button id="day">Find a session</button
+          ><button id="bad">Missing argument</button><button id="help">Help</button>
+        </div>
+        <span class="tag">Local preview</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Command input</h2>
+          <label for="command">Type a sample slash command</label
+          ><textarea rows="2" maxlength="160" id="command" spellcheck="false" autocomplete="off">
+/teams 17 4</textarea
+          >
+          <div class="step">
+            <strong>/teams members teams</strong>
+            <p>Divide 2–60 members among 2–8 teams.</p>
+          </div>
+          <div class="step">
+            <strong>/session day</strong>
+            <p>Look up Saturday or Sunday in the sample schedule.</p>
+          </div>
+          <div class="step">
+            <strong>/help</strong>
+            <p>List the available commands.</p>
+          </div>
+        </article>
+        <article>
+          <h2>Dispatch trace</h2>
+          <div id="trace"></div>
+          <span class="tag">Reply preview</span>
+          <div class="cardline" id="reply"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        The simulator parses a small text grammar locally. It uses fictional sessions and never runs
+        the input as code. No Discord server, bot or real member is connected.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20discord-bot-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, text, matched) {
+        const block = document.createElement("div");
+        block.className = "step";
+        const title = document.createElement("strong");
+        title.textContent = label;
+        if (matched) title.style.color = "var(--accent)";
+        const detail = document.createElement("p");
+        detail.textContent = text;
+        block.append(title, detail);
+        get(parent).append(block);
+      }
+      function draw() {
+        const result = dispatch(get("command").value);
+        get("trace").replaceChildren();
+        line("trace", "01 · Command", result.command || "Waiting for input", true);
+        line("trace", "02 · Arguments", result.args.join(" · ") || "None", false);
+        line("trace", "03 · Handler", result.handler, false);
+        show("reply", result.message);
+        show(
+          "result",
+          (result.ok
+            ? "Preview ready"
+            : result.handler === "Fallback"
+              ? "Unknown command"
+              : "Argument error") +
+            " · " +
+            result.message,
+        );
+      }
+      const examples = {
+        teams: "/teams 17 4",
+        day: "/session Sunday",
+        bad: "/teams 17",
+        help: "/help",
+      };
+      for (const [id, value] of Object.entries(examples))
+        get(id).onclick = () => {
+          get("command").value = value;
+          draw();
+        };
+      get("command").oninput = draw;
+      draw();
+    </script>
+  </body>
+</html>

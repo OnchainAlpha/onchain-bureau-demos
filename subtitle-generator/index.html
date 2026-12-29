@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subtitle generator | Wirebrain</title>
+    <meta
+      name="description"
+      content="Build SRT subtitles from timestamped text, preview active captions and detect timing conflicts. Try the independent JavaScript demo in your browser without signing in."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #75eddf;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: auto;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 14px;
+        color: var(--accent);
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      small {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .line {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .line > * {
+        min-width: 0;
+      }
+      output {
+        order: 0;
+        min-width: 0;
+      }
+      input[type="range"] {
+        padding: 0;
+        cursor: pointer;
+      }
+      textarea {
+        font: 14px/1.45 var(--mono);
+      }
+      .fill {
+        margin: 8px 0 16px;
+      }
+      .help {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #frame {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        margin-top: 16px;
+        min-height: 145px;
+        background: linear-gradient(130deg, #203b44, #3b3752);
+        padding: 16px;
+      }
+      #caption {
+        font-size: 19px;
+        background: #080e13;
+        padding: 5px 10px;
+        overflow-wrap: anywhere;
+        max-width: 100%;
+      }
+      #caption:empty {
+        display: none;
+      }
+      #preview {
+        max-height: 160px;
+        overflow: auto;
+        margin-bottom: 0;
+        font: 14px/1.45 var(--mono);
+      }
+      #time {
+        margin-bottom: 20px;
+      }
+      #download {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Video captions / Demo</span>
+      </header>
+      <h1>Turn timed notes <em>into subtitles.</em></h1>
+      <p class="lead">
+        Build an SRT subtitle file for a short video. Enter timestamps and text, scrub through the
+        captions and check for overlaps before downloading.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Timed captions</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="notes">Start–end in seconds, then caption text</label
+          ><textarea rows="6" maxlength="4000" id="notes" spellcheck="false">
+0-2.5 A blank sheet of paper.
+2.5-5 Roll on one layer of ink.
+5.2-8 Lift the corner slowly.
+8-11.4 Here is the first print.</textarea
+          >
+          <label for="time">Preview time <output id="seconds"></output></label
+          ><input id="time" type="range" min="0" max="12" step="0.1" value="3" />
+          <div class="row">
+            <button id="overlap">Try an overlap</button
+            ><a id="download" download="captions.srt" hidden>Download SRT ↓</a>
+          </div>
+        </article>
+        <article>
+          <h2>Subtitle preview</h2>
+          <div id="frame"><small>Sample frame · text only</small><span id="caption"></span></div>
+          <pre id="preview"></pre>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Use one line per caption, ordered by start time. Times accept up to three decimal places.
+        The preview shows supplied text only. It does not transcribe audio or upload video.
+        Independent Wirebrain simulation. No accounts or live actions.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20subtitle-generator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get(parent).append(row);
+      }
+      let previous;
+      get("overlap").onclick = () => {
+        get("notes").value = "0-3 First line\n2-4 Second line";
+        render();
+      };
+      function render() {
+        const link = get("download");
+        if (previous) URL.revokeObjectURL(previous);
+        link.hidden = true;
+        link.removeAttribute("href");
+        show("seconds", Number(get("time").value).toFixed(1) + " s");
+        let data;
+        try {
+          data = calculate(get("notes").value, Number(get("time").value));
+          get("time").max = Math.max(1, Math.ceil(data.duration));
+          data = calculate(get("notes").value, Number(get("time").value));
+        } catch (err) {
+          show("preview", "Waiting for valid captions.");
+          show("caption", "");
+          show("result", err.message);
+          return;
+        }
+        show("seconds", Number(get("time").value).toFixed(1) + " s");
+        show("caption", data.active);
+        show("preview", data.srt);
+        previous = URL.createObjectURL(new Blob([data.srt], { type: "text/plain;charset=utf-8" }));
+        link.href = previous;
+        link.hidden = false;
+        show(
+          "result",
+          data.count +
+            (data.count === 1 ? " cue ready · " : " cues ready · ") +
+            data.duration +
+            (data.duration === 1 ? " second. " : " seconds. ") +
+            (data.active ? "A caption is visible." : "No caption at this point."),
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        get("time").max = Math.ceil(calculate(get("notes").defaultValue).duration);
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

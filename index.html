@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try 91 browser demos for web scraping, lead generation, AI agents and Web3. Parse example listings, find emails in text and explore the JavaScript on GitHub."
+      content="Try 111 interactive demos for Instagram bots, WhatsApp automation, Discord bots, TikTok workflows, AI agents and Web3. Browse the code on GitHub."
     />
-    <title>Web scraping, lead generation, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
+    <title>Social media automation, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -92,6 +92,12 @@
         flex-wrap: wrap;
         gap: 8px;
         margin-top: 24px;
+      }
+      #more {
+        color: var(--accent);
+      }
+      .filters button[hidden] {
+        display: none;
       }
       .filters button {
         border: 1px solid var(--line);
@@ -180,23 +186,28 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>91 demos for <em>data, AI and Web3.</em></h1>
+      <h1>111 demos for <em>social media, AI and Web3.</em></h1>
       <p class="lead">
-        Turn sample listings into a table, find business emails in text or build an AI workflow.
-        These demos use fictional examples and run locally in your browser. No sign-in required.
+        Test a Discord command, try a WhatsApp support flow or review a TikTok draft. Each demo runs
+        in your browser with fictional data. No accounts or API keys required.
       </p>
       <div class="search" role="search">
         <input
           id="query"
           type="search"
           aria-label="Search demos"
-          placeholder="Search demos, e.g. email finder"
+          placeholder="Search demos, e.g. Instagram bot"
           autocomplete="off"
         />
-        <span id="count" role="status">91 demos</span>
+        <span id="count" role="status">111 demos</span>
       </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All 91</button>
+        <button data-filter="all" aria-pressed="true">All 111</button>
+        <button data-filter="ig" aria-pressed="false">Instagram &amp; Facebook</button>
+        <button data-filter="messaging" aria-pressed="false">WhatsApp &amp; Slack</button>
+        <button data-filter="community" aria-pressed="false">Discord &amp; Twitch</button>
+        <button data-filter="video" aria-pressed="false">TikTok &amp; YouTube</button>
+        <button id="more" aria-expanded="false">More categories ↓</button>
         <button data-filter="listings" aria-pressed="false">Listing scrapers</button>
         <button data-filter="contact" aria-pressed="false">Contact data</button>
         <button data-filter="extract" aria-pressed="false">Web scraping</button>
@@ -220,11 +231,436 @@
       <div class="grid gallery">
         <div
           class="repos"
+          data-category="ig"
+          data-terms="instagram bot instagram automation comment bot social media instagram bot"
+        >
+          <a href="instagram-bot-simulator/index.html" class="card">
+            <img src="instagram-bot-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Instagram</span>
+            <h2>Instagram bot simulator</h2>
+            <p>
+              Classify sample comments by keyword and preview a reply for review while respecting
+              opt-outs.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/instagram-bot-simulator"
+            aria-label="Instagram bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="messaging"
+          data-terms="whatsapp automation whatsapp bot customer support workflow automation whatsapp automation"
+        >
+          <a href="whatsapp-automation-simulator/index.html" class="card">
+            <img src="whatsapp-automation-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · WhatsApp</span>
+            <h2>WhatsApp automation simulator</h2>
+            <p>
+              Route fictional support requests by business hours and see when a person should take
+              over.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/whatsapp-automation-simulator"
+            aria-label="WhatsApp automation simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="community"
+          data-terms="discord bot discord slash commands chatbot discord bot"
+        >
+          <a href="discord-bot-simulator/index.html" class="card">
+            <img src="discord-bot-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Discord</span>
+            <h2>Discord bot simulator</h2>
+            <p>
+              Try slash commands in a mock server and see how a bot handles missing or invalid
+              arguments.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/discord-bot-simulator"
+            aria-label="Discord bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="video"
+          data-terms="tiktok automation tiktok content planning social media automation tiktok automation"
+        >
+          <a href="tiktok-automation/index.html" class="card">
+            <img loading="lazy" src="tiktok-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · TikTok</span>
+            <h2>TikTok automation planner</h2>
+            <p>
+              Check which video drafts have captions, rights clearance and current approval in a
+              simulated production queue.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/tiktok-automation"
+            aria-label="TikTok automation planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ig"
+          data-terms="instagram carousel carousel maker instagram content creation instagram carousel"
+        >
+          <a href="instagram-carousel-maker/index.html" class="card">
+            <img loading="lazy" src="instagram-carousel-maker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Instagram</span>
+            <h2>Instagram carousel maker</h2>
+            <p>
+              Turn a draft into a sequence of slides and compare themes in a local carousel preview.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/instagram-carousel-maker"
+            aria-label="Instagram carousel maker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="messaging"
+          data-terms="whatsapp chatbot whatsapp bot chatbot conversational ai whatsapp chatbot"
+        >
+          <a href="whatsapp-chatbot/index.html" class="card">
+            <img loading="lazy" src="whatsapp-chatbot/preview.png" alt="" />
+            <span class="tag">Wirebrain · WhatsApp</span>
+            <h2>WhatsApp chatbot simulator</h2>
+            <p>Test a menu-based FAQ conversation with choices, navigation and an exit path.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/whatsapp-chatbot"
+            aria-label="WhatsApp chatbot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="community"
+          data-terms="discord ticket bot ticket bot discord bot ticket system discord ticket bot"
+        >
+          <a href="discord-ticket-bot/index.html" class="card">
+            <img loading="lazy" src="discord-ticket-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Discord</span>
+            <h2>Discord ticket bot simulator</h2>
+            <p>
+              Follow support tickets through assignment, resolution and reopening in a mock
+              community.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/discord-ticket-bot"
+            aria-label="Discord ticket bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="video"
+          data-terms="tiktok live tiktok bot livestream chatbot tiktok live"
+        >
+          <a href="tiktok-live-bot/index.html" class="card">
+            <img loading="lazy" src="tiktok-live-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · TikTok</span>
+            <h2>TikTok LIVE bot simulator</h2>
+            <p>
+              Collect questions from a fictional livestream and combine repeats into a ranked host
+              queue.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/tiktok-live-bot"
+            aria-label="TikTok LIVE bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ig"
+          data-terms="hashtag generator instagram hashtags instagram content creation hashtag generator"
+        >
+          <a href="instagram-hashtag-generator/index.html" class="card">
+            <img loading="lazy" src="instagram-hashtag-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Instagram</span>
+            <h2>Instagram hashtag generator</h2>
+            <p>
+              Extract distinct hashtag suggestions from a sample caption and see how the text
+              affects the list.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/instagram-hashtag-generator"
+            aria-label="Instagram hashtag generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="messaging"
+          data-terms="whatsapp chat analyzer chat analysis whatsapp analytics whatsapp chat analyzer"
+        >
+          <a href="whatsapp-chat-analyzer/index.html" class="card">
+            <img loading="lazy" src="whatsapp-chat-analyzer/preview.png" alt="" />
+            <span class="tag">Wirebrain · WhatsApp</span>
+            <h2>WhatsApp chat analyzer</h2>
+            <p>Explore message counts and timing in a small fictional chat export.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/whatsapp-chat-analyzer"
+            aria-label="WhatsApp chat analyzer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="community"
+          data-terms="discord reaction roles reaction roles discord bot role management reaction roles"
+        >
+          <a href="discord-reaction-roles/index.html" class="card">
+            <img loading="lazy" src="discord-reaction-roles/preview.png" alt="" />
+            <span class="tag">Wirebrain · Discord</span>
+            <h2>Discord reaction roles</h2>
+            <p>Try assigning and removing fictional roles and see how conflicts are handled.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/discord-reaction-roles"
+            aria-label="Discord reaction roles source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="video"
+          data-terms="tiktok analytics tiktok video analytics audience retention tiktok analytics"
+        >
+          <a href="tiktok-analytics/index.html" class="card">
+            <img loading="lazy" src="tiktok-analytics/preview.png" alt="" />
+            <span class="tag">Wirebrain · TikTok</span>
+            <h2>TikTok analytics dashboard</h2>
+            <p>
+              Compare viewer retention at five checkpoints and identify the biggest drop in a sample
+              video.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/tiktok-analytics"
+            aria-label="TikTok analytics dashboard source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ig"
+          data-terms="instagram analytics engagement rate social media analytics instagram instagram analytics"
+        >
+          <a href="instagram-engagement-calculator/index.html" class="card">
+            <img loading="lazy" src="instagram-engagement-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Instagram</span>
+            <h2>Instagram engagement calculator</h2>
+            <p>
+              Compare engagement rates based on reach and follower count for the same example post.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/instagram-engagement-calculator"
+            aria-label="Instagram engagement calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="messaging"
+          data-terms="whatsapp business message templates whatsapp automation template engine whatsapp template"
+        >
+          <a href="whatsapp-message-template-builder/index.html" class="card">
+            <img loading="lazy" src="whatsapp-message-template-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · WhatsApp</span>
+            <h2>WhatsApp message template builder</h2>
+            <p>
+              Preview variable substitutions and flag missing information, opt-outs and review
+              needs.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/whatsapp-message-template-builder"
+            aria-label="WhatsApp message template builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="community"
+          data-terms="discord welcome bot discord bot welcome bot community management discord welcome bot"
+        >
+          <a href="discord-welcome-bot/index.html" class="card">
+            <img loading="lazy" src="discord-welcome-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Discord</span>
+            <h2>Discord welcome bot simulator</h2>
+            <p>
+              Personalize a welcome message and preview the next step after a new member accepts the
+              rules.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/discord-welcome-bot"
+            aria-label="Discord welcome bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="video"
+          data-terms="youtube automation youtube shorts video editing content automation youtube automation"
+        >
+          <a href="youtube-automation/index.html" class="card">
+            <img loading="lazy" src="youtube-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · YouTube</span>
+            <h2>YouTube automation planner</h2>
+            <p>
+              Turn timestamped highlights into a proposed YouTube Shorts edit list with a time
+              budget.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/youtube-automation"
+            aria-label="YouTube automation planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ig"
+          data-terms="facebook messenger bot messenger bot facebook messenger chatbot facebook messenger bot"
+        >
+          <a href="facebook-messenger-bot/index.html" class="card">
+            <img loading="lazy" src="facebook-messenger-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Messenger</span>
+            <h2>Facebook Messenger bot simulator</h2>
+            <p>
+              Explore a branching pickup conversation for a fictional shop and test the available
+              choices.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/facebook-messenger-bot"
+            aria-label="Facebook Messenger bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="messaging"
+          data-terms="slack bot slack standup bot team productivity slack bot"
+        >
+          <a href="slack-bot-simulator/index.html" class="card">
+            <img loading="lazy" src="slack-bot-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Slack</span>
+            <h2>Slack bot simulator</h2>
+            <p>
+              Build a standup digest from fictional team updates and highlight reported blockers.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/slack-bot-simulator"
+            aria-label="Slack bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="community"
+          data-terms="twitch chat bot twitch bot twitch livestream twitch chat bot"
+        >
+          <a href="twitch-chat-bot/index.html" class="card">
+            <img loading="lazy" src="twitch-chat-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Twitch</span>
+            <h2>Twitch chat bot simulator</h2>
+            <p>Replay stream commands and see how per-viewer cooldowns affect bot responses.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/twitch-chat-bot"
+            aria-label="Twitch chat bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="video"
+          data-terms="subtitle generator srt subtitles video tools subtitle generator"
+        >
+          <a href="subtitle-generator/index.html" class="card">
+            <img loading="lazy" src="subtitle-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Video tools</span>
+            <h2>Subtitle generator</h2>
+            <p>
+              Build SRT subtitles from timestamped text, preview active captions and detect timing
+              conflicts.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/subtitle-generator"
+            aria-label="Subtitle generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
           data-category="listings"
           data-terms="linkedin scraper linkedin data extraction web scraping linkedin scraper"
         >
           <a href="linkedin-scraper-demo/index.html" class="card">
-            <img src="linkedin-scraper-demo/preview.png" alt="" />
+            <img loading="lazy" src="linkedin-scraper-demo/preview.png" alt="" />
             <span class="tag">Wirebrain · Listing scrapers</span>
             <h2>LinkedIn scraper demo</h2>
             <p>
@@ -246,7 +682,7 @@
           data-terms="google maps scraper google maps local business web scraping google maps scraper"
         >
           <a href="google-maps-scraper-demo/index.html" class="card">
-            <img src="google-maps-scraper-demo/preview.png" alt="" />
+            <img loading="lazy" src="google-maps-scraper-demo/preview.png" alt="" />
             <span class="tag">Wirebrain · Listing scrapers</span>
             <h2>Google Maps scraper demo</h2>
             <p>
@@ -268,7 +704,7 @@
           data-terms="email finder email extractor lead generation text processing email finder"
         >
           <a href="email-finder/index.html" class="card">
-            <img src="email-finder/preview.png" alt="" />
+            <img loading="lazy" src="email-finder/preview.png" alt="" />
             <span class="tag">Wirebrain · Contact data</span>
             <h2>Email finder</h2>
             <p>
@@ -2088,6 +2524,19 @@
       </div>
       <script>
         const buttons = document.querySelectorAll("[data-filter]");
+        const more = document.getElementById("more");
+        const others = Array.from(buttons).slice(5);
+        function showCategories() {
+          const expanded = more.getAttribute("aria-expanded") === "true";
+          more.textContent = expanded ? "Fewer categories ↑" : "More categories ↓";
+          for (const tab of others)
+            tab.hidden = !expanded && tab.getAttribute("aria-pressed") !== "true";
+        }
+        more.addEventListener("click", () => {
+          more.setAttribute("aria-expanded", String(more.getAttribute("aria-expanded") !== "true"));
+          showCategories();
+        });
+        showCategories();
         const cards = Array.from(document.querySelectorAll("[data-category]"));
         const search = document.getElementById("query");
         const count = document.getElementById("count");
@@ -2118,6 +2567,7 @@
             filter = button.dataset.filter;
             for (const other of buttons)
               other.setAttribute("aria-pressed", String(other === button));
+            showCategories();
             update();
           });
         }

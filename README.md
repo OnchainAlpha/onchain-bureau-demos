@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) · [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) · [Email finder](https://onchainalpha.github.io/email-finder/) · [Web scraping playground](https://onchainalpha.github.io/web-scraping-playground/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) · [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) · [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) · [TikTok automation planner](https://onchainalpha.github.io/tiktok-automation/)
 
-Try 91 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 111 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) | [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) | [Email finder](https://onchainalpha.github.io/email-finder/) |
+| [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) | [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) | [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) |
 | --- | --- | --- |
-| [![LinkedIn scraper demo](./linkedin-scraper-demo/preview.png)](https://onchainalpha.github.io/linkedin-scraper-demo/) | [![Google Maps scraper demo](./google-maps-scraper-demo/preview.png)](https://onchainalpha.github.io/google-maps-scraper-demo/) | [![Email finder](./email-finder/preview.png)](https://onchainalpha.github.io/email-finder/) |
+| [![Instagram bot simulator](./instagram-bot-simulator/preview.png)](https://onchainalpha.github.io/instagram-bot-simulator/) | [![WhatsApp automation simulator](./whatsapp-automation-simulator/preview.png)](https://onchainalpha.github.io/whatsapp-automation-simulator/) | [![Discord bot simulator](./discord-bot-simulator/preview.png)](https://onchainalpha.github.io/discord-bot-simulator/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) | Classify sample comments by keyword and preview a reply for review while respecting opt-outs. | [GitHub](https://github.com/OnchainAlpha/instagram-bot-simulator) |
+| [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) | Route fictional support requests by business hours and see when a person should take over. | [GitHub](https://github.com/OnchainAlpha/whatsapp-automation-simulator) |
+| [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) | Try slash commands in a mock server and see how a bot handles missing or invalid arguments. | [GitHub](https://github.com/OnchainAlpha/discord-bot-simulator) |
+| [TikTok automation planner](https://onchainalpha.github.io/tiktok-automation/) | Check which video drafts have captions, rights clearance and current approval in a simulated production queue. | [GitHub](https://github.com/OnchainAlpha/tiktok-automation) |
+| [Instagram carousel maker](https://onchainalpha.github.io/instagram-carousel-maker/) | Turn a draft into a sequence of slides and compare themes in a local carousel preview. | [GitHub](https://github.com/OnchainAlpha/instagram-carousel-maker) |
+| [WhatsApp chatbot simulator](https://onchainalpha.github.io/whatsapp-chatbot/) | Test a menu-based FAQ conversation with choices, navigation and an exit path. | [GitHub](https://github.com/OnchainAlpha/whatsapp-chatbot) |
+| [Discord ticket bot simulator](https://onchainalpha.github.io/discord-ticket-bot/) | Follow support tickets through assignment, resolution and reopening in a mock community. | [GitHub](https://github.com/OnchainAlpha/discord-ticket-bot) |
+| [TikTok LIVE bot simulator](https://onchainalpha.github.io/tiktok-live-bot/) | Collect questions from a fictional livestream and combine repeats into a ranked host queue. | [GitHub](https://github.com/OnchainAlpha/tiktok-live-bot) |
+| [Instagram hashtag generator](https://onchainalpha.github.io/instagram-hashtag-generator/) | Extract distinct hashtag suggestions from a sample caption and see how the text affects the list. | [GitHub](https://github.com/OnchainAlpha/instagram-hashtag-generator) |
+| [WhatsApp chat analyzer](https://onchainalpha.github.io/whatsapp-chat-analyzer/) | Explore message counts and timing in a small fictional chat export. | [GitHub](https://github.com/OnchainAlpha/whatsapp-chat-analyzer) |
+| [Discord reaction roles](https://onchainalpha.github.io/discord-reaction-roles/) | Try assigning and removing fictional roles and see how conflicts are handled. | [GitHub](https://github.com/OnchainAlpha/discord-reaction-roles) |
+| [TikTok analytics dashboard](https://onchainalpha.github.io/tiktok-analytics/) | Compare viewer retention at five checkpoints and identify the biggest drop in a sample video. | [GitHub](https://github.com/OnchainAlpha/tiktok-analytics) |
+| [Instagram engagement calculator](https://onchainalpha.github.io/instagram-engagement-calculator/) | Compare engagement rates based on reach and follower count for the same example post. | [GitHub](https://github.com/OnchainAlpha/instagram-engagement-calculator) |
+| [WhatsApp message template builder](https://onchainalpha.github.io/whatsapp-message-template-builder/) | Preview variable substitutions and flag missing information, opt-outs and review needs. | [GitHub](https://github.com/OnchainAlpha/whatsapp-message-template-builder) |
+| [Discord welcome bot simulator](https://onchainalpha.github.io/discord-welcome-bot/) | Personalize a welcome message and preview the next step after a new member accepts the rules. | [GitHub](https://github.com/OnchainAlpha/discord-welcome-bot) |
+| [YouTube automation planner](https://onchainalpha.github.io/youtube-automation/) | Turn timestamped highlights into a proposed YouTube Shorts edit list with a time budget. | [GitHub](https://github.com/OnchainAlpha/youtube-automation) |
+| [Facebook Messenger bot simulator](https://onchainalpha.github.io/facebook-messenger-bot/) | Explore a branching pickup conversation for a fictional shop and test the available choices. | [GitHub](https://github.com/OnchainAlpha/facebook-messenger-bot) |
+| [Slack bot simulator](https://onchainalpha.github.io/slack-bot-simulator/) | Build a standup digest from fictional team updates and highlight reported blockers. | [GitHub](https://github.com/OnchainAlpha/slack-bot-simulator) |
+| [Twitch chat bot simulator](https://onchainalpha.github.io/twitch-chat-bot/) | Replay stream commands and see how per-viewer cooldowns affect bot responses. | [GitHub](https://github.com/OnchainAlpha/twitch-chat-bot) |
+| [Subtitle generator](https://onchainalpha.github.io/subtitle-generator/) | Build SRT subtitles from timestamped text, preview active captions and detect timing conflicts. | [GitHub](https://github.com/OnchainAlpha/subtitle-generator) |
 | [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) | Extract company names, sectors and team sizes from fictional LinkedIn-style cards and preview the table. | [GitHub](https://github.com/OnchainAlpha/linkedin-scraper-demo) |
 | [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) | Parse sample local business listings, filter by rating and compare review counts without opening a map. | [GitHub](https://github.com/OnchainAlpha/google-maps-scraper-demo) |
 | [Email finder](https://onchainalpha.github.io/email-finder/) | Find business inboxes already present in sample text and filter the results by organization. | [GitHub](https://github.com/OnchainAlpha/email-finder) |
@@ -108,7 +128,7 @@ Try 91 interactive JavaScript demos without signing up or downloading anything. 
 
 ## Run the examples offline
 
-[Download all 91 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 111 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare Instagram engagement by reach and by followers. Edit the same set of interactions and see how changing the denominator affects each rate."
+    />
+    <title>Instagram engagement rate calculator | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/instagram-engagement-calculator/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #9ee6ee;
+      }
+      .metric {
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+      }
+      .metric .number {
+        font-size: clamp(30px, 3vw, 40px);
+        color: var(--accent);
+      }
+      .metric:last-child {
+        --accent: #ffc58c;
+      }
+      .metric .bar {
+        margin: 8px 0;
+      }
+      #inputs label {
+        margin: 8px 0;
+        justify-content: space-between;
+      }
+      input[type="number"] {
+        width: 128px;
+      }
+      @media (max-width: 405px) {
+        #inputs label {
+          font-size: 14px;
+        }
+        input[type="number"] {
+          width: 105px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Engagement preview / Demo</span>
+      </header>
+      <h1>One post. <em>Two engagement rates.</em></h1>
+      <p class="lead">
+        Compare Instagram engagement by reach and by followers. Edit the same set of interactions
+        and see how changing the denominator affects each rate.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Sample posts" class="choice">
+          <button id="sample">Photo post</button><button id="resetExample">Video post</button>
+        </div>
+        <label><input id="include" type="checkbox" checked />Include saves and shares</label>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Post metrics</h2>
+          <div id="inputs"></div>
+        </article>
+        <article>
+          <h2 id="sum">Interactions</h2>
+          <div id="rates"></div>
+          <p id="gap" class="math"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        These are illustrative formulas and fictional counts. The calculator works offline and reads
+        no Instagram accounts or analytics.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a
+          href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20instagram-engagement-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const examples = {
+        sample: [160, 20, 40, 20, 3000, 6000],
+        resetExample: [140, 20, 30, 10, 5000, 10000],
+      };
+      const inputs = ["Likes", "Comments", "Saves", "Shares", "Accounts reached", "Followers"].map(
+        (label, i) => {
+          const field = element("label", label),
+            input = element("input");
+          input.type = "number";
+          input.min = 0;
+          input.max = 1000000000;
+          input.id = "metric" + i;
+          input.oninput = render;
+          field.append(input);
+          get("inputs").append(field);
+          return input;
+        },
+      );
+      const rate = (n) =>
+        n === null
+          ? "N/A"
+          : n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+      function render() {
+        const counts = inputs.map((field) => (field.value === "" ? NaN : Number(field.value)));
+        const include = get("include").checked;
+        inputs[2].disabled = inputs[3].disabled = !include;
+        for (const [id, preset] of Object.entries(examples))
+          get(id).setAttribute("aria-pressed", String(preset.every((v, i) => v === counts[i])));
+        if (!include) counts[2] = counts[3] = 0;
+        get("rates").replaceChildren();
+        get("gap").textContent = "";
+        try {
+          const report = engagement(counts, include);
+          const total = report.total.toLocaleString("en-US");
+          get("sum").textContent = total + " interactions";
+          const max = Math.max(1, report.byReach ?? 0, report.byFollowers ?? 0);
+          for (const [name, value, base] of [
+            ["reach", report.byReach, counts[4]],
+            ["followers", report.byFollowers, counts[5]],
+          ]) {
+            const line = element("div", "", "metric"),
+              bar = element("div", "", "bar"),
+              fill = element("b");
+            fill.style.width = ((value ?? 0) / max) * 100 + "%";
+            bar.append(fill);
+            line.append(
+              element("span", "By " + name, "label"),
+              element("div", rate(value), "number"),
+              bar,
+              element(
+                "p",
+                base
+                  ? total + " ÷ " + base.toLocaleString("en-US") + " × 100"
+                  : "A positive denominator is required.",
+              ),
+            );
+            get("rates").append(line);
+          }
+          get("gap").textContent =
+            counts[4] && counts[5]
+              ? Math.abs(report.byReach - report.byFollowers).toFixed(2) +
+                " percentage points apart"
+              : "Enter both audience sizes to compare.";
+          get("result").textContent =
+            rate(report.byReach) +
+            " by reach · " +
+            rate(report.byFollowers) +
+            " by followers. Both use " +
+            total +
+            " interactions.";
+        } catch (error) {
+          get("sum").textContent = "Check the inputs";
+          get("result").textContent = error.message;
+        }
+      }
+      function selectExample(id) {
+        inputs.forEach((field, i) => (field.value = examples[id][i]));
+        get("include").checked = true;
+        render();
+      }
+      for (const id of Object.keys(examples)) get(id).onclick = () => selectExample(id);
+      get("include").onchange = render;
+      selectExample("sample");
+    </script>
+  </body>
+</html>

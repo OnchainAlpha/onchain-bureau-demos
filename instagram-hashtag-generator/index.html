@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn caption words into a unique Instagram hashtag shortlist. Compare frequency with first appearance and see exactly why each tag qualifies."
+    />
+    <title>Instagram hashtag generator | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/instagram-hashtag-generator/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #b4edc4;
+      }
+      .step {
+        margin-top: 20px;
+      }
+      #chart {
+        margin-bottom: 20px;
+      }
+      .line {
+        display: grid;
+        grid-template-columns: 42% 1fr auto;
+        gap: 12px;
+        align-items: center;
+        font-size: 15px;
+        margin-top: 8px;
+      }
+      .line .bar {
+        margin: 0;
+        height: 8px;
+      }
+      .line span:last-child {
+        font: 14px var(--mono);
+        color: var(--subtle);
+      }
+      #output {
+        color: var(--accent);
+      }
+      @media (max-width: 440px) {
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .choice button {
+          padding: 7px;
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Caption topics / Demo</span>
+      </header>
+      <h1>Find the topics in <em>your caption.</em></h1>
+      <p class="lead">
+        Turn caption words into a unique Instagram hashtag shortlist. Compare frequency with first
+        appearance and see exactly why each tag qualifies.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Sort topics" class="choice">
+          <button id="popular">Most frequent</button><button id="first">First appearance</button>
+        </div>
+        <label
+          >Tag limit <input type="range" min="1" max="10" id="limit" value="6" /><output
+            id="count"
+            for="limit"
+          ></output
+        ></label>
+      </div>
+      <div class="grid">
+        <article>
+          <label for="caption" class="label">Fictional caption</label
+          ><textarea rows="6" id="caption" maxlength="1800" autocomplete="off"></textarea>
+          <div class="row">
+            <button id="sample">Reset caption</button><span class="tag" id="stats"></span>
+          </div>
+          <div class="step">
+            <p>
+              Four or more letters per word. Ignore links, mentions and common filler words. Combine
+              repeated words regardless of case.
+            </p>
+          </div>
+        </article>
+        <article>
+          <h2>Topic frequency</h2>
+          <div id="chart"></div>
+          <label class="label" for="output">Suggested tags</label
+          ><textarea id="output" rows="3" readonly></textarea>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This independent Wirebrain tool uses only the text on this page. Suggestions do not measure
+        platform trends or predict reach. No Instagram account is connected.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20instagram-hashtag-generator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const example =
+        "Studio notes from pottery class. This week we mixed clay, tested glazes and shaped clay bowls. More pottery, more clay, more experiments.";
+      let order = "popular";
+      function render() {
+        const limit = Number(get("limit").value);
+        const report = captionTags(get("caption").value, limit, order);
+        for (const id of ["popular", "first"])
+          get(id).setAttribute("aria-pressed", String(order === id));
+        get("count").value = limit;
+        get("stats").textContent = report.unique + " topics";
+        get("output").value = report.tags.map((row) => row.tag).join(" ");
+        get("chart").replaceChildren();
+        const max = Math.max(1, ...report.tags.map((row) => row.count));
+        for (const item of report.tags) {
+          const row = element("div", "", "line"),
+            bar = element("div", "", "bar"),
+            fill = element("b");
+          fill.style.width = (item.count / max) * 100 + "%";
+          bar.append(fill);
+          row.append(element("span", item.tag), bar, element("span", item.count + "×"));
+          get("chart").append(row);
+        }
+        const n = report.tags.length;
+        get("result").textContent = n
+          ? n +
+            (n === 1 ? " unique tag" : " unique tags") +
+            " shown from " +
+            report.unique +
+            " qualifying topics."
+          : "Add a topic with at least four letters.";
+      }
+      for (const id of ["popular", "first"])
+        get(id).onclick = () => {
+          order = id;
+          render();
+        };
+      get("limit").oninput = get("caption").oninput = render;
+      get("sample").onclick = () => {
+        get("caption").value = example;
+        order = "popular";
+        get("limit").value = 6;
+        render();
+      };
+      get("sample").onclick();
+    </script>
+  </body>
+</html>
