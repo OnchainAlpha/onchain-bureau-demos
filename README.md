@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) · [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) · [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) · [AI agent memory](https://onchainalpha.github.io/ai-agent-memory/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) · [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) · [Email finder](https://onchainalpha.github.io/email-finder/) · [Web scraping playground](https://onchainalpha.github.io/web-scraping-playground/)
 
-Try 71 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 91 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) | [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) | [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) |
+| [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) | [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) | [Email finder](https://onchainalpha.github.io/email-finder/) |
 | --- | --- | --- |
-| [![OpenClaw skills builder](./openclaw-skills-builder/preview.png)](https://onchainalpha.github.io/openclaw-skills-builder/) | [![MCP server playground](./mcp-server-playground/preview.png)](https://onchainalpha.github.io/mcp-server-playground/) | [![n8n workflow builder](./n8n-workflow-builder/preview.png)](https://onchainalpha.github.io/n8n-workflow-builder/) |
+| [![LinkedIn scraper demo](./linkedin-scraper-demo/preview.png)](https://onchainalpha.github.io/linkedin-scraper-demo/) | [![Google Maps scraper demo](./google-maps-scraper-demo/preview.png)](https://onchainalpha.github.io/google-maps-scraper-demo/) | [![Email finder](./email-finder/preview.png)](https://onchainalpha.github.io/email-finder/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [LinkedIn scraper demo](https://onchainalpha.github.io/linkedin-scraper-demo/) | Extract company names, sectors and team sizes from fictional LinkedIn-style cards and preview the table. | [GitHub](https://github.com/OnchainAlpha/linkedin-scraper-demo) |
+| [Google Maps scraper demo](https://onchainalpha.github.io/google-maps-scraper-demo/) | Parse sample local business listings, filter by rating and compare review counts without opening a map. | [GitHub](https://github.com/OnchainAlpha/google-maps-scraper-demo) |
+| [Email finder](https://onchainalpha.github.io/email-finder/) | Find business inboxes already present in sample text and filter the results by organization. | [GitHub](https://github.com/OnchainAlpha/email-finder) |
+| [Web scraping playground](https://onchainalpha.github.io/web-scraping-playground/) | Try CSS selectors against a local product catalog and inspect the fields they extract. | [GitHub](https://github.com/OnchainAlpha/web-scraping-playground) |
+| [Lead enrichment tool](https://onchainalpha.github.io/lead-enrichment-tool/) | Match a domain against a fictional company directory and see which rows still need review. | [GitHub](https://github.com/OnchainAlpha/lead-enrichment-tool) |
+| [Job scraper demo](https://onchainalpha.github.io/job-scraper-demo/) | Extract titles, work arrangements and salary ranges from fictional job postings and shortlist matching roles. | [GitHub](https://github.com/OnchainAlpha/job-scraper-demo) |
+| [Email verifier](https://onchainalpha.github.io/email-verifier/) | Check address syntax locally and see what needs correcting before an import. | [GitHub](https://github.com/OnchainAlpha/email-verifier) |
+| [HTML table to CSV](https://onchainalpha.github.io/html-table-to-csv/) | Select columns from a local HTML table and preview how quotes and commas are escaped in CSV. | [GitHub](https://github.com/OnchainAlpha/html-table-to-csv) |
+| [Ideal customer profile builder](https://onchainalpha.github.io/ideal-customer-profile-builder/) | Define a target market and see which fictional companies match by industry, size and region. | [GitHub](https://github.com/OnchainAlpha/ideal-customer-profile-builder) |
+| [Product scraper demo](https://onchainalpha.github.io/product-scraper-demo/) | Extract product names, SKUs and prices from sample store cards and identify incomplete listings. | [GitHub](https://github.com/OnchainAlpha/product-scraper-demo) |
+| [Phone number extractor](https://onchainalpha.github.io/phone-number-extractor/) | Spot phone numbers in fictional directory text and compare original and normalized formats. | [GitHub](https://github.com/OnchainAlpha/phone-number-extractor) |
+| [JSON-LD extractor](https://onchainalpha.github.io/json-ld-extractor/) | Inspect structured data in an editable JSON-LD sample and pull out useful fields. | [GitHub](https://github.com/OnchainAlpha/json-ld-extractor) |
+| [CSV data cleaner](https://onchainalpha.github.io/csv-data-cleaner/) | Clean whitespace and blank records in sample CSV data while preserving quoted cells. | [GitHub](https://github.com/OnchainAlpha/csv-data-cleaner) |
+| [Review scraper demo](https://onchainalpha.github.io/review-scraper-demo/) | Extract ratings, dates and feedback from sample reviews and compare averages by month. | [GitHub](https://github.com/OnchainAlpha/review-scraper-demo) |
+| [Contact form parser](https://onchainalpha.github.io/contact-form-parser/) | Turn a sample form submission into review fields and check whether contact permission is explicit. | [GitHub](https://github.com/OnchainAlpha/contact-form-parser) |
+| [Web scraper pagination](https://onchainalpha.github.io/web-scraper-pagination/) | Replay a multi-page extraction and identify overlapping results before counting unique records. | [GitHub](https://github.com/OnchainAlpha/web-scraper-pagination) |
+| [Company name matcher](https://onchainalpha.github.io/company-name-matcher/) | Compare business names with differences in punctuation and legal suffixes before reviewing a match. | [GitHub](https://github.com/OnchainAlpha/company-name-matcher) |
+| [Email domain extractor](https://onchainalpha.github.io/email-domain-extractor/) | Group sample addresses by domain and see which organizations appear more than once. | [GitHub](https://github.com/OnchainAlpha/email-domain-extractor) |
+| [Price tracker demo](https://onchainalpha.github.io/price-tracker-demo/) | Compare sample product prices across pack sizes and inspect changes in unit cost. | [GitHub](https://github.com/OnchainAlpha/price-tracker-demo) |
+| [Duplicate lead finder](https://onchainalpha.github.io/duplicate-lead-finder/) | Compare company names and cities to flag possible duplicate records for human review. | [GitHub](https://github.com/OnchainAlpha/duplicate-lead-finder) |
 | [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) | Create a SKILL.md draft with a name, description and instructions, then preview and copy the Markdown. | [GitHub](https://github.com/OnchainAlpha/openclaw-skills-builder) |
 | [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) | Inspect a local tools/list response and simulate a tools/call request with sample inputs. | [GitHub](https://github.com/OnchainAlpha/mcp-server-playground) |
 | [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) | Route sample records through a trigger and filter, then inspect each branch of the workflow. | [GitHub](https://github.com/OnchainAlpha/n8n-workflow-builder) |
@@ -88,7 +108,7 @@ Try 71 interactive JavaScript demos without signing up or downloading anything. 
 
 ## Run the examples offline
 
-[Download all 71 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 91 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Choose a sector, company size and region for an ideal customer profile. See which fictional teams match every rule and which miss by just one."
+    />
+    <title>Ideal customer profile builder with company filters | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/ideal-customer-profile-builder/" />
+    <style>
+      body {
+        --accent: #c7b1ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      .field select {
+        width: 55%;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 18px 0;
+      }
+      .step {
+        padding: 10px 0;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Data tools / Demo</span>
+      </header>
+      <h1>Which companies <em>fit the brief?</em></h1>
+      <p class="lead">
+        Choose a sector, company size and region for an ideal customer profile. See which fictional
+        teams match every rule and which miss by just one.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+
+      <div class="grid">
+        <article>
+          <h2>Ideal customer profile</h2>
+          <div class="field">
+            <label for="sector">Sector</label
+            ><select id="sector">
+              <option>Software</option>
+              <option>Logistics</option>
+              <option>Design</option>
+              <option>Any</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="size">Employees</label
+            ><select id="size">
+              <option value="small">1–24</option>
+              <option value="medium" selected>25–99</option>
+              <option value="large">100 or more</option>
+              <option value="Any">Any</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="region">Region</label
+            ><select id="region">
+              <option>Europe</option>
+              <option>Asia</option>
+              <option>Americas</option>
+              <option>Any</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button id="widen">Any region</button><button id="reset">Reset</button>
+          </div>
+          <p class="math" id="relax"></p>
+        </article>
+        <article>
+          <h2>Matching companies</h2>
+          <div class="row">
+            <span id="count" class="number"></span><span class="tag">All selected rules</span>
+          </div>
+          <div class="bar"><b id="meter"></b></div>
+          <div id="matches"></div>
+          <details>
+            <summary id="outside">Review nonmatches</summary>
+            <div id="reasons"></div>
+          </details>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline exercise applies explicit filters to eight fictional companies. Counts describe
+        only this sample. No customer accounts, external data sources or enrichment services are
+        connected.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a
+          href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20ideal-customer-profile-builder"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function row(parent, label, text, matched) {
+        const block = document.createElement("div");
+        block.className = "step";
+        const title = document.createElement("strong");
+        title.textContent = label;
+        if (matched) title.style.color = "var(--accent)";
+        const detail = document.createElement("p");
+        detail.textContent = text;
+        block.append(title, detail);
+        get(parent).append(block);
+      }
+      const describe = (item) =>
+        item.industry + " · " + item.employees + " employees · " + item.area;
+      function draw() {
+        const criteria = {
+          sector: get("sector").value,
+          size: get("size").value,
+          region: get("region").value,
+        };
+        const { matches, outside } = profile(criteria);
+        show("count", matches.length + " / " + companies.length);
+        get("meter").style.width = (100 * matches.length) / companies.length + "%";
+        get("matches").replaceChildren();
+        get("reasons").replaceChildren();
+        for (const item of matches) row("matches", item.name, describe(item), true);
+        if (!matches.length)
+          show("matches", "No exact match. Open the list below to inspect the missed rules.");
+        for (const item of outside)
+          row(
+            "reasons",
+            item.name + " · missed " + item.missed.join(" and "),
+            describe(item),
+            false,
+          );
+        const near = outside.filter((r) => r.missed.length === 1).length;
+        show("outside", "Review nonmatches (" + outside.length + ")");
+        show("relax", "One rule away · " + near + " of " + companies.length);
+        show(
+          "result",
+          matches.length +
+            " of " +
+            companies.length +
+            " companies match. " +
+            near +
+            " miss exactly one rule.",
+        );
+      }
+      for (const id of ["sector", "size", "region"]) get(id).onchange = draw;
+      get("widen").onclick = () => {
+        get("region").value = "Any";
+        draw();
+      };
+      get("reset").onclick = () => {
+        get("region").value = "Europe";
+        get("sector").value = "Software";
+        get("size").value = "medium";
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

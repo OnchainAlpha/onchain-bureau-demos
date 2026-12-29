@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Extract business inboxes already present in pasted text. Filter by exact organization domain, group duplicate mentions and inspect source lines locally in Wirebrain."
+    />
+    <title>Business Email Finder for Listed Team Inboxes | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/email-finder/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      textarea {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 12px 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 14px;
+        white-space: pre-wrap;
+        margin-top: 5px;
+      }
+      .step strong {
+        font-weight: 500;
+        line-height: 1.35;
+        font-size: 17px;
+      }
+      .step .tag {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .step.warn .tag {
+        color: var(--warm);
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .step .bar {
+        height: 7px;
+        margin-top: 9px;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      .row h2 {
+        margin-bottom: 0;
+      }
+      .row + #rows {
+        margin-top: 16px;
+      }
+      #rows {
+        max-height: 460px;
+        overflow: auto;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Listed inboxes / Demo</span>
+      </header>
+      <h1>Find the <em>listed inboxes</em></h1>
+      <p class="lead">
+        Turn a fictional event handout into a short list of team inboxes. Choose an organization to
+        see where each address appeared and how often.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Event handout</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label class="field"
+            >Source text<textarea id="source" rows="9" maxlength="16000" spellcheck="false">
+Lumen Works · workshop calendar
+RSVP: events@lumen.example
+Media kit: press@lumen.example
+
+Sola Studio · partner desk
+Partnerships: partners@sola.example
+
+Questions? Write to events@lumen.example.</textarea
+            >
+          </label>
+          <label class="field">Organization domain<select id="domain"></select></label>
+          <div class="toolbar">
+            <button id="lumen">Lumen Works</button><button id="all">Show all</button>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Listed addresses</h2>
+            <span class="tag" id="count"></span>
+          </div>
+          <div id="rows"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Only recognized team addresses already printed in the text appear. The demo never looks up
+        people, generates candidates or checks inboxes. Fictional examples only. This local tool
+        never sends or saves your input.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20email-finder"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function showRow(label, title, body, warn = false, share = null) {
+        const row = document.createElement("section");
+        row.className = warn ? "step warn" : "step";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const detail = document.createElement("p");
+        detail.textContent = body;
+        row.append(tag, heading, detail);
+        if (share !== null) {
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          bar.setAttribute("aria-hidden", "true");
+          const fill = document.createElement("b");
+          fill.style.width = share * 100 + "%";
+          bar.append(fill);
+          row.append(bar);
+        }
+        get("rows").append(row);
+      }
+      const source = get("source");
+      const domain = get("domain");
+      function render() {
+        const all = findInboxes(source.value);
+        const selection = domain.value;
+        const domains = new Set(all.map((row) => row.domain));
+        domain.replaceChildren(new Option("All organizations", ""));
+        for (const name of domains) domain.add(new Option(name, name));
+        domain.value = domains.has(selection) ? selection : "";
+        get("lumen").disabled = !domains.has("lumen.example");
+        const entries = all.filter((row) => !domain.value || row.domain === domain.value);
+        const total = entries.reduce((sum, row) => sum + row.mentions, 0);
+        get("rows").replaceChildren();
+        for (const entry of entries)
+          showRow(
+            entry.mentions === 1 ? "One mention" : entry.mentions + " mentions",
+            entry.address,
+            "Source " + (entry.lines.length === 1 ? "line " : "lines ") + entry.lines.join(", "),
+          );
+        if (!entries.length)
+          showRow(
+            "No matches",
+            "No listed team inboxes",
+            "Try a role such as events, press or support.",
+          );
+        put("count", entries.length + " unique");
+        put(
+          "result",
+          "Listed inboxes · " +
+            entries.length +
+            " unique across " +
+            total +
+            (total === 1 ? " mention." : " mentions.") +
+            (domain.value ? " Filtered to " + domain.value + "." : ""),
+        );
+      }
+      source.oninput = domain.oninput = render;
+      get("lumen").onclick = () => {
+        domain.value = "lumen.example";
+        render();
+      };
+      get("all").onclick = () => {
+        domain.value = "";
+        render();
+      };
+      get("reset").onclick = () => {
+        source.value = source.defaultValue;
+        domain.value = "";
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

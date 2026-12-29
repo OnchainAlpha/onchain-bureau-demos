@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Maps scraper demo | Wirebrain</title>
+    <meta
+      name="description"
+      content="Parse sample local business listings, filter by rating and compare review counts without opening a map. Try the independent JavaScript demo in your browser without signing in."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #8acaff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: auto;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 14px;
+        color: var(--accent);
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      small {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .line {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .line strong {
+        font: 14px var(--mono);
+      }
+      textarea {
+        font: 14px/1.45 var(--mono);
+      }
+      .empty {
+        margin: 18px 0;
+      }
+      .save {
+        margin-top: 16px;
+        justify-content: space-between;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .save a {
+        font-size: 14px;
+        color: var(--accent);
+      }
+      #rows {
+        max-height: 420px;
+        overflow: auto;
+      }
+      #rows p:first-child {
+        border-top: none;
+      }
+      #issues {
+        font-size: 14px;
+        margin-top: 12px;
+        color: var(--warm);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      .bar {
+        height: 6px;
+        margin: 0 0 12px;
+      }
+      .line {
+        padding-bottom: 4px;
+      }
+      #rows small {
+        display: block;
+        color: var(--subtle);
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Local search / Demo</span>
+      </header>
+      <h1>Compare <em>local listings.</em></h1>
+      <p class="lead">
+        Explore the extraction step of a Google Maps scraper with fictional business listings.
+        Compare ratings with review volume, then export a shortlist as JSON.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Listing text</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="source">Sample results · Blank line between listings</label
+          ><textarea rows="9" maxlength="16000" id="source" spellcheck="false">
+Tin Roof Bakery
+Bakery · North Hill
+4.8 (31 reviews)
+
+Birch & Bean
+Cafe · West Quay
+4.6 (210 reviews)
+
+Sunrise Pantry
+Bakery · North Hill
+4.9 (7 reviews)
+
+Tidehouse
+Cafe · East Bank
+4.2 (86 reviews)</textarea
+          ><label for="rating">Minimum rating</label
+          ><select id="rating">
+            <option value="4.5">4.5 stars</option>
+            <option value="0">All ratings</option>
+            <option value="4.8">4.8 stars</option></select
+          ><label for="reviews">At least 25 reviews<input type="checkbox" id="reviews" /></label>
+        </article>
+        <article>
+          <h2>Business shortlist</h2>
+          <div id="volume" class="big"></div>
+          <small>Sorted by review count · Bars show relative volume</small>
+          <div id="rows"></div>
+          <p id="issues"></p>
+          <div class="save">
+            <small>Fictional examples · Local only</small
+            ><a id="download" download="google-maps-scraper-demo.json" hidden>Download JSON ↓</a>
+          </div>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Each listing has a name, category and area, then a rating with a review count in
+        parentheses. The bars scale to the largest count in the filtered list. This Wirebrain demo
+        reads only the text here. No live requests.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20google-maps-scraper-demo"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get(parent).append(row);
+      }
+      let previousUrl;
+      function present(data) {
+        const rows = get("rows");
+        rows.replaceChildren();
+        const link = get("download");
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+        link.hidden = data.rows.length === 0;
+        if (data.rows.length) {
+          previousUrl = URL.createObjectURL(
+            new Blob([JSON.stringify(data.rows, null, 2)], { type: "application/json" }),
+          );
+          link.href = previousUrl;
+        } else {
+          link.removeAttribute("href");
+          const p = document.createElement("p");
+          p.className = "empty";
+          p.textContent = "No matching rows. Change the filter or reset the sample.";
+          rows.append(p);
+        }
+        show(
+          "issues",
+          data.invalid.length
+            ? "Check the format of " +
+                data.invalid.map((i) => "record " + i).join(", ") +
+                ". These records were skipped."
+            : "",
+        );
+      }
+
+      function render() {
+        const data = calculate(
+          get("source").value,
+          Number(get("rating").value),
+          get("reviews").checked ? 25 : 0,
+        );
+        present(data);
+        show("volume", data.reviews.toLocaleString("en-US") + " reviews");
+        for (const item of data.rows) {
+          line("rows", item.name, item.rating.toFixed(1) + " ★ · " + item.reviews);
+          const caption = document.createElement("small"),
+            bar = document.createElement("div"),
+            fill = document.createElement("b");
+          caption.textContent = item.category + " · " + item.district;
+          bar.className = "bar";
+          fill.style.width = (100 * item.reviews) / data.rows[0].reviews + "%";
+          bar.append(fill);
+          get("rows").append(caption, bar);
+        }
+        show(
+          "result",
+          data.rows.length +
+            (data.rows.length === 1 ? " listing matches. " : " listings match. ") +
+            (data.rows.length
+              ? "Most reviews among matches · " +
+                data.rows[0].name +
+                " (" +
+                data.rows[0].reviews +
+                ")."
+              : "Try lowering a threshold."),
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

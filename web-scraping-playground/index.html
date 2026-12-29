@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Practice extracting product names and prices from a tiny HTML catalog. Compare CSS selectors, filter unavailable products and spot missing fields."
+    />
+    <title>Web scraping playground | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/web-scraping-playground/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #8ee8d7;
+      }
+      .row h2 {
+        margin-bottom: 0;
+      }
+      #source pre {
+        font-size: 13px;
+        line-height: 1.35;
+        border-left: 3px solid var(--line);
+        padding: 8px 10px;
+        color: var(--subtle);
+      }
+      #source pre.hit {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      #selectors {
+        margin-bottom: 18px;
+      }
+      #reason {
+        font-size: 14px;
+        margin-top: 18px;
+      }
+      #rows strong {
+        font-family: var(--mono);
+        color: var(--accent);
+      }
+      #rows strong.missing {
+        color: var(--warm);
+      }
+      @media (max-width: 440px) {
+        .choice button {
+          padding: 7px;
+          font-size: 14px;
+        }
+        #source pre {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">CSS selectors / Demo</span>
+      </header>
+      <h1>Pick a selector. <em>See what matches.</em></h1>
+      <p class="lead">
+        Practice extracting product names and prices from a tiny HTML catalog. Compare CSS
+        selectors, filter unavailable products and spot missing fields.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Product selector" class="choice">
+          <button id="all">All products</button><button id="stock">In stock</button
+          ><button id="sale">On sale</button>
+        </div>
+        <label
+          >Price field
+          <select id="field">
+            <option value=".price">.price</option>
+            <option value=".old">.old</option>
+            <option value=".cost">.cost</option>
+          </select></label
+        >
+      </div>
+      <template id="catalog">
+        <div class="product stock sale">
+          <b class="name">Fog mug</b><s class="old">$24</s><span class="price">$18</span>
+        </div>
+        <div class="product"><b class="name">Rain cup</b><span class="price">$15</span></div>
+        <div class="product stock"><b class="name">Sky bowl</b><span class="price">$32</span></div>
+      </template>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Catalog HTML</h2>
+            <span class="tag">Fixed sample</span>
+          </div>
+          <div id="source"></div>
+        </article>
+        <article>
+          <h2>Extracted fields</h2>
+          <pre id="selectors"></pre>
+          <div id="rows"></div>
+          <p id="reason"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The catalog is fictional and bundled with the demo. This exercise reads no external sites
+        and accepts no URLs or custom HTML.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20web-scraping-playground"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const catalog = get("catalog").content;
+      let group = "all";
+      function render() {
+        const { plan, cards, records, missing } = extractCatalog(
+          catalog,
+          group,
+          get("field").value,
+        );
+        for (const id of ["all", "stock", "sale"])
+          get(id).setAttribute("aria-pressed", String(group === id));
+        get("source").replaceChildren();
+        for (const card of catalog.children) {
+          const code = card.outerHTML.replace(/>\s*</g, ">\n<").replace(/\n\s+/g, "\n");
+          get("source").append(element("pre", code, cards.includes(card) ? "hit" : ""));
+        }
+        get("selectors").textContent =
+          "Product   " + plan.card + "\nName      " + plan.name + "\nPrice     " + plan.price;
+        get("rows").replaceChildren();
+        for (const record of records) {
+          const line = element("div", "", "step row");
+          line.append(
+            element("span", record.name),
+            element("strong", record.price ?? "Missing", record.price ? "" : "missing"),
+          );
+          get("rows").append(line);
+        }
+        get("reason").textContent =
+          plan.price === ".price"
+            ? "Each product has a current price."
+            : plan.price === ".old"
+              ? "Only Fog mug has an earlier price."
+              : "This catalog has no .cost elements.";
+        get("result").textContent =
+          records.length +
+          (records.length === 1 ? " product matched. " : " products matched. ") +
+          (records.length - missing) +
+          " of " +
+          records.length +
+          " prices found.";
+      }
+      for (const id of ["all", "stock", "sale"])
+        get(id).onclick = () => {
+          group = id;
+          render();
+        };
+      get("field").onchange = render;
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Clean a small CSV in the browser. Inspect how blank records, quoted commas, escaped quotes and spaces inside cells affect the final table."
+    />
+    <title>CSV data cleaner for quoted fields and blank rows | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/csv-data-cleaner/" />
+    <style>
+      body {
+        --accent: #a9e3be;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      article label {
+        margin: 8px 0;
+        flex-wrap: nowrap;
+      }
+      article input {
+        flex-shrink: 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+      td,
+      th {
+        padding: 9px 5px;
+        text-align: left;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+        vertical-align: top;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      th {
+        color: var(--accent);
+      }
+      #warning {
+        margin-top: 12px;
+        color: var(--warm);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Data tools / Demo</span>
+      </header>
+      <h1>Trim the spaces. <em>Keep the commas.</em></h1>
+      <p class="lead">
+        Clean a small CSV in the browser. Inspect how blank records, quoted commas, escaped quotes
+        and spaces inside cells affect the final table.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="row">
+          <button id="quoted">Try multiline cells</button
+          ><button id="broken">Try broken quotes</button><button id="reset">Reset</button>
+        </div>
+        <span class="tag">Preview only</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Raw CSV</h2>
+          <label for="csv">Comma-separated sample, including header</label
+          ><textarea
+            rows="8"
+            id="csv"
+            maxlength="1600"
+            spellcheck="false"
+            autocomplete="off"
+          ></textarea>
+          <label><input id="collapse" type="checkbox" checked />Collapse repeated spaces</label>
+          <label><input id="remove" type="checkbox" checked />Remove empty records</label>
+        </article>
+        <article>
+          <h2>Cleaned preview</h2>
+          <div id="preview"></div>
+          <p class="math" id="stats"></p>
+          <p id="warning"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline preview expects a header and consistent column counts. Quoted line breaks stay
+        inside their cells. Formula-like text is displayed literally and flagged. Nothing runs,
+        uploads or exports.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20csv-data-cleaner"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      const initial =
+        'Company, Sector, City\n"  Reedloom, Studio  ",  Design ,  Lime   Bay\n , ,\nFrostTide, Logistics, East   Hill\nCopperfinch,"Art ""Lab""", Oak  Cove';
+      function draw() {
+        get("preview").replaceChildren();
+        show("stats", "");
+        show("warning", "");
+        let run;
+        try {
+          run = clean(get("csv").value, {
+            collapse: get("collapse").checked,
+            remove: get("remove").checked,
+          });
+        } catch (error) {
+          show("warning", error.message);
+          show("result", "Check the CSV. " + error.message);
+          return;
+        }
+        if (!run.rows.length) {
+          show("result", "Enter a header and sample rows.");
+          return;
+        }
+        const table = document.createElement("table");
+        table.setAttribute("aria-label", "Cleaned rows");
+        for (const [i, row] of run.rows.entries()) {
+          const tr = table.insertRow();
+          for (const cell of row) {
+            const td = document.createElement(i ? "td" : "th");
+            if (!i) td.scope = "col";
+            td.textContent = cell || "—";
+            tr.append(td);
+          }
+        }
+        get("preview").append(table);
+        show(
+          "stats",
+          run.changed +
+            (run.changed === 1 ? " field" : " fields") +
+            " cleaned · " +
+            run.dropped +
+            (run.dropped === 1 ? " blank record" : " blank records") +
+            " removed",
+        );
+        if (run.flagged)
+          show(
+            "warning",
+            run.flagged +
+              " formula-like fields shown as plain text. Review before using in a spreadsheet.",
+          );
+        show(
+          "result",
+          run.rows.length -
+            1 +
+            (run.rows.length === 2 ? " data row and " : " data rows and ") +
+            run.rows[0].length +
+            (run.rows[0].length === 1 ? " column" : " columns") +
+            " remain. The first record supplies the headings.",
+        );
+      }
+      get("csv").oninput = get("remove").onchange = get("collapse").onchange = draw;
+      get("quoted").onclick = () => {
+        get("csv").value =
+          'Company,Notes\n"Reedloom, Studio","First line\nSecond line"\nCopperfinch,"A ""quoted"" label"';
+        draw();
+      };
+      get("broken").onclick = () => {
+        get("csv").value = 'Company,Notes\nReedloom,"Missing closing quote';
+        draw();
+      };
+      get("reset").onclick = () => {
+        get("csv").value = initial;
+        get("remove").checked = get("collapse").checked = true;
+        draw();
+      };
+      get("csv").value = initial;
+      draw();
+    </script>
+  </body>
+</html>

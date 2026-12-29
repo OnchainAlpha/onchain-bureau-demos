@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Look up fictional domains in a small company directory. Toggle a rule for the www prefix and see which rows gain a company, sector and team size."
+    />
+    <title>Lead enrichment tool with offline company lookup | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/lead-enrichment-tool/" />
+    <style>
+      body {
+        --accent: #9bdbff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #matches .step {
+        padding: 9px 0;
+      }
+      article label {
+        flex-wrap: nowrap;
+      }
+      article input[type="checkbox"] {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Data tools / Demo</span>
+      </header>
+      <h1>Which domains <em>match a company?</em></h1>
+      <p class="lead">
+        Look up fictional domains in a small company directory. Toggle a rule for the www prefix and
+        see which rows gain a company, sector and team size.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+
+      <div class="grid">
+        <article>
+          <h2>Input domains</h2>
+          <label for="domains">One .example domain per line</label
+          ><textarea id="domains" rows="5" spellcheck="false" maxlength="800" autocomplete="off">
+reedloom.example
+www.FrostTide.example
+driftpine.example
+copperfinch.example</textarea
+          >
+          <label><input id="strip" type="checkbox" checked />Ignore a leading www.</label>
+          <div class="field">
+            <button id="unmatched">Show gaps only</button><button id="reset">Reset</button>
+          </div>
+          <details>
+            <summary>Inspect the local directory</summary>
+            <div id="entries"></div>
+          </details>
+        </article>
+        <article>
+          <h2>Enrichment coverage</h2>
+          <div class="row">
+            <span id="coverage" class="number"></span><span class="tag" id="view"></span>
+          </div>
+          <div class="bar"><b id="meter"></b></div>
+          <div id="matches"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline lookup accepts only fictional .example domains. It never requests a website or
+        stores your input. Unmatched domains stay unfilled. A directory match describes a company
+        only.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20lead-enrichment-tool"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function row(parent, label, text, matched) {
+        const block = document.createElement("div");
+        block.className = "step";
+        const title = document.createElement("strong");
+        title.textContent = label;
+        if (matched) title.style.color = "var(--accent)";
+        const detail = document.createElement("p");
+        detail.textContent = text;
+        block.append(title, detail);
+        get(parent).append(block);
+      }
+      let gaps = false;
+      const describe = (item) => item.name + " · " + item.sector + " · " + item.team + " employees";
+      for (const company of directory) row("entries", company.domain, describe(company), true);
+      function draw() {
+        const { rows, matched } = enrich(get("domains").value, get("strip").checked);
+        const total = rows.length;
+        const pct = total ? Math.round((matched * 100) / total) : 0;
+        show("coverage", total ? pct + "%" : "—");
+        get("meter").style.width = pct + "%";
+        show("view", gaps ? "Gaps only" : "All rows");
+        show("unmatched", gaps ? "Show all rows" : "Show gaps only");
+        get("unmatched").setAttribute("aria-pressed", gaps);
+        get("matches").replaceChildren();
+        for (const item of rows) {
+          if (gaps && item.company) continue;
+          row(
+            "matches",
+            item.line + " · " + (item.domain ?? "Invalid entry"),
+            item.company
+              ? describe(item.company)
+              : item.status === "invalid"
+                ? "Use a plain .example domain."
+                : "No directory entry.",
+            Boolean(item.company),
+          );
+        }
+        if (!get("matches").childElementCount)
+          show("matches", total ? "No gaps to review." : "Enter a sample domain above.");
+        show(
+          "result",
+          total
+            ? matched +
+                " of " +
+                total +
+                (total === 1 ? " domain matched. " : " domains matched. ") +
+                (total - matched === 1
+                  ? "One row needs review."
+                  : total - matched + " rows need review.")
+            : "No domain rows to check.",
+        );
+      }
+      get("domains").oninput = get("strip").onchange = draw;
+      get("unmatched").onclick = () => {
+        gaps = !gaps;
+        draw();
+      };
+      get("reset").onclick = () => {
+        gaps = false;
+        get("domains").value = get("domains").defaultValue;
+        get("strip").checked = true;
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

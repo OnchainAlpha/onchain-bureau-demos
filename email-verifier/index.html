@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Check email address syntax offline. Understand extra separators, repeated dots and invalid domain labels with a field-by-field explanation and fictional examples."
+    />
+    <title>Email Verifier for Local Syntax Checks | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/email-verifier/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #83e3d3;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      textarea {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 12px 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 13px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 14px;
+        white-space: pre-wrap;
+        margin-top: 5px;
+      }
+      .step strong {
+        font-weight: 500;
+        line-height: 1.35;
+        font-size: 17px;
+      }
+      .step .tag {
+        display: block;
+        margin-bottom: 5px;
+      }
+      .step.warn .tag {
+        color: var(--warm);
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .step .bar {
+        height: 7px;
+        margin-top: 9px;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      .row h2 {
+        margin-bottom: 0;
+      }
+      .row + #rows {
+        margin-top: 16px;
+      }
+      #rows {
+        max-height: 460px;
+        overflow: auto;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Email syntax / Demo</span>
+      </header>
+      <h1>Does this <em>email syntax</em> work?</h1>
+      <p class="lead">
+        Inspect a single address one part at a time. Compare an ordinary team inbox with a misplaced
+        dot or an incomplete domain.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="grid">
+        <article>
+          <h2>One address</h2>
+          <label class="field"
+            >Email to inspect<input
+              type="text"
+              id="address"
+              spellcheck="false"
+              autocomplete="off"
+              maxlength="400"
+              value="events+may@lumen.example"
+          /></label>
+          <div class="toolbar">
+            <button id="reset">Original</button><button id="dots">Double dot</button
+            ><button id="hyphen">Bad domain</button>
+          </div>
+          <div class="step">
+            <span class="tag">Address length</span><strong id="length"></strong>
+            <div class="bar"><b id="meter"></b></div>
+          </div>
+          <p class="explain">
+            The example accepts a plus tag. It leaves whitespace and punctuation intact so you can
+            see exactly what needs review.
+          </p>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Syntax report</h2>
+            <span class="tag" id="count"></span>
+          </div>
+          <div id="rows"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This syntax-only checker uses a limited ASCII format. It performs no DNS queries, mailbox
+        probes or delivery tests. Fictional examples only. This local tool never sends or saves your
+        input.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20email-verifier"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function showRow(label, title, body, warn = false, share = null) {
+        const row = document.createElement("section");
+        row.className = warn ? "step warn" : "step";
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = label;
+        const heading = document.createElement("strong");
+        heading.textContent = title;
+        const detail = document.createElement("p");
+        detail.textContent = body;
+        row.append(tag, heading, detail);
+        if (share !== null) {
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          bar.setAttribute("aria-hidden", "true");
+          const fill = document.createElement("b");
+          fill.style.width = share * 100 + "%";
+          bar.append(fill);
+          row.append(bar);
+        }
+        get("rows").append(row);
+      }
+      const address = get("address");
+      function render() {
+        const text = address.value;
+        const report = checkEmail(text);
+        put("length", text.length + " / 254 characters");
+        get("meter").style.width = Math.min(100, (text.length * 100) / 254) + "%";
+        get("meter").style.background = text.length > 254 ? "var(--warm)" : "var(--accent)";
+        get("rows").replaceChildren();
+        put("count", report.passes ? "Pass" : "Review");
+        showRow(
+          "Structure",
+          report.structure.length ? "Check the address" : "One @ separator",
+          report.structure.join(" ") || "No whitespace detected.",
+          !!report.structure.length,
+        );
+        for (const [index, key] of ["mailbox", "domain"].entries()) {
+          const issues = report[key];
+          showRow(
+            key,
+            report.parts ? report.parts[index] || "Empty" : "Waiting",
+            !report.parts
+              ? "Enter a single @ separator."
+              : issues.join(" ") || "Matches the sample rules.",
+            !!issues.length,
+          );
+        }
+        put(
+          "result",
+          report.passes
+            ? "Syntax passes the sample rules. Mailbox existence is unknown."
+            : "Syntax check · " + report.issues.join(" "),
+        );
+      }
+      address.oninput = render;
+      get("reset").onclick = () => {
+        address.value = address.defaultValue;
+        render();
+      };
+      get("dots").onclick = () => {
+        address.value = "events..may@lumen.example";
+        render();
+      };
+      get("hyphen").onclick = () => {
+        address.value = "events@-lumen.example";
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

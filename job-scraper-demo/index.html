@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job scraper demo | Wirebrain</title>
+    <meta
+      name="description"
+      content="Extract titles, work arrangements and salary ranges from fictional job postings and shortlist matching roles. Try the independent JavaScript demo in your browser without signing in."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #c3adff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: auto;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 14px;
+        color: var(--accent);
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      small {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .line {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .line strong {
+        font: 14px var(--mono);
+      }
+      textarea {
+        font: 14px/1.45 var(--mono);
+      }
+      .empty {
+        margin: 18px 0;
+      }
+      .save {
+        margin-top: 16px;
+        justify-content: space-between;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .save a {
+        font-size: 14px;
+        color: var(--accent);
+      }
+      #rows {
+        max-height: 420px;
+        overflow: auto;
+      }
+      #rows p:first-child {
+        border-top: none;
+      }
+      #issues {
+        font-size: 14px;
+        margin-top: 12px;
+        color: var(--warm);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #floor {
+        padding: 0;
+      }
+      output {
+        order: 0;
+      }
+      .bar {
+        height: 8px;
+        margin: 6px 0 16px;
+      }
+      .line {
+        padding-bottom: 4px;
+      }
+      #rows small {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Job data / Demo</span>
+      </header>
+      <h1>Find roles <em>within range.</em></h1>
+      <p class="lead">
+        Try an offline job scraper on sample listings. Extract work arrangements and annual salary
+        ranges, then compare the guaranteed lower ends with a target.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Job postings</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="source">One role per block · USD per year</label
+          ><textarea rows="9" maxlength="16000" id="source" spellcheck="false">
+Studio Coordinator
+Juniper Desk · Hybrid
+$55,000 - $72,000
+
+Research Editor
+Field Library · Remote
+$74,000 - $96,000
+
+Design Lead
+Coast House · Onsite
+$88,000 - $114,000
+
+Copy Editor
+Salt Journal · Remote
+$62,000 - $81,000</textarea
+          ><label for="floor">Minimum lower bound <output id="pay"></output></label
+          ><input id="floor" type="range" min="0" max="120000" step="1000" value="65000" /><label
+            for="remote"
+            >Remote only<input id="remote" type="checkbox"
+          /></label>
+        </article>
+        <article>
+          <h2>Salary comparison</h2>
+          <div id="count" class="big"></div>
+          <small>Annual range in USD · Scale starts at $0</small>
+          <div id="rows"></div>
+          <p id="issues"></p>
+          <div class="save">
+            <small>Fictional examples · Local only</small
+            ><a id="download" download="job-scraper-demo.json" hidden>Download JSON ↓</a>
+          </div>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Use a title, an employer and work mode separated by ·, then two dollar amounts. The
+        supported modes are Remote, Hybrid and Onsite. Only the listed lower bound determines a
+        salary match. This Wirebrain demo reads only the text here. No live requests.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20job-scraper-demo"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get(parent).append(row);
+      }
+      let previousUrl;
+      function present(data) {
+        const rows = get("rows");
+        rows.replaceChildren();
+        const link = get("download");
+        if (previousUrl) URL.revokeObjectURL(previousUrl);
+        link.hidden = data.rows.length === 0;
+        if (data.rows.length) {
+          previousUrl = URL.createObjectURL(
+            new Blob([JSON.stringify(data.rows, null, 2)], { type: "application/json" }),
+          );
+          link.href = previousUrl;
+        } else {
+          link.removeAttribute("href");
+          const p = document.createElement("p");
+          p.className = "empty";
+          p.textContent = "No matching rows. Change the filter or reset the sample.";
+          rows.append(p);
+        }
+        show(
+          "issues",
+          data.invalid.length
+            ? "Check the format of " +
+                data.invalid.map((i) => "record " + i).join(", ") +
+                ". These records were skipped."
+            : "",
+        );
+      }
+      const money = (n) => "$" + n.toLocaleString("en-US");
+      function render() {
+        const floor = Number(get("floor").value);
+        show("pay", money(floor));
+        const data = calculate(get("source").value, floor, get("remote").checked);
+        present(data);
+        show("count", data.rows.length + (data.rows.length === 1 ? " role" : " roles"));
+        const max = Math.max(1, ...data.rows.map((r) => r.high));
+        for (const row of data.rows) {
+          line("rows", row.title, money(row.low) + " – " + money(row.high));
+          const label = document.createElement("small"),
+            bar = document.createElement("div"),
+            fill = document.createElement("b");
+          label.textContent = row.company + " · " + row.mode;
+          bar.className = "bar";
+          fill.style.marginLeft = (100 * row.low) / max + "%";
+          fill.style.width = (100 * (row.high - row.low)) / max + "%";
+          bar.append(fill);
+          get("rows").append(label, bar);
+        }
+        show(
+          "result",
+          data.rows.length +
+            (data.rows.length === 1 ? " role meets the target" : " roles meet the target") +
+            (get("remote").checked ? " for remote work." : ".") +
+            (data.rows.length ? " Highest starting salary · " + money(data.rows[0].low) + "." : ""),
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare fictional company records by organization and city. A conflicting domain or a missing location sends the records to review. Offices in different cities stay separate."
+    />
+    <title>Duplicate lead finder by company and city | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/duplicate-lead-finder/" />
+    <style>
+      body {
+        --accent: #a9e3be;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article .field {
+        flex-wrap: wrap;
+      }
+      article button,
+      .controls button {
+        font-size: 15px;
+        padding: 8px 12px;
+      }
+      article select {
+        max-width: 100%;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      article select {
+        width: 100%;
+        margin: 5px 0 12px;
+      }
+      #source .row {
+        padding: 6px 0;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      #source .row span {
+        color: var(--subtle);
+      }
+      #review {
+        color: var(--warm);
+      }
+      #totals {
+        margin-bottom: 18px;
+      }
+      #totals p {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Data tools / Demo</span>
+      </header>
+      <h1>Two records <em>or two offices?</em></h1>
+      <p class="lead">
+        Compare fictional company records by organization and city. A conflicting domain or a
+        missing location sends the records to review. Offices in different cities stay separate.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="row">
+          <button id="resolve">Use consistent details</button><button id="reset">Reset</button>
+        </div>
+        <span class="tag">8 fictional records</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Company records</h2>
+          <label for="domain">Record 4 · FrostTide domain</label
+          ><select id="domain">
+            <option value="frosttide-west.example">frosttide-west.example</option>
+            <option value="frosttide.example">frosttide.example</option>
+          </select>
+          <label for="city">Record 6 · Chalk Isle city</label
+          ><select id="city">
+            <option value="">Missing city</option>
+            <option>Lime Bay</option>
+            <option>Maple Quay</option>
+          </select>
+          <div id="source"></div>
+        </article>
+        <article>
+          <h2>Review queue</h2>
+          <div class="row" id="totals">
+            <div>
+              <div class="number" id="candidate"></div>
+              <p>Candidate groups</p>
+            </div>
+            <div>
+              <div class="number" id="review"></div>
+              <p>Ambiguous flags</p>
+            </div>
+          </div>
+          <div id="queue"></div>
+          <details>
+            <summary id="singles">Separate records</summary>
+            <div id="separate"></div>
+          </details>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline exercise flags records without changing them. Matching names and cities can
+        still describe different entities. The sample contains only fictional companies and .example
+        domains.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20duplicate-lead-finder"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function row(parent, label, text, matched) {
+        const block = document.createElement("div");
+        block.className = "step";
+        const title = document.createElement("strong");
+        title.textContent = label;
+        if (matched) title.style.color = "var(--accent)";
+        const detail = document.createElement("p");
+        detail.textContent = text;
+        block.append(title, detail);
+        get(parent).append(block);
+      }
+      function draw() {
+        const records = sample(get("domain").value, get("city").value);
+        const result = inspect(records);
+        for (const id of ["source", "queue", "separate"]) get(id).replaceChildren();
+        for (const [i, [name, city]] of records.entries()) {
+          const line = document.createElement("div");
+          line.className = "row";
+          const label = document.createElement("strong");
+          label.textContent = i + 1 + " · " + name;
+          const location = document.createElement("span");
+          location.textContent = city || "Missing city";
+          line.append(label, location);
+          get("source").append(line);
+        }
+        show("candidate", result.candidates.length);
+        show("review", result.review.length);
+        const ids = (items) => items.map((r) => r.id).join(" + ");
+        for (const items of result.candidates)
+          row(
+            "queue",
+            "Candidate · " + ids(items),
+            items[0].name + " · " + items[0].city + " · " + items[0].domain,
+            true,
+          );
+        for (const { rows, reason } of result.review)
+          row(
+            "queue",
+            "Review · " + ids(rows),
+            reason + " · " + rows.map((r) => r.domain).join(" / "),
+            false,
+          );
+        show("singles", result.separate.length + " separate records");
+        for (const r of result.separate)
+          row("separate", r.id + " · " + r.name, r.city + " · " + r.domain, false);
+        show(
+          "result",
+          result.candidates.length +
+            (result.candidates.length === 1 ? " candidate group" : " candidate groups") +
+            " and " +
+            result.review.length +
+            (result.review.length === 1 ? " ambiguous flag." : " ambiguous flags.") +
+            " All eight records remain unchanged in the source sample.",
+        );
+      }
+      get("domain").onchange = get("city").onchange = draw;
+      for (const [id, index] of [
+        ["resolve", 1],
+        ["reset", 0],
+      ])
+        get(id).onclick = () => {
+          get("domain").selectedIndex = index;
+          get("city").selectedIndex = index;
+          draw();
+        };
+      draw();
+    </script>
+  </body>
+</html>
