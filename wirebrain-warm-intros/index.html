@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Three teammates have written to the same founder. Change when Maya last spoke to Rae and see who ranks first."
+    />
+    <title>Warm introduction finder | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+  </head>
+  <body class="intros">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Partner CRM / Demo</span>
+      </header>
+      <h1>Who knows <em>Rae</em> best?</h1>
+      <p class="lead">
+        Three teammates have written to the same founder. Change when Maya last spoke to Rae and see
+        who ranks first.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="days">Maya’s last conversation</label>
+        <input type="range" min="0" max="180" value="4" id="days" /><output
+          id="age"
+          for="days"
+        ></output>
+        <label><input type="checkbox" id="opened" checked />Rae wrote first to Maya</label>
+      </div>
+      <div id="ranking" class="grid"></div>
+      <template id="person">
+        <article>
+          <div class="row">
+            <h2></h2>
+            <span class="tag"></span>
+          </div>
+          <div class="path" aria-hidden="true"><b></b><i></i><span></span><i></i><b>R</b></div>
+          <div class="row"><span class="number"></span><span class="label">out of 5</span></div>
+          <div class="bar"><b></b></div>
+          <p class="counts"></p>
+          <p class="when"></p>
+          <p class="math"></p>
+        </article>
+      </template>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        The score combines reciprocity and message volume, then discounts older conversations. Only
+        two-way exchanges qualify. Everyone here is fictional. Ask both people before making an
+        introduction.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20wirebrain-warm-intros"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaign-answer-asks.html#crm-example"
+        >Explore the CRM example ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function render() {
+        const threads = sampleThreads();
+        const days = Number(get("days").value);
+        const ago = (n) => (n === 0 ? "today" : n + (n === 1 ? " day ago" : " days ago"));
+        get("age").value = ago(days);
+        threads[0].days = days;
+        threads[0].theyOpened = get("opened").checked;
+        const ranking = rankIntroductions(threads);
+        get("ranking").replaceChildren();
+        ranking.forEach((row, i) => {
+          const card = get("person").content.cloneNode(true);
+          const put = (selector, value) => {
+            card.querySelector(selector).textContent = value;
+          };
+          put("h2", row.name);
+          put(".tag", row.eligible ? (i === 0 ? "First choice" : "Next choice") : "One-way");
+          put(".path b", row.name[0]);
+          put(".path span", row.eligible ? "↔" : "→");
+          put(".number", row.score.toFixed(2));
+          card.querySelector(".bar b").style.width = row.score * 20 + "%";
+          put(".counts", `${row.inbound} received · ${row.outbound} sent`);
+          put(".when", "Last message " + ago(row.days));
+          put(
+            ".math",
+            row.eligible
+              ? `(${row.reciprocity} + ${row.volume}) × ${row.decay} = ${row.score}`
+              : "No reply from Rae",
+          );
+          get("ranking").append(card);
+        });
+        const [first] = ranking;
+        get("result").textContent =
+          first.name === "Maya"
+            ? "Ask Maya first. Her more recent exchange outweighs Theo’s longer conversation."
+            : "Ask Theo first. His 38-message exchange now scores higher than Maya’s seven messages.";
+      }
+      get("days").oninput = get("opened").onchange = render;
+      render();
+    </script>
+  </body>
+</html>

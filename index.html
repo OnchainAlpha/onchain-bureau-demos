@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Run three offline JavaScript demos and explore the Onchain Bureau and Wirebrain tools for markets, partnerships and communities."
+    />
+    <title>Demo library | Onchain Bureau × Wirebrain</title>
+    <link rel="stylesheet" href="demo.css" />
+    <style>
+      .gallery {
+        margin: 32px 0;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .gallery a {
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        text-decoration: none;
+        overflow: hidden;
+      }
+      .gallery a:hover,
+      .gallery a:focus-visible {
+        border-color: var(--accent);
+      }
+      .gallery img {
+        width: 100%;
+        aspect-ratio: 1.48;
+        object-fit: contain;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .gallery .tag {
+        margin: 20px 20px 8px;
+      }
+      .gallery h2 {
+        margin: 0 20px 8px;
+        text-wrap: balance;
+      }
+      .gallery p {
+        font-size: 15px;
+        margin: 0 20px 20px;
+      }
+      .gallery b {
+        color: var(--accent);
+        margin: auto 20px 20px;
+        font-weight: 500;
+      }
+      .intros {
+        --accent: #c3adff;
+      }
+      .retention {
+        --accent: #ffba86;
+      }
+      .contact {
+        border: solid var(--line);
+        border-width: 1px 0;
+        padding: 20px 0;
+      }
+      .contact a {
+        color: var(--accent);
+      }
+      .repos {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 10px 24px;
+        margin-bottom: 24px;
+        font-size: 15px;
+      }
+      .library {
+        font-size: 32px;
+        margin: 38px 0 22px;
+      }
+      h3 {
+        margin: 0 0 12px;
+      }
+      .list {
+        column-gap: 48px;
+      }
+      .list a {
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        color: var(--subtle);
+        text-decoration: none;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+      .list a:hover {
+        color: var(--accent);
+      }
+      .list a::after {
+        content: "↗";
+        color: var(--accent);
+      }
+      @media (max-width: 810px) {
+        .gallery {
+          grid-template-columns: 1fr;
+        }
+        .gallery img {
+          aspect-ratio: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/"
+          ><svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau</a
+        >
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
+      </header>
+      <h1>Markets, partners <em>&amp; communities.</em></h1>
+      <p class="lead">
+        Three interactive demos with fictional data. Open any example offline, then try changing the
+        numbers.
+      </p>
+      <div class="grid gallery">
+        <a href="order-book-depth/index.html" class="card depth">
+          <img src="order-book-depth/preview.png" alt="" />
+          <span class="tag">Onchain Bureau</span>
+          <h2>Would your order fit?</h2>
+          <p>
+            Sweep two order books with identical spreads. Change the size or sell into the bids to
+            find where liquidity runs out.
+          </p>
+          <b>Try the demo →</b>
+        </a>
+        <a href="wirebrain-warm-intros/index.html" class="card intros">
+          <img src="wirebrain-warm-intros/preview.png" alt="" />
+          <span class="tag">Wirebrain</span>
+          <h2>Who should make the introduction?</h2>
+          <p>
+            Rank three conversations with one founder. Move the last conversation back in time and
+            watch the first choice change.
+          </p>
+          <b>Try the demo →</b>
+        </a>
+        <a href="wirebrain-retention/index.html" class="card retention">
+          <img src="wirebrain-retention/preview.png" alt="" />
+          <span class="tag">Wirebrain</span>
+          <h2>How many members came back?</h2>
+          <p>
+            Step through three waves of new members. Count repeat participation only when everyone
+            in a group has had 30 days.
+          </p>
+          <b>Try the demo →</b>
+        </a>
+      </div>
+      <nav class="repos" aria-label="Project repositories">
+        <strong>Source on GitHub</strong>
+        <a href="https://github.com/OnchainAlpha/order-book-depth">order-book-depth ↗</a>
+        <a href="https://github.com/OnchainAlpha/wirebrain-warm-intros">wirebrain-warm-intros ↗</a>
+        <a href="https://github.com/OnchainAlpha/wirebrain-retention">wirebrain-retention ↗</a>
+      </nav>
+      <p class="contact">
+        <strong>Want the rest of the code?</strong> Join
+        <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral or email
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos"
+          >info@onchainbureau.com</a
+        >
+        and mention the demo you tried.
+      </p>
+      <h2 class="library">Live demos and tools</h2>
+      <div class="grid list">
+        <section class="depth">
+          <h3 class="tag">Onchain Bureau</h3>
+          <a href="https://nova.onchainbureau.com/">NOVA · Rehearse a token launch</a>
+          <a href="https://fablex.onchainbureau.com/">FABLEX · Try a simulated exchange</a>
+          <a href="https://labs.onchainbureau.com/">Bureau Labs · Test a trading agent</a>
+          <a href="https://onchainbureau.com/labs/bot-lab">Bot Lab · Compare trading strategies</a>
+          <a href="https://onchainbureau.com/project-terminal#test-your-bot"
+            >Project Terminal · Inspect quotes</a
+          >
+          <a href="https://onchainbureau.com/research/market-replay"
+            >Market replay · Call the next move</a
+          >
+          <a href="https://onchainbureau.com/research/market-quality"
+            >Market quality · Check trading costs</a
+          >
+          <a href="https://onchainbureau.com/labs/market-maker-fee-calculator"
+            >Fee calculator · Compare proposals</a
+          >
+          <a href="https://onchainbureau.com/hooks">Uniswap v4 · Explore pool design</a>
+          <a href="https://onchainbureau.com/frontier-market-terminal"
+            >Frontier · Explore experimental markets</a
+          >
+        </section>
+        <section class="intros">
+          <h3 class="tag">Wirebrain</h3>
+          <a href="https://wirebrain.onchainbureau.com/companies.html"
+            >Company plans and workspace tours</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/campaigns.html">Campaign playbooks</a>
+          <a href="https://wirebrain.onchainbureau.com/make.html">Campaign builder</a>
+          <a href="https://wirebrain.onchainbureau.com/campaign-answer-asks.html#crm-example"
+            >Partner qualification in the CRM</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/results.html">Campaign attribution report</a>
+          <a
+            href="https://wirebrain.onchainbureau.com/tools/community-acquisition-cost-calculator.html"
+            >Community acquisition costs</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/tools/community-to-bd-conversion.html"
+            >Community to partnership estimates</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/tools/campaign-roi-calculator.html"
+            >Campaign ROI calculator</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/tools/ambassador-reward-simulator.html"
+            >Ambassador reward simulator</a
+          >
+          <a href="https://wirebrain.onchainbureau.com/tools/kol-campaign-budget-planner.html"
+            >Creator campaign budget planner</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>Questions about a project?</p>
+      <a href="https://onchainbureau.com/contact">Contact Onchain Bureau ↗</a>
+    </footer>
+  </body>
+</html>
