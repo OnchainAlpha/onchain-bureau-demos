@@ -39,4 +39,4 @@ console.log(report.delivered, report.replyRate, report.meetingYield); // 950 0.0
 
 Read [model.js](model.js) and the [unit tests](model.test.cjs). Run `node --test model.test.cjs` with Node.js 22 from this directory.
 
-[Explore campaign reports](https://wirebrain.onchainbureau.com/results.html) · [All Onchain Bureau and Wirebrain demos](https://github.com/OnchainAlpha/onchain-bureau-demos)
+[Explore campaign reports](https://wirebrain.onchainbureau.com/results.html) · [All Onchain Bureau and Wirebrain demos](https://github.com/OnchainAlpha/onchain-bureau-demos) · [Onchain Bureau](https://onchainbureau.com/) · [Wirebrain](https://wirebrain.onchainbureau.com/)

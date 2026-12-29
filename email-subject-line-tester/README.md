@@ -30,4 +30,4 @@ console.log(report.preview, report.flags.length); // Workshop … 0
 
 Read [model.js](model.js) and the [unit tests](model.test.cjs). Run `node --test model.test.cjs` with Node.js 22 from this directory.
 
-[Explore Wirebrain campaigns](https://wirebrain.onchainbureau.com/make.html) · [All Onchain Bureau and Wirebrain demos](https://github.com/OnchainAlpha/onchain-bureau-demos)
+[Explore Wirebrain campaigns](https://wirebrain.onchainbureau.com/make.html) · [All Onchain Bureau and Wirebrain demos](https://github.com/OnchainAlpha/onchain-bureau-demos) · [Onchain Bureau](https://onchainbureau.com/) · [Wirebrain](https://wirebrain.onchainbureau.com/)

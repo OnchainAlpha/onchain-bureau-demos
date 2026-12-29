@@ -34,4 +34,4 @@ console.log(scheduled.map(t => t.id), left); // [1, 3] and 0 minutes left
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20jarvis-personal-assistant) to request access. Mention `jarvis-personal-assistant` and what you’re building.
 
-[Explore Wirebrain](https://wirebrain.onchainbureau.com/) · [All Onchain Bureau and Wirebrain repositories in this collection](https://github.com/OnchainAlpha/onchain-bureau-demos)
+[Explore Wirebrain](https://wirebrain.onchainbureau.com/) · [Onchain Bureau](https://onchainbureau.com/) · [All Onchain Bureau and Wirebrain repositories in this collection](https://github.com/OnchainAlpha/onchain-bureau-demos)

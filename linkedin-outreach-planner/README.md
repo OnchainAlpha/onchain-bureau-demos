@@ -36,4 +36,4 @@ The function accepts an integer from 1 to 30 for `days`. Only the `open` state w
 
 Read [model.js](model.js) and the [unit tests](model.test.cjs). Run `node --test model.test.cjs` with Node.js 22 from this directory.
 
-[Explore Wirebrain’s campaign playbooks](https://wirebrain.onchainbureau.com/campaigns.html) · [All Onchain Bureau and Wirebrain repositories in the demo collection](https://github.com/OnchainAlpha/onchain-bureau-demos)
+[Explore Wirebrain’s campaign playbooks](https://wirebrain.onchainbureau.com/campaigns.html) · [All Onchain Bureau and Wirebrain repositories in the demo collection](https://github.com/OnchainAlpha/onchain-bureau-demos) · [Onchain Bureau](https://onchainbureau.com/) · [Wirebrain](https://wirebrain.onchainbureau.com/)

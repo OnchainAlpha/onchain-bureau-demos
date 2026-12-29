@@ -37,4 +37,4 @@ console.log(analyzePost(original).characters, analyzePost(cleanSpacing(original)
 
 Read [model.js](model.js) and the [unit tests](model.test.cjs). Run `node --test model.test.cjs` with Node.js 22 from this directory.
 
-[Explore the Wirebrain campaign builder](https://wirebrain.onchainbureau.com/make.html) · [All Onchain Bureau and Wirebrain repositories in the demo collection](https://github.com/OnchainAlpha/onchain-bureau-demos)
+[Explore the Wirebrain campaign builder](https://wirebrain.onchainbureau.com/make.html) · [All Onchain Bureau and Wirebrain repositories in the demo collection](https://github.com/OnchainAlpha/onchain-bureau-demos) · [Onchain Bureau](https://onchainbureau.com/) · [Wirebrain](https://wirebrain.onchainbureau.com/)
