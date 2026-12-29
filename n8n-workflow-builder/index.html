@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Preview an n8n-style workflow with a sample trigger, a filter and an If branch. Change the batch and the size threshold to see each order’s route."
+    />
+    <title>n8n workflow builder demo | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/n8n-workflow-builder/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      .flow .row {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        margin-bottom: 13px;
+        position: relative;
+      }
+      .flow .row::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        height: 14px;
+        border-left: 1px solid var(--accent);
+      }
+      .flow strong {
+        font: 15px var(--mono);
+        color: var(--accent);
+      }
+      .branches {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .branches div {
+        min-width: 0;
+      }
+      .branches > div {
+        border: 1px solid var(--line);
+        padding: 10px;
+        border-radius: 8px;
+        text-align: center;
+      }
+      .branches > div:first-child {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      #trace .step {
+        font-size: 15px;
+        padding: 10px 0;
+      }
+      #trace .step strong {
+        color: var(--accent);
+      }
+      @media (max-width: 470px) {
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .branches .label {
+          font-size: 10px;
+          letter-spacing: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Workflow routing / Demo</span>
+      </header>
+      <h1>Which orders reach <em>the bake list?</em></h1>
+      <p class="lead">
+        Preview an n8n-style workflow with a sample trigger, a filter and an If branch. Change the
+        batch and the size threshold to see each order’s route.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Sample trigger batch" class="choice">
+          <button id="morning">Morning</button><button id="evening">Evening</button>
+        </div>
+        <label
+          >Large order at <input type="range" min="5" max="25" id="limit" value="12" /><output
+            for="limit"
+            id="qty"
+          ></output
+        ></label>
+        <label><input type="checkbox" id="bypass" />Bypass confirmation filter</label>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Workflow preview</h2>
+          <div class="flow" id="nodes"></div>
+          <div class="branches">
+            <div>
+              <span class="label">True · Large</span>
+              <div class="number" id="large"></div>
+            </div>
+            <div>
+              <span class="label">False · Regular</span>
+              <div class="number" id="regular"></div>
+            </div>
+          </div>
+        </article>
+        <article>
+          <h2>Order trace</h2>
+          <div id="trace"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Independent Wirebrain illustration, unaffiliated with n8n. The orders are fictional. This
+        page runs locally and never connects to n8n or creates a live workflow.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20n8n-workflow-builder"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      let batch = "morning";
+      function render() {
+        const limit = Number(get("limit").value),
+          bypass = get("bypass").checked;
+        const state = previewFlow({ batch, limit, bypass });
+        for (const id of ["morning", "evening"])
+          get(id).setAttribute("aria-pressed", String(batch === id));
+        get("qty").value = limit + " loaves";
+        get("nodes").replaceChildren();
+        for (const [label, value] of [
+          ["01 · Sample trigger", state.trace.length + " items"],
+          ["02 · Filter", bypass ? "Bypassed" : state.passed + " confirmed"],
+          ["03 · If", "Size ≥ " + limit],
+        ]) {
+          const row = element("div", "", "row");
+          row.append(element("span", label), element("strong", value));
+          get("nodes").append(row);
+        }
+        get("large").textContent = state.large;
+        get("regular").textContent = state.regular;
+        get("trace").replaceChildren();
+        for (const item of state.trace) {
+          const row = element("div", "", "step row");
+          row.append(
+            element(
+              "span",
+              item.name + " · " + item.units + " loaves" + (item.confirmed ? "" : " · pending"),
+            ),
+            element(item.route === "Filtered" ? "p" : "strong", item.route),
+          );
+          get("trace").append(row);
+        }
+        get("result").textContent =
+          state.passed +
+          " items passed to the If branch. " +
+          state.large +
+          " large, " +
+          state.regular +
+          " regular and " +
+          state.filtered +
+          " filtered out.";
+      }
+      for (const id of ["morning", "evening"])
+        get(id).onclick = () => {
+          batch = id;
+          render();
+        };
+      get("bypass").onchange = get("limit").oninput = render;
+      render();
+    </script>
+  </body>
+</html>

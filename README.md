@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) · [Copy trading simulator](https://onchainalpha.github.io/copy-trading-simulator/) · [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) · [DeFi lending simulator](https://onchainalpha.github.io/defi-lending-simulator/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) · [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) · [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) · [AI agent memory](https://onchainalpha.github.io/ai-agent-memory/)
 
-Try 51 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 71 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) | [DeFi lending simulator](https://onchainalpha.github.io/defi-lending-simulator/) |
+| [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) | [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) | [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) |
 | --- | --- | --- |
-| [![Crypto trading bot simulator](./crypto-trading-bot-simulator/preview.png)](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | [![Crypto wallet tracker](./crypto-wallet-tracker/preview.png)](https://onchainalpha.github.io/crypto-wallet-tracker/) | [![DeFi lending simulator](./defi-lending-simulator/preview.png)](https://onchainalpha.github.io/defi-lending-simulator/) |
+| [![OpenClaw skills builder](./openclaw-skills-builder/preview.png)](https://onchainalpha.github.io/openclaw-skills-builder/) | [![MCP server playground](./mcp-server-playground/preview.png)](https://onchainalpha.github.io/mcp-server-playground/) | [![n8n workflow builder](./n8n-workflow-builder/preview.png)](https://onchainalpha.github.io/n8n-workflow-builder/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [OpenClaw skills builder](https://onchainalpha.github.io/openclaw-skills-builder/) | Create a SKILL.md draft with a name, description and instructions, then preview and copy the Markdown. | [GitHub](https://github.com/OnchainAlpha/openclaw-skills-builder) |
+| [MCP server playground](https://onchainalpha.github.io/mcp-server-playground/) | Inspect a local tools/list response and simulate a tools/call request with sample inputs. | [GitHub](https://github.com/OnchainAlpha/mcp-server-playground) |
+| [n8n workflow builder](https://onchainalpha.github.io/n8n-workflow-builder/) | Route sample records through a trigger and filter, then inspect each branch of the workflow. | [GitHub](https://github.com/OnchainAlpha/n8n-workflow-builder) |
+| [AI agent memory](https://onchainalpha.github.io/ai-agent-memory/) | See how relevance and recency affect which notes an agent recalls for a task. | [GitHub](https://github.com/OnchainAlpha/ai-agent-memory) |
+| [OpenClaw agent routing](https://onchainalpha.github.io/openclaw-agent-routing/) | Compare peer, account and channel matches in a simplified multi-agent routing table. | [GitHub](https://github.com/OnchainAlpha/openclaw-agent-routing) |
+| [MCP client simulator](https://onchainalpha.github.io/mcp-client-simulator/) | Step through initialization and see which operations a sample client can request. | [GitHub](https://github.com/OnchainAlpha/mcp-client-simulator) |
+| [n8n webhook tester](https://onchainalpha.github.io/n8n-webhook-tester/) | Inspect a mock webhook event and map payload fields without exposing an endpoint. | [GitHub](https://github.com/OnchainAlpha/n8n-webhook-tester) |
+| [AI agent router](https://onchainalpha.github.io/ai-agent-router/) | Send a local example prompt through routing rules and see when the fallback applies. | [GitHub](https://github.com/OnchainAlpha/ai-agent-router) |
+| [OpenClaw workspace planner](https://onchainalpha.github.io/openclaw-workspace-planner/) | Sort example instructions into workspace files and build a checklist for an agent setup. | [GitHub](https://github.com/OnchainAlpha/openclaw-workspace-planner) |
+| [MCP tool schema builder](https://onchainalpha.github.io/mcp-tool-schema-builder/) | Build an example tool input schema and test which inputs pass validation. | [GitHub](https://github.com/OnchainAlpha/mcp-tool-schema-builder) |
+| [n8n expression playground](https://onchainalpha.github.io/n8n-expression-playground/) | Preview a small set of field expressions against example JSON and spot missing values. | [GitHub](https://github.com/OnchainAlpha/n8n-expression-playground) |
+| [RAG retrieval evaluation](https://onchainalpha.github.io/rag-retrieval-evaluation/) | Move a retrieval cutoff and compare precision and recall for a ranked list of documents. | [GitHub](https://github.com/OnchainAlpha/rag-retrieval-evaluation) |
+| [OpenClaw cron scheduler preview](https://onchainalpha.github.io/openclaw-cron-scheduler/) | Build a daily or weekly UTC expression and inspect the next five scheduled times offline. | [GitHub](https://github.com/OnchainAlpha/openclaw-cron-scheduler) |
+| [MCP resources explorer](https://onchainalpha.github.io/mcp-resources-explorer/) | Browse a mock resource catalog and preview how resources/read returns a document by URI. | [GitHub](https://github.com/OnchainAlpha/mcp-resources-explorer) |
+| [n8n Merge node simulator](https://onchainalpha.github.io/n8n-merge-node/) | Join two sample lists by field and inspect the records that match or stay separate. | [GitHub](https://github.com/OnchainAlpha/n8n-merge-node) |
+| [LLM context window calculator](https://onchainalpha.github.io/llm-context-window-calculator/) | Budget model context across instructions, history and response space, then identify overflow. | [GitHub](https://github.com/OnchainAlpha/llm-context-window-calculator) |
+| [OpenClaw session visualizer](https://onchainalpha.github.io/openclaw-session-visualizer/) | Compare how direct messages group into sessions across senders, channels and accounts. | [GitHub](https://github.com/OnchainAlpha/openclaw-session-visualizer) |
+| [MCP prompt builder](https://onchainalpha.github.io/mcp-prompt-builder/) | Preview a prompts/get result and see which template arguments still need values. | [GitHub](https://github.com/OnchainAlpha/mcp-prompt-builder) |
+| [Workflow retry simulator](https://onchainalpha.github.io/workflow-retry-simulator/) | Compare retry timing, backoff and attempt limits on a timeline of simulated failures. | [GitHub](https://github.com/OnchainAlpha/workflow-retry-simulator) |
+| [Human-in-the-loop automation](https://onchainalpha.github.io/human-in-the-loop-automation/) | Review a sample document draft and see why an edit requires fresh approval. | [GitHub](https://github.com/OnchainAlpha/human-in-the-loop-automation) |
 | [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | Replay a moving average strategy on synthetic prices and see how fees affect the result. | [GitHub](https://github.com/OnchainAlpha/crypto-trading-bot-simulator) |
 | [Copy trading simulator](https://onchainalpha.github.io/copy-trading-simulator/) | Follow a sample trader with a smaller budget and see how allocation limits change each copied order. | [GitHub](https://github.com/OnchainAlpha/copy-trading-simulator) |
 | [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) | Trace sample transfers and filter the activity that changes a wallet’s balance. | [GitHub](https://github.com/OnchainAlpha/crypto-wallet-tracker) |
@@ -68,7 +88,7 @@ Try 51 interactive JavaScript demos without signing up or downloading anything. 
 
 ## Run the examples offline
 
-[Download all 51 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 71 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

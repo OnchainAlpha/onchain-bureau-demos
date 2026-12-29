@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenClaw workspace planner | Wirebrain</title>
+    <meta
+      name="description"
+      content="Sort example instructions into workspace files and build a checklist for an agent setup. Try the independent JavaScript demo in your browser without signing in."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #ffba86;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: auto;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        line-height: 1.55;
+        border-radius: 8px;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 14px;
+        color: var(--accent);
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      small {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      #advice {
+        margin: 18px 0;
+      }
+      .line {
+        display: block;
+      }
+      .line strong {
+        display: block;
+      }
+      .bar {
+        margin-bottom: 20px;
+      }
+      select {
+        font-family: var(--mono) !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">OpenClaw / Demo</span>
+      </header>
+      <h1>What belongs <em>in each file?</em></h1>
+      <p class="lead">
+        Sort sample notes into an OpenClaw agent workspace. Compare your choices with a suggested
+        file layout and see the reason for each one.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Setup notes</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div id="questions"></div>
+        </article>
+        <article>
+          <h2>Workspace checklist</h2>
+          <div id="score" class="big"></div>
+          <div class="bar"><b id="progress"></b></div>
+          <div id="advice"></div>
+          <button id="hint">Show suggested layout</button>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The checklist illustrates four common file roles. It is a teaching exercise, and other
+        layouts may work. It reads and writes no files. Independent demo by Wirebrain. No OpenClaw
+        connection.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20openclaw-workspace-planner"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get(parent).append(row);
+      }
+      const examples = calculate(["", "", "", ""]).rows;
+      examples.forEach((item, i) => {
+        const label = document.createElement("label"),
+          select = document.createElement("select");
+        label.htmlFor = select.id = "note" + i;
+        label.textContent = item.note;
+        select.add(new Option("Choose a file", ""));
+        for (const name of examples.map((ex) => ex.file).sort()) select.add(new Option(name, name));
+        get("questions").append(label, select);
+      });
+      get("hint").addEventListener("click", () => {
+        examples.forEach((ex, i) => (get("note" + i).value = ex.file));
+        render();
+      });
+      function render() {
+        const data = calculate(examples.map((_, i) => get("note" + i).value));
+        show("score", data.correct + " of 4 matched");
+        get("progress").style.width = 25 * data.correct + "%";
+        get("advice").replaceChildren();
+        data.rows.forEach((row, i) =>
+          line(
+            "advice",
+            "Note " + (i + 1) + " · " + row.why,
+            row.match ? row.file + " ✓" : row.selected ? "Try a different file" : "Unassigned",
+          ),
+        );
+        show(
+          "result",
+          data.correct === 4
+            ? "All four notes match the suggested layout."
+            : data.remaining +
+                " unassigned · " +
+                (4 - data.remaining - data.correct) +
+                " to revisit. Choose a file for each setup note.",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

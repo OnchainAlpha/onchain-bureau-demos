@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Review a fictional workshop agenda, approve its exact wording, then change a detail. Follow the decision history to see which version the reviewer actually saw."
+    />
+    <title>Human-in-the-loop automation for document review | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/human-in-the-loop-automation/" />
+    <style>
+      body {
+        --accent: #a9e3be;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #snapshot {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        padding: 12px;
+        border-radius: 8px;
+        min-height: 110px;
+      }
+      #log p {
+        font-size: 14px;
+        padding-top: 7px;
+      }
+      .field {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      #approve:not(:disabled) {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      article button {
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">AI tools / Demo</span>
+      </header>
+      <h1>The draft changed. <em>Is it still approved?</em></h1>
+      <p class="lead">
+        Review a fictional workshop agenda, approve its exact wording, then change a detail. Follow
+        the decision history to see which version the reviewer actually saw.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <span class="tag">Workshop agenda · Local simulation</span
+        ><button id="reset">Reset example</button>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Working draft</h2>
+          <label for="draft">Edit the agenda</label
+          ><textarea
+            id="draft"
+            rows="5"
+            spellcheck="false"
+            maxlength="800"
+            autocomplete="off"
+          ></textarea>
+          <div class="field">
+            <button id="edit">Change room</button><button id="review">Start review</button>
+          </div>
+          <p class="math" id="version"></p>
+        </article>
+        <article>
+          <h2>Reviewer’s copy</h2>
+          <pre id="snapshot"></pre>
+          <div class="field">
+            <button id="approve">Approve copy</button><button id="changes">Request changes</button>
+          </div>
+          <div class="step">
+            <span class="tag">Decision history</span>
+            <div id="log"></div>
+          </div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline simulation keeps decisions only in the open page. One person plays both roles.
+        It has no identity checks, permanent audit log, AI service or publishing connection.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20human-in-the-loop-automation"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      let state = start();
+      function draw() {
+        const { text, status, revision, snapshot, history } = state;
+        if (get("draft").value !== text) get("draft").value = text;
+        show("snapshot", snapshot ?? "Start a new review to capture this draft.");
+        show("version", "Version " + revision + " · " + text.length + " / 800 characters");
+        get("review").disabled = status !== "draft" || !text.trim();
+        get("approve").disabled = get("changes").disabled = status !== "review";
+        get("edit").disabled = !/Room [AB]/.test(text);
+        get("log").replaceChildren();
+        for (const entry of history.slice(-4).reverse()) {
+          const row = document.createElement("p");
+          row.textContent = entry;
+          get("log").append(row);
+        }
+        const messages = {
+          review: "awaits a human decision.",
+          approved: "is approved for this wording only.",
+          draft: "is unapproved. Start a new review after editing.",
+          changes: "needs changes. Revise the draft to open the next version.",
+        };
+        show("result", "Version " + revision + " " + messages[status]);
+      }
+      function advance(event) {
+        state = transition(state, event);
+        draw();
+      }
+      for (const type of ["review", "approve", "changes"])
+        get(type).onclick = () => advance({ type, revision: state.revision });
+      get("draft").oninput = () => advance({ type: "edit", text: get("draft").value });
+      get("edit").onclick = () =>
+        advance({
+          type: "edit",
+          text: state.text.replace(/Room [AB]/, (room) =>
+            room === "Room A" ? "Room B" : "Room A",
+          ),
+        });
+      get("reset").onclick = () => {
+        state = start();
+        draw();
+      };
+      draw();
+    </script>
+  </body>
+</html>

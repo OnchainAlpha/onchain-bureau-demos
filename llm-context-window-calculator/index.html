@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Reserve output tokens before packing the prompt. Compare the space left for chat history and retrieved passages under two priority rules."
+    />
+    <title>LLM context window calculator for input and generation budgets | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/llm-context-window-calculator/" />
+    <style>
+      body {
+        --accent: #ffbe86;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+
+      button[disabled] {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:not(:disabled):hover {
+        border-color: var(--accent);
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      article input[type="range"] {
+        width: 100%;
+        min-width: 0;
+      }
+      .field label {
+        min-width: 0;
+      }
+      .number {
+        color: var(--accent);
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      .prefer {
+        margin-top: 18px;
+        flex-wrap: nowrap;
+      }
+      .prefer input {
+        flex: 0 0 18px;
+      }
+      #stack {
+        display: flex;
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--line);
+        height: 25px;
+        margin: 17px 0;
+      }
+      #allocation span {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 8px;
+      }
+      #allocation .field {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 7px;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">AI tools / Demo</span>
+      </header>
+      <h1>How much room <em>is left to answer?</em></h1>
+      <p class="lead">
+        Reserve output tokens before packing the prompt. Compare the space left for chat history and
+        retrieved passages under two priority rules.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="windowSize">Context window</label
+        ><select id="windowSize">
+          <option value="2048">2,048 tokens</option>
+          <option value="4096" selected>4,096 tokens</option>
+          <option value="8192">8,192 tokens</option></select
+        ><button id="expand">Try 8,192</button>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Token requests</h2>
+          <p>Instructions and question use 600 tokens.</p>
+          <div class="field">
+            <label for="reply">Reserved answer</label><output id="replyOut" for="reply"></output>
+          </div>
+          <input type="range" id="reply" min="256" max="2048" step="256" value="1024" />
+          <div class="field">
+            <label for="history">Chat history</label><output id="historyOut" for="history"></output>
+          </div>
+          <input type="range" id="history" min="0" max="3000" step="100" value="1400" />
+          <div class="field">
+            <label for="passages">Passages of 450 tokens</label
+            ><output id="passagesOut" for="passages"></output>
+          </div>
+          <input type="range" id="passages" min="0" max="10" step="1" value="5" />
+          <label class="prefer"><input id="first" type="checkbox" />Give passages priority</label>
+        </article>
+        <article>
+          <h2>Allocated tokens</h2>
+          <div class="number" id="used"></div>
+          <p id="free"></p>
+          <div id="stack" aria-hidden="true"></div>
+          <div id="allocation"></div>
+          <p class="math" id="omitted"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This offline calculator uses fictional token counts and a shared input and output limit. It
+        keeps whole passages and can trim the oldest history. Actual tokenization, message overhead
+        and output limits depend on the model.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20llm-context-window-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      const format = (n) => n.toLocaleString("en-US");
+      function draw() {
+        const windowSize = Number(get("windowSize").value),
+          reply = Number(get("reply").value),
+          history = Number(get("history").value),
+          passages = Number(get("passages").value);
+        show("replyOut", format(reply));
+        show("historyOut", format(history));
+        show("passagesOut", passages);
+        const plan = allocate({
+          windowSize,
+          reply,
+          history,
+          passages,
+          passagesFirst: get("first").checked,
+        });
+        get("stack").replaceChildren();
+        get("allocation").replaceChildren();
+        if (!plan.fits) {
+          show("used", "Over limit");
+          show("free", format(plan.shortfall) + " extra tokens required.");
+          show("omitted", "Lower the output reserve or increase the window.");
+          show(
+            "result",
+            "The mandatory prompt and reply exceed the window by " +
+              format(plan.shortfall) +
+              " tokens before any optional context.",
+          );
+          return;
+        }
+        show("used", format(plan.used));
+        show("free", format(plan.free) + " free out of " + format(windowSize));
+        for (const [name, count, color] of [
+          ["Instructions and question", plan.prompt, "#8da5b3"],
+          ["History", plan.keptHistory, "#a9d2ff"],
+          ["Passages", plan.passageTokens, "#75eddf"],
+          ["Answer reserve", reply, "var(--accent)"],
+        ]) {
+          const block = document.createElement("b");
+          block.style.background = color;
+          block.style.width = (100 * count) / windowSize + "%";
+          get("stack").append(block);
+          const row = document.createElement("div");
+          row.className = "field";
+          const label = document.createElement("div");
+          const swatch = document.createElement("span");
+          swatch.style.background = color;
+          label.append(swatch, name);
+          const value = document.createElement("strong");
+          value.textContent = format(count);
+          row.append(label, value);
+          get("allocation").append(row);
+        }
+        show("omitted", format(history - plan.keptHistory) + " history tokens omitted.");
+        show(
+          "result",
+          (windowSize === 8192 ? "An " : "A ") +
+            format(windowSize) +
+            "-token window holds " +
+            plan.keptPassages +
+            " of " +
+            passages +
+            " passages and reserves " +
+            format(reply) +
+            " tokens for the answer.",
+        );
+      }
+      get("expand").onclick = () => {
+        get("windowSize").value = "8192";
+        draw();
+      };
+      document.oninput = draw;
+      draw();
+    </script>
+  </body>
+</html>

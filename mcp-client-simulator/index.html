@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Walk through the MCP initialize handshake, inspect server capabilities and simulate version mismatch or a missing initialized notification in a local client."
+    />
+    <title>MCP Client Simulator and Initialization Trace | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/mcp-client-simulator/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #82e7cf;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      textarea,
+      pre {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+      }
+      pre {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow: auto;
+      }
+      textarea {
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 12px 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 15px;
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .callout {
+        font-size: 20px;
+        color: var(--accent);
+        line-height: 1.35;
+        margin: 14px 0;
+        white-space: pre-wrap;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      summary {
+        color: var(--accent);
+        cursor: pointer;
+      }
+      details {
+        margin: 12px 0 0;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea,
+        pre {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">MCP client / Demo</span>
+      </header>
+      <h1>When is the <em>MCP client</em> ready?</h1>
+      <p class="lead">
+        Follow the initialization exchange, switch server features on or off and see which discovery
+        requests the client can make.
+      </p>
+      <noscript>Turn on JavaScript to try this simulation.</noscript>
+      <div class="grid">
+        <article>
+          <h2>Mock server</h2>
+          <label class="field"
+            >Protocol support<select id="revision">
+              <option value="same">Requested revision · 2025-11-25</option>
+              <option value="older">Older revision only · 2025-06-18</option>
+            </select></label
+          >
+          <div class="step">
+            <span class="tag">Advertised capabilities</span>
+            <label class="check"><input type="checkbox" id="tools" checked />Tools</label>
+            <label class="check"><input type="checkbox" id="resources" checked />Resources</label>
+            <label class="check"><input type="checkbox" id="prompts" />Prompts</label>
+          </div>
+          <div class="step">
+            <span class="tag">Available after handshake</span>
+            <p class="callout" id="available"></p>
+          </div>
+        </article>
+        <article>
+          <h2>Handshake trace</h2>
+          <div class="toolbar">
+            <button id="request">1 · Request</button><button id="response">2 · Reply</button
+            ><button id="notice">3 · Notify</button>
+          </div>
+          <span id="direction" class="tag"></span>
+          <pre id="payload"></pre>
+          <p class="explain" id="reason"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The client supports one protocol revision. Trace buttons inspect simulated messages in
+        memory and never open a transport. Independent Wirebrain demo of MCP 2025-11-25. No official
+        affiliation, external connections or model calls.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20mcp-client-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const json = (value) => JSON.stringify(value, null, 2);
+      const features = ["tools", "resources", "prompts"];
+      const tabs = ["request", "response", "notice"];
+      let index = 1;
+      function render() {
+        const session = initializeSession(
+          features.filter((id) => get(id).checked),
+          get("revision").value === "older",
+        );
+        index = Math.min(index, session.trace.length - 1);
+        get("notice").disabled = !session.ready;
+        tabs.forEach((id, i) => get(id).setAttribute("aria-pressed", i === index));
+        put("direction", index === 1 ? "Server → Client" : "Client → Server");
+        put("payload", json(session.trace[index]));
+        put(
+          "available",
+          session.ready ? session.methods.join(" · ") || "No discovery methods" : "Session stopped",
+        );
+        put(
+          "reason",
+          [
+            "The client offers the protocol revision it supports.",
+            session.ready
+              ? "The server accepts the requested revision and advertises its features."
+              : "The server offers a revision this client cannot use.",
+            "The client declares itself ready with a notification that has no request ID.",
+          ][index],
+        );
+        put(
+          "result",
+          (session.ready
+            ? "Ready · " +
+              session.methods.length +
+              (session.methods.length === 1
+                ? " discovery method available."
+                : " discovery methods available.")
+            : "Version mismatch. The client disconnects before sending a notification.") +
+            " Inspecting step " +
+            (index + 1) +
+            ".",
+        );
+      }
+      for (const id of [...features, "revision"]) get(id).oninput = render;
+      tabs.forEach(
+        (id, i) =>
+          (get(id).onclick = () => {
+            index = i;
+            render();
+          }),
+      );
+      render();
+    </script>
+  </body>
+</html>

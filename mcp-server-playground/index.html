@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect a mock Model Context Protocol server in your browser. Edit tools/list and tools/call JSON-RPC requests, run two local tools and compare error responses."
+    />
+    <title>MCP Server Playground for Tools and JSON-RPC | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/mcp-server-playground/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      textarea,
+      pre {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+      }
+      pre {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow: auto;
+      }
+      textarea {
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 12px 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 15px;
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .callout {
+        font-size: 20px;
+        color: var(--accent);
+        line-height: 1.35;
+        margin: 14px 0;
+        white-space: pre-wrap;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      summary {
+        color: var(--accent);
+        cursor: pointer;
+      }
+      details {
+        margin: 12px 0 0;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea,
+        pre {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">MCP server / Demo</span>
+      </header>
+      <h1>What does an <em>MCP server</em> return?</h1>
+      <p class="lead">
+        Edit a JSON-RPC request and dispatch it to a mock server. Discover two local tools, run a
+        word count or turn a title into a URL slug.
+      </p>
+      <noscript>Turn on JavaScript to try this simulation.</noscript>
+      <div class="grid">
+        <article>
+          <h2>Request editor</h2>
+          <div class="toolbar">
+            <button id="list">List tools</button><button id="count_words">Word count</button
+            ><button id="make_slug">Make slug</button><button id="missing">Unknown tool</button>
+          </div>
+          <label for="request" class="tag">Client → Server</label>
+          <textarea id="request" rows="11" spellcheck="false"></textarea>
+          <button id="run" class="primary">Run request</button>
+        </article>
+        <article>
+          <h2>Server response</h2>
+          <span class="tag" id="status"></span>
+          <pre id="response"></pre>
+          <p id="reason" class="explain"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The mock starts after initialization. Tool failures use isError while an unknown tool
+        produces a JSON-RPC error. Independent Wirebrain demo of MCP 2025-11-25. No official
+        affiliation, external connections or model calls.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20mcp-server-playground"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const json = (value) => JSON.stringify(value, null, 2);
+      function run() {
+        let reply;
+        try {
+          reply = dispatch(JSON.parse(get("request").value));
+        } catch {
+          reply = { jsonrpc: "2.0", id: null, error: { code: -32700, message: "Invalid JSON." } };
+        }
+        put("response", json(reply));
+        const result = reply.result;
+        const kind = reply.error
+          ? "Protocol error"
+          : result.isError
+            ? "Tool error"
+            : result.tools
+              ? "Tool catalog"
+              : "Tool output";
+        put("status", kind);
+        put(
+          "reason",
+          reply.error
+            ? "The request failed before a tool ran."
+            : result.tools
+              ? "Both tools accept a text string. Choose one of the examples to call it."
+              : "The tool returned a text content block.",
+        );
+        put(
+          "result",
+          kind +
+            " · " +
+            (reply.error
+              ? reply.error.code + " " + reply.error.message
+              : result.tools
+                ? "2 tools available"
+                : result.content[0].text),
+        );
+      }
+      get("run").onclick = run;
+      get("request").oninput = () => {
+        put("response", "");
+        put("status", "Edited");
+        put("reason", "");
+        put("result", "Run request to see the new response.");
+      };
+      for (const name of ["list", "count_words", "make_slug", "missing"])
+        get(name).onclick = () => {
+          get("request").value = json(toolExample(name));
+          run();
+        };
+      get("count_words").click();
+    </script>
+  </body>
+</html>

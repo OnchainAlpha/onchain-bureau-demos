@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Trace a field path through a fictional n8n item. Experiment with dot notation, quoted keys and array indexes, then compare the result with its JSON type."
+    />
+    <title>n8n expression playground | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/n8n-expression-playground/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      body {
+        --accent: #ccb6ff;
+      }
+      h2 label {
+        font-size: 22px;
+      }
+      #expression {
+        margin: 12px 0;
+      }
+      #path {
+        flex-wrap: wrap;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 12px 0 22px;
+      }
+      #path strong {
+        color: var(--accent);
+        border: 1px solid var(--line);
+        padding: 4px 8px;
+        border-radius: 6px;
+        font: 15px var(--mono);
+        max-width: 100%;
+      }
+      #preview {
+        font-size: clamp(23px, 3vw, 34px);
+        line-height: 1.2;
+        color: var(--accent);
+        margin-bottom: 20px;
+      }
+      @media (max-width: 420px) {
+        .choice button {
+          padding: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Data expressions / Demo</span>
+      </header>
+      <h1>Find a value inside <em>$json.</em></h1>
+      <p class="lead">
+        Trace a field path through a fictional n8n item. Experiment with dot notation, quoted keys
+        and array indexes, then compare the result with its JSON type.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Expression examples" class="choice">
+          <button id="city">Location</button><button id="quantity">Quantity</button
+          ><button id="flag">Priority</button><button id="missing">Missing</button>
+        </div>
+        <span class="tag">Field paths only</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2><label for="item">Input item</label></h2>
+          <textarea
+            id="item"
+            rows="12"
+            maxlength="4000"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea
+          ><button id="reset">Reset item</button>
+        </article>
+        <article>
+          <label for="expression" class="label">Expression</label
+          ><input
+            id="expression"
+            type="text"
+            maxlength="180"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="path" aria-label="Field path"></div>
+          <div class="step">
+            <span class="label">Returned value</span>
+            <pre id="preview"></pre>
+            <span class="tag" id="type"></span>
+          </div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Independent Wirebrain illustration, unaffiliated with n8n. Use fictional JSON only. This
+        local parser handles a limited set of field paths. It never runs code from your input or
+        connects to an account.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20n8n-expression-playground"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const sample = { body: { city: "Harbor", lines: [{ qty: 12 }], priority: false } };
+      const paths = {
+        city: "{{ $json.body.city }}",
+        quantity: "{{ $json.body.lines[0].qty }}",
+        flag: "{{ $json['body']['priority'] }}",
+        missing: "{{ $json.body.code }}",
+      };
+      function render() {
+        const expr = get("expression").value;
+        for (const [id, path] of Object.entries(paths))
+          get(id).setAttribute("aria-pressed", String(expr === path));
+        get("path").replaceChildren(element("strong", "$json"));
+        try {
+          const out = readField(get("item").value, expr);
+          for (const key of out.path)
+            get("path").append(element("span", "→"), element("strong", key));
+          get("preview").textContent = JSON.stringify(out.value);
+          get("type").textContent = out.type;
+          get("result").textContent =
+            out.type +
+            " · " +
+            JSON.stringify(out.value) +
+            " from " +
+            out.path.length +
+            " path steps.";
+        } catch (error) {
+          get("preview").textContent = "No value";
+          get("type").textContent = "Check field path";
+          get("result").textContent = error.message;
+        }
+      }
+      for (const [id, path] of Object.entries(paths))
+        get(id).onclick = () => {
+          get("expression").value = path;
+          render();
+        };
+      get("reset").onclick = () => {
+        get("item").value = JSON.stringify(sample, null, 2);
+        get("expression").value = paths.city;
+        render();
+      };
+      get("expression").oninput = get("item").oninput = render;
+      get("reset").onclick();
+    </script>
+  </body>
+</html>

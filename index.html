@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try 51 free JavaScript demos for crypto trading bots, copy trading, wallet tracking, DeFi, AI agents and outreach. Browse the code on GitHub."
+      content="Try 71 browser demos for OpenClaw skills, MCP servers, n8n workflows, AI agents, crypto and outreach. Explore the JavaScript on GitHub."
     />
-    <title>Crypto, DeFi, AI agent and outreach demos | Onchain Bureau × Wirebrain</title>
+    <title>AI agents, workflow automation and Web3 demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -183,23 +183,27 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>51 demos for <em>Web3 and growth.</em></h1>
+      <h1>71 demos for <em>AI and Web3.</em></h1>
       <p class="lead">
-        Replay a trading bot, track a sample wallet or build an AI agent workflow. Each example runs
-        in your browser with fictional data. No wallet, signup or download required.
+        Draft an OpenClaw skill, test a mock MCP server or trace an n8n workflow. Explore AI agents,
+        outreach and crypto tools in your browser. No accounts or API keys required.
       </p>
       <div class="search" role="search">
         <input
           id="query"
           type="search"
           aria-label="Search demos"
-          placeholder="Search demos, e.g. copy trading"
+          placeholder="Search demos, e.g. MCP server"
           autocomplete="off"
         />
-        <span id="count" role="status">51 demos</span>
+        <span id="count" role="status">71 demos</span>
       </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All 51</button>
+        <button data-filter="all" aria-pressed="true">All 71</button>
+        <button data-filter="claw" aria-pressed="false">OpenClaw</button>
+        <button data-filter="protocol" aria-pressed="false">MCP</button>
+        <button data-filter="flows" aria-pressed="false">n8n &amp; workflows</button>
+        <button data-filter="patterns" aria-pressed="false">Agent design</button>
         <button data-filter="bots" aria-pressed="false">Trading bots</button>
         <button data-filter="wallets" aria-pressed="false">Wallet analytics</button>
         <button data-filter="defi" aria-pressed="false">DeFi</button>
@@ -213,6 +217,422 @@
         <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
       <div class="grid gallery">
+        <div
+          class="repos"
+          data-category="claw"
+          data-terms="openclaw openclaw skills agent skills skill md openclaw skills automation"
+        >
+          <a href="openclaw-skills-builder/index.html" class="card">
+            <img src="openclaw-skills-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · OpenClaw</span>
+            <h2>OpenClaw skills builder</h2>
+            <p>
+              Create a SKILL.md draft with a name, description and instructions, then preview and
+              copy the Markdown.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/openclaw-skills-builder"
+            aria-label="OpenClaw skills builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="protocol"
+          data-terms="mcp server mcp model context protocol json rpc mcp server automation"
+        >
+          <a href="mcp-server-playground/index.html" class="card">
+            <img src="mcp-server-playground/preview.png" alt="" />
+            <span class="tag">Wirebrain · MCP</span>
+            <h2>MCP server playground</h2>
+            <p>
+              Inspect a local tools/list response and simulate a tools/call request with sample
+              inputs.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mcp-server-playground"
+            aria-label="MCP server playground source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="flows"
+          data-terms="n8n n8n workflow workflow automation low code n8n workflow automation"
+        >
+          <a href="n8n-workflow-builder/index.html" class="card">
+            <img src="n8n-workflow-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · n8n &amp; workflows</span>
+            <h2>n8n workflow builder</h2>
+            <p>
+              Route sample records through a trigger and filter, then inspect each branch of the
+              workflow.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/n8n-workflow-builder"
+            aria-label="n8n workflow builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="patterns"
+          data-terms="agent memory ai agents memory management semantic search agent memory automation"
+        >
+          <a href="ai-agent-memory/index.html" class="card">
+            <img src="ai-agent-memory/preview.png" alt="" />
+            <span class="tag">Wirebrain · Agent design</span>
+            <h2>AI agent memory</h2>
+            <p>See how relevance and recency affect which notes an agent recalls for a task.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ai-agent-memory"
+            aria-label="AI agent memory source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="claw"
+          data-terms="openclaw multi agent agent routing ai agents multi-agent routing automation"
+        >
+          <a href="openclaw-agent-routing/index.html" class="card">
+            <img src="openclaw-agent-routing/preview.png" alt="" />
+            <span class="tag">Wirebrain · OpenClaw</span>
+            <h2>OpenClaw agent routing</h2>
+            <p>
+              Compare peer, account and channel matches in a simplified multi-agent routing table.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/openclaw-agent-routing"
+            aria-label="OpenClaw agent routing source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="protocol"
+          data-terms="mcp client mcp model context protocol json rpc mcp client automation"
+        >
+          <a href="mcp-client-simulator/index.html" class="card">
+            <img src="mcp-client-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · MCP</span>
+            <h2>MCP client simulator</h2>
+            <p>Step through initialization and see which operations a sample client can request.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mcp-client-simulator"
+            aria-label="MCP client simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="flows"
+          data-terms="n8n webhooks webhook tester workflow automation n8n webhook automation"
+        >
+          <a href="n8n-webhook-tester/index.html" class="card">
+            <img src="n8n-webhook-tester/preview.png" alt="" />
+            <span class="tag">Wirebrain · n8n &amp; workflows</span>
+            <h2>n8n webhook tester</h2>
+            <p>Inspect a mock webhook event and map payload fields without exposing an endpoint.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/n8n-webhook-tester"
+            aria-label="n8n webhook tester source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="patterns"
+          data-terms="agent router ai routing ai agents multi agent agent router automation"
+        >
+          <a href="ai-agent-router/index.html" class="card">
+            <img src="ai-agent-router/preview.png" alt="" />
+            <span class="tag">Wirebrain · Agent design</span>
+            <h2>AI agent router</h2>
+            <p>
+              Send a local example prompt through routing rules and see when the fallback applies.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ai-agent-router"
+            aria-label="AI agent router source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="claw"
+          data-terms="openclaw agent workspace agents md ai assistant openclaw workspace automation"
+        >
+          <a href="openclaw-workspace-planner/index.html" class="card">
+            <img src="openclaw-workspace-planner/preview.png" alt="" />
+            <span class="tag">Wirebrain · OpenClaw</span>
+            <h2>OpenClaw workspace planner</h2>
+            <p>
+              Sort example instructions into workspace files and build a checklist for an agent
+              setup.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/openclaw-workspace-planner"
+            aria-label="OpenClaw workspace planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="protocol"
+          data-terms="mcp tools json schema mcp server model context protocol mcp tools automation"
+        >
+          <a href="mcp-tool-schema-builder/index.html" class="card">
+            <img src="mcp-tool-schema-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · MCP</span>
+            <h2>MCP tool schema builder</h2>
+            <p>Build an example tool input schema and test which inputs pass validation.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mcp-tool-schema-builder"
+            aria-label="MCP tool schema builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="flows"
+          data-terms="n8n expressions json workflow automation n8n expressions automation"
+        >
+          <a href="n8n-expression-playground/index.html" class="card">
+            <img src="n8n-expression-playground/preview.png" alt="" />
+            <span class="tag">Wirebrain · n8n &amp; workflows</span>
+            <h2>n8n expression playground</h2>
+            <p>
+              Preview a small set of field expressions against example JSON and spot missing values.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/n8n-expression-playground"
+            aria-label="n8n expression playground source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="patterns"
+          data-terms="rag retrieval evaluation information retrieval rag evaluation rag evaluation automation"
+        >
+          <a href="rag-retrieval-evaluation/index.html" class="card">
+            <img src="rag-retrieval-evaluation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Agent design</span>
+            <h2>RAG retrieval evaluation</h2>
+            <p>
+              Move a retrieval cutoff and compare precision and recall for a ranked list of
+              documents.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/rag-retrieval-evaluation"
+            aria-label="RAG retrieval evaluation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="claw"
+          data-terms="openclaw cron cron scheduler task automation cron scheduler automation"
+        >
+          <a href="openclaw-cron-scheduler/index.html" class="card">
+            <img src="openclaw-cron-scheduler/preview.png" alt="" />
+            <span class="tag">Wirebrain · OpenClaw</span>
+            <h2>OpenClaw cron scheduler preview</h2>
+            <p>
+              Build a daily or weekly UTC expression and inspect the next five scheduled times
+              offline.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/openclaw-cron-scheduler"
+            aria-label="OpenClaw cron scheduler preview source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="protocol"
+          data-terms="mcp resources mcp model context protocol resource management mcp resources automation"
+        >
+          <a href="mcp-resources-explorer/index.html" class="card">
+            <img src="mcp-resources-explorer/preview.png" alt="" />
+            <span class="tag">Wirebrain · MCP</span>
+            <h2>MCP resources explorer</h2>
+            <p>
+              Browse a mock resource catalog and preview how resources/read returns a document by
+              URI.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mcp-resources-explorer"
+            aria-label="MCP resources explorer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="flows"
+          data-terms="n8n n8n nodes data transformation workflow automation n8n nodes automation"
+        >
+          <a href="n8n-merge-node/index.html" class="card">
+            <img src="n8n-merge-node/preview.png" alt="" />
+            <span class="tag">Wirebrain · n8n &amp; workflows</span>
+            <h2>n8n Merge node simulator</h2>
+            <p>
+              Join two sample lists by field and inspect the records that match or stay separate.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/n8n-merge-node"
+            aria-label="n8n Merge node simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="patterns"
+          data-terms="llm context window token budget context engineering context window automation"
+        >
+          <a href="llm-context-window-calculator/index.html" class="card">
+            <img src="llm-context-window-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Agent design</span>
+            <h2>LLM context window calculator</h2>
+            <p>
+              Budget model context across instructions, history and response space, then identify
+              overflow.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/llm-context-window-calculator"
+            aria-label="LLM context window calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="claw"
+          data-terms="openclaw session management ai assistant agent memory openclaw session automation"
+        >
+          <a href="openclaw-session-visualizer/index.html" class="card">
+            <img src="openclaw-session-visualizer/preview.png" alt="" />
+            <span class="tag">Wirebrain · OpenClaw</span>
+            <h2>OpenClaw session visualizer</h2>
+            <p>
+              Compare how direct messages group into sessions across senders, channels and accounts.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/openclaw-session-visualizer"
+            aria-label="OpenClaw session visualizer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="protocol"
+          data-terms="mcp prompts mcp model context protocol prompt engineering mcp prompts automation"
+        >
+          <a href="mcp-prompt-builder/index.html" class="card">
+            <img src="mcp-prompt-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · MCP</span>
+            <h2>MCP prompt builder</h2>
+            <p>Preview a prompts/get result and see which template arguments still need values.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mcp-prompt-builder"
+            aria-label="MCP prompt builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="flows"
+          data-terms="workflow automation retry exponential backoff automation exponential backoff automation"
+        >
+          <a href="workflow-retry-simulator/index.html" class="card">
+            <img src="workflow-retry-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · n8n &amp; workflows</span>
+            <h2>Workflow retry simulator</h2>
+            <p>
+              Compare retry timing, backoff and attempt limits on a timeline of simulated failures.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/workflow-retry-simulator"
+            aria-label="Workflow retry simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="patterns"
+          data-terms="human in the loop approval workflow ai agents workflow automation human in the loop automation"
+        >
+          <a href="human-in-the-loop-automation/index.html" class="card">
+            <img src="human-in-the-loop-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Agent design</span>
+            <h2>Human-in-the-loop automation</h2>
+            <p>Review a sample document draft and see why an edit requires fresh approval.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/human-in-the-loop-automation"
+            aria-label="Human-in-the-loop automation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
         <div
           class="repos"
           data-category="bots"

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Try two reusable Model Context Protocol prompt templates. Fill in string arguments, inspect prompts/get and compare the rendered user messages without calling a model."
+    />
+    <title>MCP Prompt Builder and Argument Playground | Wirebrain</title>
+    <link rel="canonical" href="https://onchainalpha.github.io/mcp-prompt-builder/" />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 15px 0;
+      }
+      button,
+      select,
+      input[type="text"],
+      textarea {
+        font: inherit;
+        padding: 8px 12px;
+        border-radius: 6px;
+        border: 1px solid #465963;
+        background: var(--bg);
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button {
+        color: var(--accent);
+        font-size: 14px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: var(--bg);
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      textarea,
+      pre {
+        font: 14px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 9px 0;
+        width: 100%;
+        display: block;
+      }
+      pre {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 14px;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow: auto;
+      }
+      textarea {
+        resize: vertical;
+      }
+      select,
+      input[type="text"] {
+        width: 100%;
+        height: auto;
+        margin: 6px 0 0;
+      }
+      input[type="text"] {
+        cursor: text;
+      }
+      .field {
+        display: block;
+        margin: 12px 0;
+        font-size: 15px;
+      }
+      .check {
+        margin: 12px 0;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .step p,
+      .explain {
+        font-size: 15px;
+      }
+      .tag,
+      #result,
+      strong,
+      p,
+      code,
+      article {
+        overflow-wrap: anywhere;
+      }
+      .callout {
+        font-size: 20px;
+        color: var(--accent);
+        line-height: 1.35;
+        margin: 14px 0;
+        white-space: pre-wrap;
+      }
+      article h2 {
+        margin-bottom: 12px;
+      }
+      summary {
+        color: var(--accent);
+        cursor: pointer;
+      }
+      details {
+        margin: 12px 0 0;
+      }
+      @media (max-width: 500px) {
+        select,
+        button,
+        input[type="text"],
+        textarea,
+        pre {
+          font-size: 13px;
+        }
+        button {
+          padding: 7px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">MCP prompts / Demo</span>
+      </header>
+      <h1>Build a reusable <em>MCP prompt</em></h1>
+      <p class="lead">
+        Choose a review template, supply a topic and evidence, then inspect the user message
+        returned by a mock prompts/get request.
+      </p>
+      <noscript>Turn on JavaScript to try this simulation.</noscript>
+      <div class="grid">
+        <article>
+          <h2>Template arguments</h2>
+          <label class="field"
+            >Prompt<select id="template">
+              <option value="pilot_review">Pilot review</option>
+              <option value="interview_guide">Interview guide</option>
+            </select></label
+          >
+          <label class="field"
+            >Topic<input type="text" id="topic" value="Wallet workshop" autocomplete="off"
+          /></label>
+          <label class="field"
+            >Evidence<textarea id="evidence" rows="3">
+Six of eight participants completed the first step. Two asked what the button would do.</textarea
+            >
+          </label>
+          <label class="field"
+            >Audience · optional<input
+              type="text"
+              id="audience"
+              value="product designers"
+              autocomplete="off"
+          /></label>
+          <div class="toolbar">
+            <button id="clear">Clear topic</button><button id="reset">Reset example</button>
+          </div>
+          <details>
+            <summary>Discovery · prompts/list</summary>
+            <pre id="list"></pre>
+          </details>
+        </article>
+        <article>
+          <h2>Rendered message</h2>
+          <span id="role" class="tag"></span>
+          <p id="message" class="callout"></p>
+          <details>
+            <summary>Request · prompts/get</summary>
+            <pre id="request"></pre>
+          </details>
+          <details>
+            <summary>JSON-RPC response</summary>
+            <pre id="response"></pre>
+          </details>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The mock returns one user message per template. Required fields must contain text. Supplied
+        arguments stay in the page. Independent Wirebrain demo of MCP 2025-11-25. No official
+        affiliation, external connections or model calls.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20mcp-prompt-builder"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const json = (value) => JSON.stringify(value, null, 2);
+      const catalog = listPrompts();
+      put("list", json(catalog));
+      function render() {
+        const name = get("template").value;
+        const args = { topic: get("topic").value, evidence: get("evidence").value };
+        if (get("audience").value.trim()) args.audience = get("audience").value;
+        const request = {
+          jsonrpc: "2.0",
+          id: 2,
+          method: "prompts/get",
+          params: { name, arguments: args },
+        };
+        const reply = getPrompt(name, args);
+        const message = reply.result?.messages[0];
+        put("request", json(request));
+        put("response", json(reply));
+        put("role", message ? "Role · " + message.role : "Invalid arguments");
+        put("message", message ? message.content.text : reply.error.message);
+        put(
+          "result",
+          message
+            ? name + " returned one user message. No model was called."
+            : reply.error.message + " Error -32602.",
+        );
+      }
+      for (const id of ["template", "topic", "evidence", "audience"]) get(id).oninput = render;
+      get("clear").onclick = () => {
+        get("topic").value = "";
+        render();
+      };
+      get("reset").onclick = () => {
+        get("template").selectedIndex = 0;
+        for (const id of ["topic", "evidence", "audience"]) get(id).value = get(id).defaultValue;
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

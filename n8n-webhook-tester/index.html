@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect a mock JSON payload and map its fields to a stock record. Test missing values, rename incoming fields and preview the result without sending an HTTP request."
+    />
+    <title>n8n webhook tester demo | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/n8n-webhook-tester/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      body {
+        --accent: #8fe5cb;
+      }
+      h2 label {
+        font-size: 22px;
+      }
+      #mapping select {
+        width: 53%;
+      }
+      #mapping .field {
+        margin: 0 0 11px;
+      }
+      #mapping label {
+        font: 15px var(--mono);
+      }
+      pre {
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--accent);
+        padding: 10px;
+      }
+      #inspect {
+        font-size: 14px;
+      }
+      @media (max-width: 440px) {
+        .choice button {
+          padding: 7px;
+        }
+        .field {
+          flex-wrap: nowrap;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Webhook mapping / Demo</span>
+      </header>
+      <h1>What arrives in the <em>webhook body?</em></h1>
+      <p class="lead">
+        Inspect a mock JSON payload and map its fields to a stock record. Test missing values,
+        rename incoming fields and preview the result without sending an HTTP request.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Sample payload" class="choice">
+          <button id="complete">Full event</button><button id="partial">Missing field</button
+          ><button id="rename">New schema</button>
+        </div>
+        <span class="tag">POST · Local preview</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2><label for="payload">Mock request body</label></h2>
+          <textarea
+            id="payload"
+            rows="9"
+            maxlength="4000"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <p id="inspect"></p>
+        </article>
+        <article>
+          <h2>Field mapping</h2>
+          <div id="mapping"></div>
+          <div class="row">
+            <span class="label">Output record</span><span class="tag" id="mapped"></span>
+          </div>
+          <pre id="preview"></pre>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Independent Wirebrain illustration, unaffiliated with n8n. Use fictional JSON only. No
+        endpoint listens, no request leaves the page and no payload is saved.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20n8n-webhook-tester"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const examples = {
+        complete: { event: "delivery", sku: "INK-04", count: 12, zone: "North", fragile: false },
+        partial: { event: "delivery", sku: "INK-04", zone: "North" },
+        rename: { event: "delivery", sku: "INK-04", units: 12, zone: "North" },
+      };
+      let fields = ["sku", "count", "zone"];
+      const selectors = ["product", "quantity", "location"].map((name, i) => {
+        const label = element("label", name),
+          select = element("select"),
+          row = element("div", "", "field");
+        label.htmlFor = select.id = "source" + i;
+        select.onchange = () => {
+          fields[i] = select.value;
+          render();
+        };
+        row.append(label, select);
+        get("mapping").append(row);
+        return select;
+      });
+      function render() {
+        const text = get("payload").value;
+        for (const [id, value] of Object.entries(examples))
+          get(id).setAttribute("aria-pressed", String(text === JSON.stringify(value, null, 2)));
+        try {
+          const { keys, missing, output } = mapPayload(text, fields);
+          selectors.forEach((select, i) => {
+            select.disabled = false;
+            select.replaceChildren();
+            const choices = keys.includes(fields[i]) ? keys : [fields[i], ...keys];
+            for (const key of choices) {
+              const option = element("option", key + (keys.includes(key) ? "" : " · missing"));
+              option.value = key;
+              select.append(option);
+            }
+            select.value = fields[i];
+          });
+          get("inspect").textContent =
+            keys.length + " available fields · text, numbers and booleans";
+          get("mapped").textContent = 3 - missing.length + " / 3";
+          get("preview").textContent = JSON.stringify(output, null, 2);
+          get("result").textContent = missing.length
+            ? missing.length +
+              (missing.length === 1 ? " missing field" : " missing fields") +
+              " · " +
+              missing.join(", ") +
+              ". Choose another source or edit the body."
+            : "All 3 fields mapped. The output preserves each source value’s type.";
+        } catch (error) {
+          selectors.forEach((node) => (node.disabled = true));
+          get("mapped").textContent = "";
+          get("inspect").textContent = "Invalid request body";
+          get("preview").textContent = "Waiting for valid JSON.";
+          get("result").textContent = error.message;
+        }
+      }
+      function loadSample(id) {
+        fields = ["sku", "count", "zone"];
+        get("payload").value = JSON.stringify(examples[id], null, 2);
+        render();
+      }
+      for (const id of Object.keys(examples)) get(id).onclick = () => loadSample(id);
+      get("payload").oninput = render;
+      loadSample("complete");
+    </script>
+  </body>
+</html>
