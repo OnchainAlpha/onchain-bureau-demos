@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) · [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) · [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) · [TikTok automation planner](https://onchainalpha.github.io/tiktok-automation/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) · [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) · [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) · [Browser Use demo](https://onchainalpha.github.io/browser-use-demo/)
 
-Try 111 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 131 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) | [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) | [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) |
+| [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) | [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) | [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) |
 | --- | --- | --- |
-| [![Instagram bot simulator](./instagram-bot-simulator/preview.png)](https://onchainalpha.github.io/instagram-bot-simulator/) | [![WhatsApp automation simulator](./whatsapp-automation-simulator/preview.png)](https://onchainalpha.github.io/whatsapp-automation-simulator/) | [![Discord bot simulator](./discord-bot-simulator/preview.png)](https://onchainalpha.github.io/discord-bot-simulator/) |
+| [![Playwright automation demo](./playwright-automation/preview.png)](https://onchainalpha.github.io/playwright-automation/) | [![Selenium WebDriver demo](./selenium-webdriver-demo/preview.png)](https://onchainalpha.github.io/selenium-webdriver-demo/) | [![Puppeteer automation demo](./puppeteer-automation/preview.png)](https://onchainalpha.github.io/puppeteer-automation/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) | Replay an end-to-end form test on a local fixture and check the visible result. | [GitHub](https://github.com/OnchainAlpha/playwright-automation) |
+| [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) | Change a booking form with a WebDriver-style select and checkbox sequence and verify the outcome. | [GitHub](https://github.com/OnchainAlpha/selenium-webdriver-demo) |
+| [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) | Replay typing and filtering in a sample catalog while inspecting each browser action. | [GitHub](https://github.com/OnchainAlpha/puppeteer-automation) |
+| [Browser Use demo](https://onchainalpha.github.io/browser-use-demo/) | Walk through a browser agent task and see how a step budget affects completion on a fictional site. | [GitHub](https://github.com/OnchainAlpha/browser-use-demo) |
+| [Playwright locator playground](https://onchainalpha.github.io/playwright-locator-playground/) | Highlight elements by role and accessible name and catch locators that match more than one item. | [GitHub](https://github.com/OnchainAlpha/playwright-locator-playground) |
+| [Selenium XPath tester](https://onchainalpha.github.io/selenium-xpath-tester/) | Test XPath selectors against a local element tree and inspect matching nodes. | [GitHub](https://github.com/OnchainAlpha/selenium-xpath-tester) |
+| [Puppeteer screenshot preview](https://onchainalpha.github.io/puppeteer-screenshot/) | Adjust the viewport and clipping rectangle to preview a screenshot of a sample graphic. | [GitHub](https://github.com/OnchainAlpha/puppeteer-screenshot) |
+| [Browser automation recorder](https://onchainalpha.github.io/browser-automation-recorder/) | Record local form interactions, replay the sequence and export the steps as JSON. | [GitHub](https://github.com/OnchainAlpha/browser-automation-recorder) |
+| [Playwright auto-wait simulator](https://onchainalpha.github.io/playwright-auto-wait/) | Change when a button becomes actionable and inspect the timing of a simulated click. | [GitHub](https://github.com/OnchainAlpha/playwright-auto-wait) |
+| [Selenium explicit wait simulator](https://onchainalpha.github.io/selenium-explicit-wait/) | Change polling intervals and compare the time an element appears with the time a wait notices it. | [GitHub](https://github.com/OnchainAlpha/selenium-explicit-wait) |
+| [Puppeteer PDF generator preview](https://onchainalpha.github.io/puppeteer-pdf-generator/) | Preview page margins and calculate how sample content splits across printed pages. | [GitHub](https://github.com/OnchainAlpha/puppeteer-pdf-generator) |
+| [AI browser agent simulator](https://onchainalpha.github.io/ai-browser-agent/) | Test a local decision rule that asks for clarification when page targets are missing or ambiguous. | [GitHub](https://github.com/OnchainAlpha/ai-browser-agent) |
+| [Playwright test generator](https://onchainalpha.github.io/playwright-test-generator/) | Choose a sequence of actions and generate a readable Playwright test for a local fixture. | [GitHub](https://github.com/OnchainAlpha/playwright-test-generator) |
+| [Selenium Page Object Model](https://onchainalpha.github.io/selenium-page-object-model/) | Choose page fields and preview a reusable Python page object with Selenium locators. | [GitHub](https://github.com/OnchainAlpha/selenium-page-object-model) |
+| [Puppeteer web scraping demo](https://onchainalpha.github.io/puppeteer-web-scraping/) | Extract structured rows from a local document and inspect the resulting data. | [GitHub](https://github.com/OnchainAlpha/puppeteer-web-scraping) |
+| [Cypress testing playground](https://onchainalpha.github.io/cypress-testing-playground/) | Try a command chain on a local task list and see which assertion passes or fails. | [GitHub](https://github.com/OnchainAlpha/cypress-testing-playground) |
+| [Playwright visual testing](https://onchainalpha.github.io/playwright-visual-testing/) | Compare two rendered grids and decide how many changed pixels should fail a screenshot test. | [GitHub](https://github.com/OnchainAlpha/playwright-visual-testing) |
+| [Selenium Grid simulator](https://onchainalpha.github.io/selenium-grid-simulator/) | Match queued sessions to available browser slots and compare parallel test runs. | [GitHub](https://github.com/OnchainAlpha/selenium-grid-simulator) |
+| [Puppeteer network interception](https://onchainalpha.github.io/puppeteer-network-interception/) | Filter a fictional asset manifest and compare simulated request counts and page weight. | [GitHub](https://github.com/OnchainAlpha/puppeteer-network-interception) |
+| [RPA browser automation](https://onchainalpha.github.io/rpa-browser-automation/) | Map fictional invoice rows into a local form and hold duplicate or incomplete entries for review. | [GitHub](https://github.com/OnchainAlpha/rpa-browser-automation) |
 | [Instagram bot simulator](https://onchainalpha.github.io/instagram-bot-simulator/) | Classify sample comments by keyword and preview a reply for review while respecting opt-outs. | [GitHub](https://github.com/OnchainAlpha/instagram-bot-simulator) |
 | [WhatsApp automation simulator](https://onchainalpha.github.io/whatsapp-automation-simulator/) | Route fictional support requests by business hours and see when a person should take over. | [GitHub](https://github.com/OnchainAlpha/whatsapp-automation-simulator) |
 | [Discord bot simulator](https://onchainalpha.github.io/discord-bot-simulator/) | Try slash commands in a mock server and see how a bot handles missing or invalid arguments. | [GitHub](https://github.com/OnchainAlpha/discord-bot-simulator) |
@@ -128,7 +148,7 @@ Try 111 interactive JavaScript demos without signing up or downloading anything.
 
 ## Run the examples offline
 
-[Download all 111 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 131 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try 111 interactive demos for Instagram bots, WhatsApp automation, Discord bots, TikTok workflows, AI agents and Web3. Browse the code on GitHub."
+      content="Try 131 interactive demos for Playwright, Selenium, Puppeteer, Browser Use, social media automation, AI agents and Web3. Browse the code on GitHub."
     />
-    <title>Social media automation, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
+    <title>Browser automation, social media, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -186,28 +186,32 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>111 demos for <em>social media, AI and Web3.</em></h1>
+      <h1>131 demos for <em>automation, AI and Web3.</em></h1>
       <p class="lead">
-        Test a Discord command, try a WhatsApp support flow or review a TikTok draft. Each demo runs
-        in your browser with fictional data. No accounts or API keys required.
+        Try a Playwright locator, test an XPath expression or replay a browser agent’s steps. Each
+        demo runs in your browser with fictional data. No accounts or API keys required.
       </p>
       <div class="search" role="search">
         <input
           id="query"
           type="search"
           aria-label="Search demos"
-          placeholder="Search demos, e.g. Instagram bot"
+          placeholder="Search demos, e.g. Playwright"
           autocomplete="off"
         />
-        <span id="count" role="status">111 demos</span>
+        <span id="count" role="status">131 demos</span>
       </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All 111</button>
+        <button data-filter="all" aria-pressed="true">All 131</button>
+        <button data-filter="pw" aria-pressed="false">Playwright</button>
+        <button data-filter="se" aria-pressed="false">Selenium</button>
+        <button data-filter="pp" aria-pressed="false">Puppeteer</button>
+        <button data-filter="ba" aria-pressed="false">Browser agents &amp; testing</button>
+        <button id="more" aria-expanded="false">More categories ↓</button>
         <button data-filter="ig" aria-pressed="false">Instagram &amp; Facebook</button>
         <button data-filter="messaging" aria-pressed="false">WhatsApp &amp; Slack</button>
         <button data-filter="community" aria-pressed="false">Discord &amp; Twitch</button>
         <button data-filter="video" aria-pressed="false">TikTok &amp; YouTube</button>
-        <button id="more" aria-expanded="false">More categories ↓</button>
         <button data-filter="listings" aria-pressed="false">Listing scrapers</button>
         <button data-filter="contact" aria-pressed="false">Contact data</button>
         <button data-filter="extract" aria-pressed="false">Web scraping</button>
@@ -229,6 +233,424 @@
         <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
       <div class="grid gallery">
+        <div
+          class="repos"
+          data-category="pw"
+          data-terms="playwright playwright automation end to end testing browser automation playwright automation"
+        >
+          <a href="playwright-automation/index.html" class="card">
+            <img src="playwright-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Playwright</span>
+            <h2>Playwright automation demo</h2>
+            <p>Replay an end-to-end form test on a local fixture and check the visible result.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/playwright-automation"
+            aria-label="Playwright automation demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="se"
+          data-terms="selenium selenium webdriver selenium python browser automation selenium webdriver"
+        >
+          <a href="selenium-webdriver-demo/index.html" class="card">
+            <img src="selenium-webdriver-demo/preview.png" alt="" />
+            <span class="tag">Wirebrain · Selenium</span>
+            <h2>Selenium WebDriver demo</h2>
+            <p>
+              Change a booking form with a WebDriver-style select and checkbox sequence and verify
+              the outcome.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/selenium-webdriver-demo"
+            aria-label="Selenium WebDriver demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="pp"
+          data-terms="puppeteer browser automation headless chrome puppeteer automation puppeteer automation"
+        >
+          <a href="puppeteer-automation/index.html" class="card">
+            <img src="puppeteer-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Puppeteer</span>
+            <h2>Puppeteer automation demo</h2>
+            <p>
+              Replay typing and filtering in a sample catalog while inspecting each browser action.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/puppeteer-automation"
+            aria-label="Puppeteer automation demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ba"
+          data-terms="browser use browser agent ai agents browser automation browser use"
+        >
+          <a href="browser-use-demo/index.html" class="card">
+            <img loading="lazy" src="browser-use-demo/preview.png" alt="" />
+            <span class="tag">Wirebrain · Browser agents &amp; testing</span>
+            <h2>Browser Use demo</h2>
+            <p>
+              Walk through a browser agent task and see how a step budget affects completion on a
+              fictional site.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/browser-use-demo"
+            aria-label="Browser Use demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="pw"
+          data-terms="playwright locators accessibility ui testing playwright locators"
+        >
+          <a href="playwright-locator-playground/index.html" class="card">
+            <img loading="lazy" src="playwright-locator-playground/preview.png" alt="" />
+            <span class="tag">Wirebrain · Playwright</span>
+            <h2>Playwright locator playground</h2>
+            <p>
+              Highlight elements by role and accessible name and catch locators that match more than
+              one item.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/playwright-locator-playground"
+            aria-label="Playwright locator playground source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="se"
+          data-terms="selenium xpath xpath tester web testing xpath tester"
+        >
+          <a href="selenium-xpath-tester/index.html" class="card">
+            <img loading="lazy" src="selenium-xpath-tester/preview.png" alt="" />
+            <span class="tag">Wirebrain · Selenium</span>
+            <h2>Selenium XPath tester</h2>
+            <p>Test XPath selectors against a local element tree and inspect matching nodes.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/selenium-xpath-tester"
+            aria-label="Selenium XPath tester source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="pp"
+          data-terms="puppeteer puppeteer screenshot screenshot headless browser puppeteer screenshot"
+        >
+          <a href="puppeteer-screenshot/index.html" class="card">
+            <img loading="lazy" src="puppeteer-screenshot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Puppeteer</span>
+            <h2>Puppeteer screenshot preview</h2>
+            <p>
+              Adjust the viewport and clipping rectangle to preview a screenshot of a sample
+              graphic.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/puppeteer-screenshot"
+            aria-label="Puppeteer screenshot preview source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ba"
+          data-terms="browser automation test recorder record and replay ui testing browser automation"
+        >
+          <a href="browser-automation-recorder/index.html" class="card">
+            <img loading="lazy" src="browser-automation-recorder/preview.png" alt="" />
+            <span class="tag">Wirebrain · Browser agents &amp; testing</span>
+            <h2>Browser automation recorder</h2>
+            <p>Record local form interactions, replay the sequence and export the steps as JSON.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/browser-automation-recorder"
+            aria-label="Browser automation recorder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="pw"
+          data-terms="playwright auto waiting end to end testing testing playwright test"
+        >
+          <a href="playwright-auto-wait/index.html" class="card">
+            <img loading="lazy" src="playwright-auto-wait/preview.png" alt="" />
+            <span class="tag">Wirebrain · Playwright</span>
+            <h2>Playwright auto-wait simulator</h2>
+            <p>
+              Change when a button becomes actionable and inspect the timing of a simulated click.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/playwright-auto-wait"
+            aria-label="Playwright auto-wait simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="se"
+          data-terms="selenium webdriverwait selenium webdriver test automation explicit wait"
+        >
+          <a href="selenium-explicit-wait/index.html" class="card">
+            <img loading="lazy" src="selenium-explicit-wait/preview.png" alt="" />
+            <span class="tag">Wirebrain · Selenium</span>
+            <h2>Selenium explicit wait simulator</h2>
+            <p>
+              Change polling intervals and compare the time an element appears with the time a wait
+              notices it.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/selenium-explicit-wait"
+            aria-label="Selenium explicit wait simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="pp"
+          data-terms="puppeteer pdf generator html to pdf print css puppeteer pdf"
+        >
+          <a href="puppeteer-pdf-generator/index.html" class="card">
+            <img loading="lazy" src="puppeteer-pdf-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Puppeteer</span>
+            <h2>Puppeteer PDF generator preview</h2>
+            <p>
+              Preview page margins and calculate how sample content splits across printed pages.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/puppeteer-pdf-generator"
+            aria-label="Puppeteer PDF generator preview source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ba"
+          data-terms="ai browser agent browser agent ai agents web automation ai browser agent"
+        >
+          <a href="ai-browser-agent/index.html" class="card">
+            <img loading="lazy" src="ai-browser-agent/preview.png" alt="" />
+            <span class="tag">Wirebrain · Browser agents &amp; testing</span>
+            <h2>AI browser agent simulator</h2>
+            <p>
+              Test a local decision rule that asks for clarification when page targets are missing
+              or ambiguous.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ai-browser-agent"
+            aria-label="AI browser agent simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="pw"
+          data-terms="playwright playwright test test generator code generation playwright test generator"
+        >
+          <a href="playwright-test-generator/index.html" class="card">
+            <img loading="lazy" src="playwright-test-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Playwright</span>
+            <h2>Playwright test generator</h2>
+            <p>
+              Choose a sequence of actions and generate a readable Playwright test for a local
+              fixture.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/playwright-test-generator"
+            aria-label="Playwright test generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="se"
+          data-terms="selenium page object model selenium python test automation page object model"
+        >
+          <a href="selenium-page-object-model/index.html" class="card">
+            <img loading="lazy" src="selenium-page-object-model/preview.png" alt="" />
+            <span class="tag">Wirebrain · Selenium</span>
+            <h2>Selenium Page Object Model</h2>
+            <p>
+              Choose page fields and preview a reusable Python page object with Selenium locators.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/selenium-page-object-model"
+            aria-label="Selenium Page Object Model source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="pp"
+          data-terms="puppeteer web scraping data extraction dom puppeteer web scraping"
+        >
+          <a href="puppeteer-web-scraping/index.html" class="card">
+            <img loading="lazy" src="puppeteer-web-scraping/preview.png" alt="" />
+            <span class="tag">Wirebrain · Puppeteer</span>
+            <h2>Puppeteer web scraping demo</h2>
+            <p>Extract structured rows from a local document and inspect the resulting data.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/puppeteer-web-scraping"
+            aria-label="Puppeteer web scraping demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ba"
+          data-terms="cypress cypress testing end to end testing web testing cypress testing"
+        >
+          <a href="cypress-testing-playground/index.html" class="card">
+            <img loading="lazy" src="cypress-testing-playground/preview.png" alt="" />
+            <span class="tag">Wirebrain · Browser agents &amp; testing</span>
+            <h2>Cypress testing playground</h2>
+            <p>Try a command chain on a local task list and see which assertion passes or fails.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/cypress-testing-playground"
+            aria-label="Cypress testing playground source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="pw"
+          data-terms="playwright visual testing visual regression testing screenshot testing visual regression testing"
+        >
+          <a href="playwright-visual-testing/index.html" class="card">
+            <img loading="lazy" src="playwright-visual-testing/preview.png" alt="" />
+            <span class="tag">Wirebrain · Playwright</span>
+            <h2>Playwright visual testing</h2>
+            <p>
+              Compare two rendered grids and decide how many changed pixels should fail a screenshot
+              test.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/playwright-visual-testing"
+            aria-label="Playwright visual testing source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="se"
+          data-terms="selenium grid selenium parallel testing cross browser testing selenium grid"
+        >
+          <a href="selenium-grid-simulator/index.html" class="card">
+            <img loading="lazy" src="selenium-grid-simulator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Selenium</span>
+            <h2>Selenium Grid simulator</h2>
+            <p>Match queued sessions to available browser slots and compare parallel test runs.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/selenium-grid-simulator"
+            aria-label="Selenium Grid simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="pp"
+          data-terms="puppeteer request interception network requests web performance request interception"
+        >
+          <a href="puppeteer-network-interception/index.html" class="card">
+            <img loading="lazy" src="puppeteer-network-interception/preview.png" alt="" />
+            <span class="tag">Wirebrain · Puppeteer</span>
+            <h2>Puppeteer network interception</h2>
+            <p>
+              Filter a fictional asset manifest and compare simulated request counts and page
+              weight.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/puppeteer-network-interception"
+            aria-label="Puppeteer network interception source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="ba"
+          data-terms="rpa robotic process automation browser automation form automation robotic process automation"
+        >
+          <a href="rpa-browser-automation/index.html" class="card">
+            <img loading="lazy" src="rpa-browser-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Browser agents &amp; testing</span>
+            <h2>RPA browser automation</h2>
+            <p>
+              Map fictional invoice rows into a local form and hold duplicate or incomplete entries
+              for review.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/rpa-browser-automation"
+            aria-label="RPA browser automation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
         <div
           class="repos"
           data-category="ig"

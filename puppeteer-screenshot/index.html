@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Position a Puppeteer-style screenshot clip over a local graphic. Change the viewport or crop shape and inspect the resulting coordinates before taking a screenshot."
+    />
+    <title>Puppeteer screenshot clip preview | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/puppeteer-screenshot/" />
+    <style>
+      body {
+        --accent: #a9d2ff;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      button[aria-pressed="true"] {
+        color: var(--bg);
+      }
+      .row,
+      .choice {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .step:last-child {
+        padding-bottom: 0;
+      }
+      input[type="text"] {
+        min-width: 0;
+        width: 100%;
+        height: auto;
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        font: 15px/1.5 var(--mono);
+        padding: 10px;
+        cursor: text;
+      }
+      .choice {
+        gap: 4px;
+      }
+      .choice button {
+        border: 0;
+        padding: 7px 12px;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+      .controls output {
+        order: 0;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      pre {
+        background: var(--bg);
+        color: var(--accent);
+        border-radius: 8px;
+        padding: 13px;
+        font-size: 14px;
+      }
+      body {
+        --accent: #ffd2aa;
+      }
+      article svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: auto;
+        background: var(--bg);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .field label {
+        min-width: 40px;
+      }
+      .field input[type="range"] {
+        flex: 1;
+        min-width: 40px;
+        width: auto;
+      }
+      .field output {
+        min-width: 55px;
+        order: 0;
+      }
+      @media (max-width: 440px) {
+        .field {
+          flex-wrap: nowrap;
+        }
+        .choice button {
+          padding: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Screenshot preview / Demo</span>
+      </header>
+      <h1>What fits inside <em>the crop?</em></h1>
+      <p class="lead">
+        Position a Puppeteer-style screenshot clip over a local graphic. Change the viewport or crop
+        shape and inspect the resulting coordinates before taking a screenshot.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Clip size" class="choice">
+          <button id="wide">Wide</button><button id="square">Square</button
+          ><button id="full">Full view</button>
+        </div>
+        <label
+          >Viewport
+          <select id="viewport">
+            <option value="desktop">800 × 500</option>
+            <option value="narrow">420 × 480</option>
+          </select></label
+        ><button id="center">Center crop</button>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Viewport</h2>
+          <svg
+            id="stage"
+            viewBox="0 0 800 500"
+            role="img"
+            aria-label="Illustrated landscape with a movable crop rectangle"
+          >
+            <defs>
+              <g id="scene">
+                <rect width="800" height="500" fill="#ffffdf" />
+                <rect width="800" height="330" fill="#f3c395" />
+                <circle cx="310" cy="158" r="95" fill="#fff5c3" />
+                <path d="M0 225L95 122L260 285L495 72L800 290V500H0Z" fill="#957b98" />
+                <path d="M0 260L186 175L384 332L680 142L800 263V500H0Z" fill="#425e74" />
+                <path d="M0 321Q230 267 450 345T800 326V500H0Z" fill="#133c4c" />
+                <path
+                  d="M365 314Q520 344 350 381T600 500H315Q40 404 270 372T365 314"
+                  fill="#91d9d3"
+                />
+                <text x="30" y="58" fill="#2a3941" font-family="Georgia, serif" font-size="32">
+                  Stillwater
+                </text>
+              </g>
+            </defs>
+            <use href="#scene" />
+            <rect
+              id="frame"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          <div class="field">
+            <label for="x">Left</label><input id="x" type="range" min="0" /><output
+              id="left"
+              for="x"
+            ></output>
+          </div>
+          <div class="field">
+            <label for="y">Top</label><input id="y" type="range" min="0" /><output
+              id="top"
+              for="y"
+            ></output>
+          </div>
+        </article>
+        <article>
+          <h2>Clip preview</h2>
+          <svg id="crop" role="img" aria-label="The selected portion of Stillwater">
+            <use href="#scene" />
+          </svg>
+          <pre id="options"></pre>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Independent Wirebrain preview using a bundled graphic. It does not capture your screen,
+        access other pages or create an image file.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20puppeteer-screenshot"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      let shape = "wide";
+      function render(center = false) {
+        const plan = clipPlan(
+          get("viewport").value,
+          shape,
+          center ? undefined : Number(get("x").value),
+          center ? undefined : Number(get("y").value),
+        );
+        const { clip, viewport } = plan;
+        for (const [id, rect] of [
+          ["stage", viewport],
+          ["crop", clip],
+        ]) {
+          get(id).style.aspectRatio = rect.width + " / " + rect.height;
+          get(id).style.maxWidth = (220 * rect.width) / rect.height + "px";
+        }
+        for (const id of ["wide", "square", "full"])
+          get(id).setAttribute("aria-pressed", String(shape === id));
+        for (const [id, max, label] of [
+          ["x", plan.maxX, "left"],
+          ["y", plan.maxY, "top"],
+        ]) {
+          get(id).max = max;
+          get(id).value = clip[id];
+          get(id).disabled = max === 0;
+          get(label).value = clip[id] + " px";
+        }
+        get("stage").setAttribute("viewBox", [0, 0, viewport.width, viewport.height].join(" "));
+        for (const [key, value] of Object.entries(clip)) get("frame").setAttribute(key, value);
+        get("crop").setAttribute("viewBox", [clip.x, clip.y, clip.width, clip.height].join(" "));
+        get("options").textContent = "clip: " + JSON.stringify(clip);
+        get("result").textContent =
+          clip.width +
+          " × " +
+          clip.height +
+          " CSS pixels. Top-left corner at (" +
+          clip.x +
+          ", " +
+          clip.y +
+          ").";
+      }
+      for (const id of ["wide", "square", "full"])
+        get(id).onclick = () => {
+          shape = id;
+          render(true);
+        };
+      get("center").onclick = get("viewport").onchange = () => render(true);
+      get("x").oninput = get("y").oninput = () => render();
+      render(true);
+    </script>
+  </body>
+</html>
