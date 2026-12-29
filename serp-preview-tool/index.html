@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SERP preview tool | Wirebrain</title>
+    <meta
+      name="description"
+      content="Preview a search result title, page address and meta description in two layouts. Edit your copy and inspect the HTML tags before publishing."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #a3c6ff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+        font: 14px/1.6 var(--mono);
+      }
+      .big {
+        font-size: clamp(23px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .help {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #results {
+        max-height: 22rem;
+        overflow: auto;
+      }
+      .switch {
+        margin: 16px 0;
+        justify-content: flex-start;
+      }
+      #card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        overflow-wrap: anywhere;
+        margin-bottom: 12px;
+      }
+      #card.narrow {
+        max-width: 290px;
+      }
+      #titleView {
+        color: var(--accent);
+        font-size: 21px;
+        line-height: 1.28;
+        margin: 6px 0;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      #textView {
+        font-size: 15px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      pre {
+        font: 13px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Search snippet / Demo</span>
+      </header>
+      <h1>How will your <em>result read?</em></h1>
+      <p class="lead">
+        Preview a search result title, page address and meta description in two layouts. Edit your
+        copy and inspect the HTML tags before publishing.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Page details</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="title">Page title</label
+          ><input id="title" maxlength="300" value="Hike the Northern Coast in Three Days" />
+          <label for="address">Display URL</label
+          ><input
+            id="address"
+            maxlength="400"
+            value="https://trails.example/guides/northern-coast"
+          />
+          <label for="snippet">Meta description</label
+          ><textarea id="snippet" rows="4" maxlength="1000">
+Plan a three-day coastal hike with daily distances, tide notes and overnight stops. Download the route map before you leave.</textarea
+          >
+        </article>
+        <article>
+          <h2>Search result preview</h2>
+          <div class="row switch">
+            <button id="desktop" aria-pressed="true">Desktop</button
+            ><button id="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <div id="card">
+            <small id="addressView"></small>
+            <p id="titleView"></p>
+            <p id="textView"></p>
+          </div>
+          <div id="results"></div>
+          <details>
+            <summary>HTML tags</summary>
+            <pre id="tags"></pre>
+          </details>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        The layouts are illustrations. Search engines may change titles, descriptions and line
+        breaks. The address stays plain text. The example data is fictional. Everything runs
+        locally.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20serp-preview-tool"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+      <a href="https://onchainbureau.com/">Onchain Bureau ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get("results").append(row);
+      }
+      let mobile = false;
+      for (const id of ["desktop", "mobile"])
+        get(id).onclick = () => {
+          mobile = id === "mobile";
+          render();
+        };
+      get("reset").onclick = () => {
+        mobile = false;
+        document.querySelector("details").open = false;
+      };
+      function render() {
+        get("results").replaceChildren();
+        const r = calculate(get("title").value, get("address").value, get("snippet").value);
+        get("card").classList.toggle("narrow", mobile);
+        for (const id of ["desktop", "mobile"])
+          get(id).setAttribute("aria-pressed", String((id === "mobile") === mobile));
+        show("titleView", r.title || "Untitled page");
+        show("textView", r.description || "No description supplied");
+        show("addressView", r.address || "No address supplied");
+        show("tags", r.tags);
+        line("Title", r.titleLength + " characters");
+        line("Description", r.descriptionLength + " characters");
+        show(
+          "result",
+          (mobile ? "Mobile" : "Desktop") +
+            " preview · " +
+            r.titleLength +
+            " title characters · " +
+            r.descriptionLength +
+            " description characters",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea"))
+          input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

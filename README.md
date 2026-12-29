@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) · [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) · [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) · [Browser Use demo](https://onchainalpha.github.io/browser-use-demo/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Backlink checker](https://onchainalpha.github.io/backlink-checker/) · [Keyword research tool](https://onchainalpha.github.io/keyword-research-tool/) · [Google rank tracker](https://onchainalpha.github.io/google-rank-tracker/) · [SEO automation](https://onchainalpha.github.io/seo-automation/)
 
-Try 131 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 151 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) | [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) | [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) |
+| [Backlink checker](https://onchainalpha.github.io/backlink-checker/) | [Keyword research tool](https://onchainalpha.github.io/keyword-research-tool/) | [Google rank tracker](https://onchainalpha.github.io/google-rank-tracker/) |
 | --- | --- | --- |
-| [![Playwright automation demo](./playwright-automation/preview.png)](https://onchainalpha.github.io/playwright-automation/) | [![Selenium WebDriver demo](./selenium-webdriver-demo/preview.png)](https://onchainalpha.github.io/selenium-webdriver-demo/) | [![Puppeteer automation demo](./puppeteer-automation/preview.png)](https://onchainalpha.github.io/puppeteer-automation/) |
+| [![Backlink checker](./backlink-checker/preview.png)](https://onchainalpha.github.io/backlink-checker/) | [![Keyword research tool](./keyword-research-tool/preview.png)](https://onchainalpha.github.io/keyword-research-tool/) | [![Google rank tracker](./google-rank-tracker/preview.png)](https://onchainalpha.github.io/google-rank-tracker/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [Backlink checker](https://onchainalpha.github.io/backlink-checker/) | Check exported backlinks for a target domain and inspect link attributes. | [GitHub](https://github.com/OnchainAlpha/backlink-checker) |
+| [Keyword research tool](https://onchainalpha.github.io/keyword-research-tool/) | Prioritize keyword ideas with your own search volume and difficulty estimates. | [GitHub](https://github.com/OnchainAlpha/keyword-research-tool) |
+| [Google rank tracker](https://onchainalpha.github.io/google-rank-tracker/) | Track keyword position changes and compare ranking history from entered observations. | [GitHub](https://github.com/OnchainAlpha/google-rank-tracker) |
+| [SEO automation](https://onchainalpha.github.io/seo-automation/) | Run repeatable page checks on a batch of URLs, titles and descriptions. | [GitHub](https://github.com/OnchainAlpha/seo-automation) |
+| [Broken link checker](https://onchainalpha.github.io/broken-link-checker/) | Review exported HTTP status codes to find missing pages and other link issues. | [GitHub](https://github.com/OnchainAlpha/broken-link-checker) |
+| [Keyword clustering](https://onchainalpha.github.io/keyword-clustering/) | Group similar search phrases by shared words and adjust the similarity threshold. | [GitHub](https://github.com/OnchainAlpha/keyword-clustering) |
+| [SERP preview tool](https://onchainalpha.github.io/serp-preview-tool/) | Preview how a title, URL and description could appear on mobile and desktop. | [GitHub](https://github.com/OnchainAlpha/serp-preview-tool) |
+| [XML sitemap generator](https://onchainalpha.github.io/xml-sitemap-generator/) | Convert a list of same-host page URLs into an escaped XML sitemap. | [GitHub](https://github.com/OnchainAlpha/xml-sitemap-generator) |
+| [Internal link analyzer](https://onchainalpha.github.io/internal-link-analyzer/) | Count incoming internal links and flag pages with no inbound links in your sample. | [GitHub](https://github.com/OnchainAlpha/internal-link-analyzer) |
+| [Keyword density checker](https://onchainalpha.github.io/keyword-density-checker/) | Count a phrase in a draft and inspect how often it occurs in the text. | [GitHub](https://github.com/OnchainAlpha/keyword-density-checker) |
+| [Google Search Console dashboard](https://onchainalpha.github.io/google-search-console-dashboard/) | Filter sample query rows and compare clicks, impressions and click-through rates. | [GitHub](https://github.com/OnchainAlpha/google-search-console-dashboard) |
+| [Robots.txt generator](https://onchainalpha.github.io/robots-txt-generator/) | Create a robots.txt file with a crawler group, path rules and an optional sitemap. | [GitHub](https://github.com/OnchainAlpha/robots-txt-generator) |
+| [Anchor text analyzer](https://onchainalpha.github.io/anchor-text-analyzer/) | Measure the frequency and distribution of link labels with optional case folding. | [GitHub](https://github.com/OnchainAlpha/anchor-text-analyzer) |
+| [Long-tail keyword generator](https://onchainalpha.github.io/long-tail-keyword-generator/) | Build keyword variations with editable topics and modifiers. | [GitHub](https://github.com/OnchainAlpha/long-tail-keyword-generator) |
+| [SEO CTR calculator](https://onchainalpha.github.io/seo-ctr-calculator/) | Estimate extra organic clicks from a change in click-through rate. | [GitHub](https://github.com/OnchainAlpha/seo-ctr-calculator) |
+| [Meta tag generator](https://onchainalpha.github.io/meta-tag-generator/) | Generate escaped page titles, meta descriptions, canonical links and Open Graph tags. | [GitHub](https://github.com/OnchainAlpha/meta-tag-generator) |
+| [Backlink gap analyzer](https://onchainalpha.github.io/backlink-gap-analyzer/) | Compare referring domains to see which competitors have links your site lacks. | [GitHub](https://github.com/OnchainAlpha/backlink-gap-analyzer) |
+| [Keyword cannibalization](https://onchainalpha.github.io/keyword-cannibalization/) | Find queries shared by multiple landing pages and decide which deserve review. | [GitHub](https://github.com/OnchainAlpha/keyword-cannibalization) |
+| [SEO competitor analysis](https://onchainalpha.github.io/seo-competitor-analysis/) | Compare search position coverage across sites and identify keyword gaps. | [GitHub](https://github.com/OnchainAlpha/seo-competitor-analysis) |
+| [Schema markup generator](https://onchainalpha.github.io/schema-markup-generator/) | Build Article JSON-LD from a headline, author and canonical URL. | [GitHub](https://github.com/OnchainAlpha/schema-markup-generator) |
 | [Playwright automation demo](https://onchainalpha.github.io/playwright-automation/) | Replay an end-to-end form test on a local fixture and check the visible result. | [GitHub](https://github.com/OnchainAlpha/playwright-automation) |
 | [Selenium WebDriver demo](https://onchainalpha.github.io/selenium-webdriver-demo/) | Change a booking form with a WebDriver-style select and checkbox sequence and verify the outcome. | [GitHub](https://github.com/OnchainAlpha/selenium-webdriver-demo) |
 | [Puppeteer automation demo](https://onchainalpha.github.io/puppeteer-automation/) | Replay typing and filtering in a sample catalog while inspecting each browser action. | [GitHub](https://github.com/OnchainAlpha/puppeteer-automation) |
@@ -148,7 +168,7 @@ Try 131 interactive JavaScript demos without signing up or downloading anything.
 
 ## Run the examples offline
 
-[Download all 131 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 151 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keyword research tool | Wirebrain</title>
+    <meta
+      name="description"
+      content="Rank keyword ideas using your own monthly search estimates and difficulty scores. Adjust the difficulty cap to see which ideas stay on your shortlist."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #75eddf;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: auto;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      small {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .line {
+        overflow-wrap: anywhere;
+        min-width: 0;
+      }
+      .line > * {
+        min-width: 0;
+      }
+      output {
+        order: 0;
+        min-width: 0;
+      }
+      input[type="range"] {
+        padding: 0;
+        cursor: pointer;
+      }
+      textarea {
+        font: 14px/1.45 var(--mono);
+      }
+      .fill {
+        margin: 8px 0 16px;
+      }
+      .help {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #log {
+        max-height: 300px;
+        overflow: auto;
+      }
+      #log:empty {
+        display: none;
+      }
+      .line > span {
+        display: block;
+        color: #f2f6f5;
+        min-width: 0;
+      }
+      .line {
+        align-items: baseline;
+      }
+      input[type="range"] {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      article button:not(#reset) {
+        margin-top: 10px;
+      }
+      textarea {
+        display: block;
+      }
+      input[type="checkbox"] {
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Keywords / SEO</span>
+      </header>
+      <h1>Which keyword <em>comes first?</em></h1>
+      <p class="lead">
+        Rank keyword ideas using your own monthly search estimates and difficulty scores. Adjust the
+        difficulty cap to see which ideas stay on your shortlist.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Keyword estimates</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="terms">Keyword | monthly volume | difficulty</label>
+          <textarea spellcheck="false" maxlength="16000" rows="5" id="terms">
+trail planner | 2400 | 75
+offline trail maps | 1200 | 26
+dog friendly trails | 800 | 18
+trail packing list | 900 | 40</textarea
+          >
+          <label for="cap">Maximum difficulty <output id="capValue"></output></label>
+          <input id="cap" type="range" min="0" max="100" value="100" />
+          <button id="easy">Cap at 20</button>
+          <p class="help">
+            Enter whole numbers. Give each keyword a difficulty between 0 and 100. Separate the
+            fields with a vertical bar.
+          </p>
+        </article>
+        <article>
+          <h2>Priority score</h2>
+          <div class="big" id="state"></div>
+          <div id="log" tabindex="0" role="region" aria-label="Priority score"></div>
+        </article>
+      </section>
+      <p role="status" id="result" class="result"></p>
+      <p class="note">
+        Priority score equals monthly volume multiplied by the remaining share of the 100-point
+        difficulty scale. This custom score does not predict clicks or rankings. This tool runs
+        locally with editable, fictional examples.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20keyword-research-tool"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+      <a href="https://onchainbureau.com/">Onchain Bureau ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        const term = document.createElement("span");
+        term.textContent = label;
+        row.append(term, other);
+        get(parent).append(row);
+      }
+      get("easy").onclick = () => {
+        get("cap").value = "20";
+        render();
+      };
+      function render() {
+        get("log").replaceChildren();
+        const cap = Number(get("cap").value),
+          result = calculate(get("terms").value, cap);
+        show("capValue", cap + " / 100");
+        show("state", result.ranked[0]?.term ?? "No eligible rows");
+        for (const [index, item] of result.ranked.entries())
+          line("log", index + 1 + " · " + item.term, item.score.toLocaleString("en-US"));
+        show(
+          "result",
+          result.ranked.length +
+            " eligible · " +
+            result.excluded +
+            " above cap · " +
+            result.invalid +
+            " invalid · " +
+            result.duplicates +
+            " repeated",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

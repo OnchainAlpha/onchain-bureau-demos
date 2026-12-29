@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google rank tracker | Wirebrain</title>
+    <meta
+      name="description"
+      content="Track one keyword’s Google ranking from dated positions you enter. Compare the latest result against the previous check and the first day in your log."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #87dfd7;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+        font: 14px/1.6 var(--mono);
+      }
+      .big {
+        font-size: clamp(23px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .help {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #results {
+        max-height: 22rem;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Rank history / Demo</span>
+      </header>
+      <h1>How far did your <em>keyword move?</em></h1>
+      <p class="lead">
+        Track one keyword’s Google ranking from dated positions you enter. Compare the latest result
+        against the previous check and the first day in your log.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Keyword log</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="keyword">Search query</label
+          ><input id="keyword" maxlength="100" value="coastal hiking maps" />
+          <label for="rows">Date | Position</label
+          ><textarea id="rows" maxlength="12000" rows="5" spellcheck="false">
+2026-03-01 | 18
+2026-03-08 | 15
+2026-03-15 | 16
+2026-03-22 | 11
+2026-03-29 | 8</textarea
+          >
+          <p class="help">Enter one observation per day. Lower numbers rank higher.</p>
+          <button id="dip">Try a four-place drop</button>
+        </article>
+        <article>
+          <h2>Position history</h2>
+          <div id="state" class="big"></div>
+          <p id="summary" class="help"></p>
+          <div id="results"></div>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This tool only compares the positions you supply. It never requests live results or saves a
+        ranking history. The example data is fictional. Everything runs locally.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20google-rank-tracker"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+      <a href="https://onchainbureau.com/">Onchain Bureau ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get("results").append(row);
+      }
+      get("dip").onclick = () => {
+        get("rows").value =
+          "2026-03-01 | 18\n2026-03-08 | 15\n2026-03-15 | 10\n2026-03-22 | 6\n2026-03-29 | 10";
+        render();
+      };
+      const change = (n) =>
+        n === null ? "One check" : n > 0 ? "Up " + n : n < 0 ? "Down " + Math.abs(n) : "Unchanged";
+      function render() {
+        get("results").replaceChildren();
+        const run = calculate(get("rows").value),
+          keyword = get("keyword").value.trim() || "Untitled query";
+        show(
+          "state",
+          run.latest === null ? "No valid ranks" : "#" + run.latest + " · " + change(run.previous),
+        );
+        show(
+          "summary",
+          run.latest === null
+            ? "Enter a date and rank."
+            : run.net === null
+              ? "Add a second date to see movement."
+              : change(run.net) + " since " + run.rows[0].date,
+        );
+        run.rows
+          .slice()
+          .reverse()
+          .forEach((row, i) =>
+            line(
+              row.date,
+              "#" +
+                row.rank +
+                " · " +
+                (i === run.rows.length - 1
+                  ? "Start"
+                  : change(run.rows[run.rows.length - i - 2].rank - row.rank)),
+            ),
+          );
+        show(
+          "result",
+          keyword +
+            " · " +
+            (run.latest === null ? "No data" : change(run.previous)) +
+            " · " +
+            run.rows.length +
+            " valid dates · " +
+            run.skipped +
+            " skipped",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea"))
+          input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

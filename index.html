@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try 131 interactive demos for Playwright, Selenium, Puppeteer, Browser Use, social media automation, AI agents and Web3. Browse the code on GitHub."
+      content="Try 151 interactive demos for SEO, backlinks, keyword research, Google rank tracking, automation, AI agents and Web3. Explore the code on GitHub."
     />
-    <title>Browser automation, social media, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
+    <title>SEO tools, automation, AI and Web3 demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -186,28 +186,32 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>131 demos for <em>automation, AI and Web3.</em></h1>
+      <h1>151 demos for <em>SEO, automation, AI and Web3.</em></h1>
       <p class="lead">
-        Try a Playwright locator, test an XPath expression or replay a browser agent’s steps. Each
-        demo runs in your browser with fictional data. No accounts or API keys required.
+        Check a backlink export, group keywords or generate a sitemap. Each demo runs in your
+        browser with sample data. No accounts or API keys required.
       </p>
       <div class="search" role="search">
         <input
           id="query"
           type="search"
           aria-label="Search demos"
-          placeholder="Search demos, e.g. Playwright"
+          placeholder="Search demos, e.g. backlink checker"
           autocomplete="off"
         />
-        <span id="count" role="status">131 demos</span>
+        <span id="count" role="status">151 demos</span>
       </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All 131</button>
+        <button data-filter="all" aria-pressed="true">All 151</button>
+        <button data-filter="links" aria-pressed="false">Link analysis</button>
+        <button data-filter="kw" aria-pressed="false">Keyword research</button>
+        <button data-filter="rank" aria-pressed="false">Rank tracking</button>
+        <button data-filter="tech" aria-pressed="false">Technical SEO</button>
+        <button id="more" aria-expanded="false">More categories ↓</button>
         <button data-filter="pw" aria-pressed="false">Playwright</button>
         <button data-filter="se" aria-pressed="false">Selenium</button>
         <button data-filter="pp" aria-pressed="false">Puppeteer</button>
         <button data-filter="ba" aria-pressed="false">Browser agents &amp; testing</button>
-        <button id="more" aria-expanded="false">More categories ↓</button>
         <button data-filter="ig" aria-pressed="false">Instagram &amp; Facebook</button>
         <button data-filter="messaging" aria-pressed="false">WhatsApp &amp; Slack</button>
         <button data-filter="community" aria-pressed="false">Discord &amp; Twitch</button>
@@ -233,6 +237,394 @@
         <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
       <div class="grid gallery">
+        <div
+          class="repos"
+          data-category="links"
+          data-terms="backlinks backlink checker link building seo tools backlink checker"
+        >
+          <a href="backlink-checker/index.html" class="card">
+            <img src="backlink-checker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Link analysis</span>
+            <h2>Backlink checker</h2>
+            <p>Check exported backlinks for a target domain and inspect link attributes.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/backlink-checker"
+            aria-label="Backlink checker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="kw"
+          data-terms="keyword research keywords keyword tool seo tools keyword research"
+        >
+          <a href="keyword-research-tool/index.html" class="card">
+            <img src="keyword-research-tool/preview.png" alt="" />
+            <span class="tag">Wirebrain · Keyword research</span>
+            <h2>Keyword research tool</h2>
+            <p>Prioritize keyword ideas with your own search volume and difficulty estimates.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/keyword-research-tool"
+            aria-label="Keyword research tool source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="rank"
+          data-terms="rank tracker google ranking serp seo tools google rank tracker"
+        >
+          <a href="google-rank-tracker/index.html" class="card">
+            <img src="google-rank-tracker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Rank tracking</span>
+            <h2>Google rank tracker</h2>
+            <p>
+              Track keyword position changes and compare ranking history from entered observations.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/google-rank-tracker"
+            aria-label="Google rank tracker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="tech"
+          data-terms="seo automation technical seo seo audit seo tools seo automation"
+        >
+          <a href="seo-automation/index.html" class="card">
+            <img loading="lazy" src="seo-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain · Technical SEO</span>
+            <h2>SEO automation</h2>
+            <p>Run repeatable page checks on a batch of URLs, titles and descriptions.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/seo-automation"
+            aria-label="SEO automation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="links"
+          data-terms="broken link checker link checker http status codes technical seo broken link checker"
+        >
+          <a href="broken-link-checker/index.html" class="card">
+            <img loading="lazy" src="broken-link-checker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Link analysis</span>
+            <h2>Broken link checker</h2>
+            <p>Review exported HTTP status codes to find missing pages and other link issues.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/broken-link-checker"
+            aria-label="Broken link checker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="kw"
+          data-terms="keyword clustering keyword research clustering content strategy keyword clustering"
+        >
+          <a href="keyword-clustering/index.html" class="card">
+            <img loading="lazy" src="keyword-clustering/preview.png" alt="" />
+            <span class="tag">Wirebrain · Keyword research</span>
+            <h2>Keyword clustering</h2>
+            <p>Group similar search phrases by shared words and adjust the similarity threshold.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/keyword-clustering"
+            aria-label="Keyword clustering source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="rank"
+          data-terms="serp preview search results meta tags on page seo serp preview"
+        >
+          <a href="serp-preview-tool/index.html" class="card">
+            <img loading="lazy" src="serp-preview-tool/preview.png" alt="" />
+            <span class="tag">Wirebrain · Rank tracking</span>
+            <h2>SERP preview tool</h2>
+            <p>Preview how a title, URL and description could appear on mobile and desktop.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/serp-preview-tool"
+            aria-label="SERP preview tool source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="tech"
+          data-terms="xml sitemap sitemap generator sitemap technical seo sitemap generator"
+        >
+          <a href="xml-sitemap-generator/index.html" class="card">
+            <img loading="lazy" src="xml-sitemap-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Technical SEO</span>
+            <h2>XML sitemap generator</h2>
+            <p>Convert a list of same-host page URLs into an escaped XML sitemap.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/xml-sitemap-generator"
+            aria-label="XML sitemap generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="links"
+          data-terms="internal linking link analysis technical seo site audit internal linking"
+        >
+          <a href="internal-link-analyzer/index.html" class="card">
+            <img loading="lazy" src="internal-link-analyzer/preview.png" alt="" />
+            <span class="tag">Wirebrain · Link analysis</span>
+            <h2>Internal link analyzer</h2>
+            <p>
+              Count incoming internal links and flag pages with no inbound links in your sample.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/internal-link-analyzer"
+            aria-label="Internal link analyzer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="kw"
+          data-terms="keyword density content analysis text analysis on page seo keyword density"
+        >
+          <a href="keyword-density-checker/index.html" class="card">
+            <img loading="lazy" src="keyword-density-checker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Keyword research</span>
+            <h2>Keyword density checker</h2>
+            <p>Count a phrase in a draft and inspect how often it occurs in the text.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/keyword-density-checker"
+            aria-label="Keyword density checker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="rank"
+          data-terms="google search console search analytics seo dashboard data visualization google search console"
+        >
+          <a href="google-search-console-dashboard/index.html" class="card">
+            <img loading="lazy" src="google-search-console-dashboard/preview.png" alt="" />
+            <span class="tag">Wirebrain · Rank tracking</span>
+            <h2>Google Search Console dashboard</h2>
+            <p>Filter sample query rows and compare clicks, impressions and click-through rates.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/google-search-console-dashboard"
+            aria-label="Google Search Console dashboard source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="tech"
+          data-terms="robots txt robots txt generator web crawlers technical seo robots.txt generator"
+        >
+          <a href="robots-txt-generator/index.html" class="card">
+            <img loading="lazy" src="robots-txt-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Technical SEO</span>
+            <h2>Robots.txt generator</h2>
+            <p>
+              Create a robots.txt file with a crawler group, path rules and an optional sitemap.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/robots-txt-generator"
+            aria-label="Robots.txt generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="links"
+          data-terms="anchor text backlinks link analysis content analysis anchor text"
+        >
+          <a href="anchor-text-analyzer/index.html" class="card">
+            <img loading="lazy" src="anchor-text-analyzer/preview.png" alt="" />
+            <span class="tag">Wirebrain · Link analysis</span>
+            <h2>Anchor text analyzer</h2>
+            <p>Measure the frequency and distribution of link labels with optional case folding.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/anchor-text-analyzer"
+            aria-label="Anchor text analyzer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="kw"
+          data-terms="long tail keywords keyword generator keyword research content marketing keyword generator"
+        >
+          <a href="long-tail-keyword-generator/index.html" class="card">
+            <img loading="lazy" src="long-tail-keyword-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Keyword research</span>
+            <h2>Long-tail keyword generator</h2>
+            <p>Build keyword variations with editable topics and modifiers.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/long-tail-keyword-generator"
+            aria-label="Long-tail keyword generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="rank"
+          data-terms="ctr calculator click through rate organic traffic seo tools ctr calculator"
+        >
+          <a href="seo-ctr-calculator/index.html" class="card">
+            <img loading="lazy" src="seo-ctr-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Rank tracking</span>
+            <h2>SEO CTR calculator</h2>
+            <p>Estimate extra organic clicks from a change in click-through rate.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/seo-ctr-calculator"
+            aria-label="SEO CTR calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="tech"
+          data-terms="meta tags meta tag generator open graph html meta tag generator"
+        >
+          <a href="meta-tag-generator/index.html" class="card">
+            <img loading="lazy" src="meta-tag-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Technical SEO</span>
+            <h2>Meta tag generator</h2>
+            <p>
+              Generate escaped page titles, meta descriptions, canonical links and Open Graph tags.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/meta-tag-generator"
+            aria-label="Meta tag generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="links"
+          data-terms="backlinks competitor analysis link building seo tools backlink analysis"
+        >
+          <a href="backlink-gap-analyzer/index.html" class="card">
+            <img loading="lazy" src="backlink-gap-analyzer/preview.png" alt="" />
+            <span class="tag">Wirebrain · Link analysis</span>
+            <h2>Backlink gap analyzer</h2>
+            <p>Compare referring domains to see which competitors have links your site lacks.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/backlink-gap-analyzer"
+            aria-label="Backlink gap analyzer source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="kw"
+          data-terms="keyword cannibalization search analytics keyword research seo audit keyword cannibalization"
+        >
+          <a href="keyword-cannibalization/index.html" class="card">
+            <img loading="lazy" src="keyword-cannibalization/preview.png" alt="" />
+            <span class="tag">Wirebrain · Keyword research</span>
+            <h2>Keyword cannibalization</h2>
+            <p>Find queries shared by multiple landing pages and decide which deserve review.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/keyword-cannibalization"
+            aria-label="Keyword cannibalization source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="rank"
+          data-terms="competitor analysis keyword gap rank tracking seo tools competitor analysis"
+        >
+          <a href="seo-competitor-analysis/index.html" class="card">
+            <img loading="lazy" src="seo-competitor-analysis/preview.png" alt="" />
+            <span class="tag">Wirebrain · Rank tracking</span>
+            <h2>SEO competitor analysis</h2>
+            <p>Compare search position coverage across sites and identify keyword gaps.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/seo-competitor-analysis"
+            aria-label="SEO competitor analysis source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="tech"
+          data-terms="schema markup json ld structured data schema org schema markup"
+        >
+          <a href="schema-markup-generator/index.html" class="card">
+            <img loading="lazy" src="schema-markup-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Technical SEO</span>
+            <h2>Schema markup generator</h2>
+            <p>Build Article JSON-LD from a headline, author and canonical URL.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/schema-markup-generator"
+            aria-label="Schema markup generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
         <div
           class="repos"
           data-category="pw"

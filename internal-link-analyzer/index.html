@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Internal link analyzer | Wirebrain</title>
+    <meta
+      name="description"
+      content="Map internal links from a site export. Count unique referring pages and find paths with no inbound links in the supplied graph. Local JavaScript tool. No login or API key."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #aeccff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 14px 0 6px;
+        justify-content: space-between;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: 14px/1.5 var(--mono);
+        color: inherit;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+        margin-bottom: 12px;
+      }
+      .big {
+        font-size: clamp(24px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      .help {
+        font-size: 14px;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #log {
+        max-height: 330px;
+        overflow: auto;
+        scrollbar-color: var(--line) var(--bg);
+      }
+      .bar {
+        margin: 0 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+
+        <span class="tag">SEO / Internal links</span>
+      </header>
+      <h1>Which pages <em>stand alone?</em></h1>
+      <p class="lead">
+        Map internal links from a site export. Count unique referring pages and find paths with no
+        inbound links in the supplied graph.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Pages and links</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="links">Source path → destination path</label>
+          <textarea rows="8" id="links" maxlength="40000" spellcheck="false" autocomplete="off">
+/ /guides
+/ /store
+/guides /store
+/store /
+/journal /guides
+/field-notes</textarea
+          ><button id="connect">Link the journal from home</button>
+          <p class="help">
+            Enter two root paths per line separated by whitespace. A single path adds a page to the
+            inventory.
+          </p>
+        </article>
+        <article>
+          <h2>Inbound pages</h2>
+          <p class="big" id="total"></p>
+
+          <div id="log" tabindex="0" role="region" aria-label="Inbound pages"></div>
+          <p class="help" id="detail"></p>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Counts cover the pasted graph only. Pages missing from the export may add other inbound
+        links. All calculations run locally in your browser. The samples are fictional.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20internal-link-analyzer"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+      <a href="https://onchainbureau.com/">Onchain Bureau ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(parent, label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get(parent).append(row);
+      }
+
+      get("connect").onclick = () => {
+        const field = get("links");
+        field.value = field.value.trimEnd() + "\n/ /journal";
+        render();
+      };
+      function render() {
+        get("log").replaceChildren();
+        const r = calculate(get("links").value);
+        show("total", r.edges + " links · " + r.pages.length + " pages");
+        for (const page of r.pages)
+          line(
+            "log",
+            page.path,
+            page.inbound === 0
+              ? "No inbound"
+              : page.inbound + (page.inbound === 1 ? " source" : " sources"),
+          );
+        if (!r.pages.length) line("log", "No valid paths", "—");
+        show(
+          "detail",
+          r.invalid.length
+            ? "Skipped rows " + r.invalid.join(", ")
+            : "Each source page contributes at most one inbound link per destination.",
+        );
+        show(
+          "result",
+          r.unlinked +
+            " without inbound links · " +
+            r.repeated +
+            " repeats · " +
+            r.self +
+            " self-links · " +
+            r.invalid.length +
+            " invalid",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea,select"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea,select")) {
+          if (input.tagName === "SELECT") input.selectedIndex = 0;
+          else if (input.type === "checkbox") input.checked = input.defaultChecked;
+          else input.value = input.defaultValue;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

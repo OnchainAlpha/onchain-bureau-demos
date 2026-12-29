@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SEO competitor analysis | Wirebrain</title>
+    <meta
+      name="description"
+      content="Compare keyword coverage across your site and two competitors. Change the ranking cutoff to find queries where a rival ranks inside the target and your site falls outside it."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #c3adff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      label {
+        color: var(--subtle);
+        margin: 16px 0 6px;
+        font-size: 15px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 6px 12px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: inherit;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 110px;
+        font: 14px/1.6 var(--mono);
+      }
+      .big {
+        font-size: clamp(23px, 3vw, 34px);
+        line-height: 1.15;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+        margin: 15px 0;
+        overflow-wrap: anywhere;
+      }
+      .line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--line);
+        padding: 10px 0;
+        font-size: 15px;
+        overflow-wrap: anywhere;
+      }
+      .line strong {
+        color: var(--accent);
+      }
+      .line > * {
+        min-width: 0;
+      }
+      .help {
+        font-size: 14px;
+        margin: 10px 0;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      #results {
+        max-height: 22rem;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Competitor rankings / Demo</span>
+      </header>
+      <h1>Where do rivals <em>outrank you?</em></h1>
+      <p class="lead">
+        Compare keyword coverage across your site and two competitors. Change the ranking cutoff to
+        find queries where a rival ranks inside the target and your site falls outside it.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Keyword rankings</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <label for="rows">Query | Your site | Rival A | Rival B</label
+          ><textarea id="rows" maxlength="16000" rows="6" spellcheck="false">
+coastal map | 4 | 2 | 9
+ridge hike | 2 | 6 | 3
+trail snacks | 11 | 7 | 15
+city walks | - | 12 | 2
+camping kit | 7 | 4 | 8</textarea
+          >
+          <p class="help">
+            Use whole ranks. A dash means you confirmed the site was absent from the first 20
+            results.
+          </p>
+          <div class="row">
+            <button id="three" aria-pressed="false">Top 3</button
+            ><button id="ten" aria-pressed="true">Top 10</button
+            ><button id="twenty" aria-pressed="false">Top 20</button>
+          </div>
+        </article>
+        <article>
+          <h2>Coverage gaps</h2>
+          <div id="state" class="big"></div>
+          <p class="help" id="summary"></p>
+          <div id="results"></div>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Coverage is an unweighted count of the queries supplied. This comparison does not request
+        live rankings, estimate traffic or infer search volume. The example data is fictional.
+        Everything runs locally.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20seo-competitor-analysis"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Browse all demos ↗</a>
+      <a href="https://onchainbureau.com/">Onchain Bureau ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function line(label, value) {
+        const row = document.createElement("p"),
+          other = document.createElement("strong");
+        row.className = "line";
+        other.textContent = value;
+        row.append(label, other);
+        get("results").append(row);
+      }
+      let cutoff = 10;
+      const buttons = { three: 3, ten: 10, twenty: 20 };
+      for (const [id, value] of Object.entries(buttons))
+        get(id).onclick = () => {
+          cutoff = value;
+          render();
+        };
+      get("reset").onclick = () => {
+        cutoff = 10;
+      };
+      const display = (rank) => (rank === null ? "—" : "#" + rank);
+      function render() {
+        get("results").replaceChildren();
+        const r = calculate(get("rows").value, cutoff),
+          n = r.gaps.length;
+        for (const [id, value] of Object.entries(buttons))
+          get(id).setAttribute("aria-pressed", String(cutoff === value));
+        const label = n + (n === 1 ? " gap" : " gaps");
+        show("state", r.rows.length ? label : "No valid queries");
+        show("summary", "Top " + cutoff + " coverage across " + r.rows.length + " queries");
+        line("Your site", r.site);
+        line("Rival A", r.a);
+        line("Rival B", r.b);
+        for (const row of r.gaps)
+          line(
+            row.query,
+            "You " + display(row.site) + " · A " + display(row.a) + " · B " + display(row.b),
+          );
+        show(
+          "result",
+          "Top " +
+            cutoff +
+            " · " +
+            label +
+            " · " +
+            r.rows.length +
+            " valid queries · " +
+            r.skipped +
+            " skipped",
+        );
+      }
+      for (const input of document.querySelectorAll("input,textarea"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input,textarea"))
+          input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>
