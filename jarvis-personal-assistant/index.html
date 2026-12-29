@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Plan a focus session with a local command assistant. Try a shortcut or type your own task below."
+    />
+    <title>Jarvis personal assistant and task planner | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #c3adff;
+      }
+      .controls,
+      form,
+      .shortcuts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      form {
+        padding: 8px 10px 8px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        flex: 1;
+      }
+      input[type="text"] {
+        min-width: 120px;
+        flex: 1;
+        cursor: text;
+        background: transparent;
+        border: none;
+        height: 36px;
+        font: 15px var(--mono);
+        color: inherit;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 8px 13px;
+      }
+      form button {
+        color: var(--bg);
+        background: var(--accent);
+      }
+      .shortcut,
+      .shortcuts button {
+        font: 14px var(--mono);
+      }
+      #queue label,
+      #agenda p {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      #queue input {
+        flex-shrink: 0;
+      }
+      #agenda span {
+        display: inline-block;
+        width: 55px;
+      }
+      .bar {
+        margin-top: 18px;
+      }
+      #result {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 540px) {
+        form {
+          min-width: 100%;
+        }
+        form label {
+          width: 100%;
+        }
+        .shortcuts button {
+          padding: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body class="tasks">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Personal assistant / Demo</span>
+      </header>
+      <h1>Jarvis, <em>what fits today?</em></h1>
+      <p class="lead">
+        Plan a focus session with a local command assistant. Try a shortcut or type your own task
+        below.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <form id="console">
+          <label for="command" class="tag">Command</label
+          ><input
+            id="command"
+            type="text"
+            value="add 5m Check demo links"
+            maxlength="95"
+            spellcheck="false"
+          /><button>Run</button>
+        </form>
+        <div class="shortcuts">
+          <button id="short">plan 25m</button><button>done 1</button><button>reopen 1</button
+          ><button id="reset">Reset</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Task list</h2>
+            <span class="tag" id="open"></span>
+          </div>
+          <div id="queue"></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2 id="window"></h2>
+            <span class="tag" id="left"></span>
+          </div>
+          <div class="bar"><b id="fill"></b></div>
+          <div id="agenda"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Use add 15m followed by a task, plan 45m, done 2 or reopen 2. This rule-based demo keeps
+        tasks in memory until you refresh. No microphone, AI service or external actions.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20jarvis-personal-assistant"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      let session = startSession();
+      function draw() {
+        const { scheduled, left, deferred } = planSession(session);
+        const open = session.tasks.filter((t) => !t.done);
+        get("open").textContent = open.length + " open";
+        get("window").textContent = session.minutes + " minute plan";
+        get("left").textContent = left + "m free";
+        get("fill").style.width = (100 * (session.minutes - left)) / session.minutes + "%";
+        get("queue").replaceChildren();
+        for (const task of session.tasks) {
+          const line = document.createElement("label");
+          const box = document.createElement("input");
+          box.type = "checkbox";
+          box.checked = task.done;
+          box.onchange = () => execute((task.done ? "reopen " : "done ") + task.id);
+          const label = document.createElement(task.done ? "s" : "span");
+          label.textContent = task.id + ". " + task.title + " · " + task.minutes + "m";
+          line.append(box, label);
+          get("queue").append(line);
+        }
+        get("agenda").replaceChildren();
+        for (const task of scheduled) {
+          const row = document.createElement("p");
+          const offset = document.createElement("span");
+          offset.className = "tag";
+          offset.textContent = "+" + task.start + "m";
+          row.append(offset, task.title);
+          get("agenda").append(row);
+        }
+        get("result").textContent =
+          scheduled.length +
+          " planned · " +
+          deferred.length +
+          " left for later. " +
+          (deferred.length ? "Next in line is " + deferred[0].title + "." : "All open tasks fit.");
+      }
+      function execute(command) {
+        try {
+          session = command === "Reset" ? startSession() : runCommand(session, command);
+          draw();
+        } catch (error) {
+          get("result").textContent = error.message;
+        }
+      }
+      get("console").onsubmit = (event) => {
+        event.preventDefault();
+        execute(get("command").value);
+        get("command").select();
+      };
+      for (const button of document.querySelectorAll(".shortcuts button")) {
+        button.onclick = () => execute(button.textContent);
+      }
+      draw();
+    </script>
+  </body>
+</html>

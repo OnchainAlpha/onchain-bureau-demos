@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore how bid and ask fills affect cash and token inventory. Replay fictional quotes at a fixed $10 midpoint with adjustable spread and size."
+    />
+    <title>Crypto market making simulator | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .metrics > div:first-child,
+      #tape {
+        color: var(--accent);
+      }
+      .metrics > div:last-child,
+      .metrics > div:last-child strong {
+        color: var(--warm);
+      }
+      .metrics button {
+        margin-top: 20px;
+        background: var(--accent);
+        color: var(--bg);
+        width: 100%;
+      }
+      #ask,
+      .bar {
+        background: var(--warm);
+      }
+      button:hover {
+        filter: brightness(1.2);
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #history {
+        margin-top: 8px;
+        gap: 5px;
+      }
+      #history button {
+        padding: 5px 10px;
+      }
+      #undo {
+        margin-left: auto;
+      }
+      #tape {
+        font: 14px var(--mono);
+        min-height: 23px;
+        gap: 4px;
+        flex-wrap: wrap;
+      }
+      @media (max-width: 810px) {
+        .controls {
+          display: grid;
+          grid-template-columns: auto 1fr auto;
+        }
+        .controls > * {
+          order: 0 !important;
+        }
+        input[type="range"] {
+          width: 100%;
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Market making / Demo</span>
+      </header>
+      <h1>Fill the bid. <em>What changes?</em></h1>
+      <p class="lead">
+        Start with 500 tokens and $5,000. Fill either side of a fictional $10 market and watch how
+        much the maker can quote next.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="spread">Full spread</label>
+        <input id="spread" type="range" min="2" max="40" step="2" value="4" />
+        <output for="spread" id="width"></output>
+        <label for="size">Quote size</label>
+        <input id="size" type="range" min="25" max="250" step="25" value="100" />
+        <output for="size" id="quantity"></output>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Next quotes</h2>
+            <span class="tag">$10.00 mid</span>
+          </div>
+          <div class="row metrics">
+            <div>
+              <p>Bid · maker buys</p>
+              <div id="bidPrice" class="number"></div>
+              <p id="bidSize"></p>
+              <button id="bid">Fill bid</button>
+            </div>
+            <div>
+              <p>Ask · maker sells</p>
+              <div id="askPrice" class="number"></div>
+              <p id="askSize"></p>
+              <button id="ask">Fill ask</button>
+            </div>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Maker inventory</h2>
+            <span id="steps" class="tag"></span>
+          </div>
+          <div class="row metrics">
+            <div>
+              <strong id="tokens"></strong>
+              <p>Tokens held</p>
+            </div>
+            <div>
+              <strong id="cash"></strong>
+              <p>Cash left</p>
+            </div>
+          </div>
+          <div class="bar" aria-hidden="true"><b id="balance"></b></div>
+          <p class="math" id="mix"></p>
+          <div class="row" id="history">
+            <span class="label">Latest fills</span>
+            <button id="undo">Undo</button><button id="reset">Reset</button>
+          </div>
+          <div class="row" id="tape"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Moving either slider replays the same sequence from the start. The maker can spend only
+        available cash and sell only held tokens. The midpoint stays fixed. This example omits fees,
+        queues and price changes.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a
+          href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-market-making-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/project-terminal#test-your-bot"
+        >Explore the quote terminal ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const usd = (cents) =>
+        (cents / 100).toLocaleString("en-US", { style: "currency", currency: "USD" });
+      const sides = ["bid", "bid", "ask"];
+
+      function render() {
+        const size = Number(get("size").value);
+        const spread = Number(get("spread").value);
+        const run = simulate(sides, spread, size);
+        get("quantity").value = size;
+        get("width").value = usd(spread);
+        for (const side of ["bid", "ask"]) {
+          const capacity = run[side + "Size"];
+          get(side + "Price").textContent = usd(run[side]);
+          get(side + "Size").textContent = capacity + (capacity === 1 ? " token" : " tokens");
+          get(side).disabled = !capacity;
+        }
+        get("steps").textContent = sides.length + (sides.length === 1 ? " step" : " steps");
+        get("tokens").textContent = run.tokens.toLocaleString("en-US");
+        get("cash").textContent = usd(run.cash);
+        const share = Math.round((100 * run.tokens * 1000) / (run.tokens * 1000 + run.cash));
+        get("balance").style.width = share + "%";
+        get("mix").textContent = share + "% tokens at mid · " + (100 - share) + "% cash";
+        get("tape").replaceChildren();
+        for (const fill of run.fills.slice(-4)) {
+          const span = document.createElement("span");
+          span.textContent = fill.side + " " + fill.filled;
+          if (fill.side === "ask") span.style.color = "var(--warm)";
+          get("tape").append(span);
+        }
+        get("undo").disabled = !sides.length;
+        const limited = run.fills.filter((fill) => fill.filled < size).length;
+        get("result").textContent =
+          "The maker holds " +
+          run.tokens +
+          " tokens and " +
+          usd(run.cash) +
+          ". " +
+          (limited
+            ? "Balance limits reduced or skipped " +
+              limited +
+              (limited === 1 ? " fill." : " fills.")
+            : "The next bid can take " +
+              run.bidSize +
+              " tokens and the ask can offer " +
+              run.askSize +
+              ".");
+      }
+
+      get("bid").onclick = () => {
+        sides.push("bid");
+        render();
+      };
+      get("ask").onclick = () => {
+        sides.push("ask");
+        render();
+      };
+      get("undo").onclick = () => {
+        sides.pop();
+        render();
+      };
+      get("reset").onclick = () => {
+        sides.length = 0;
+        get("size").value = 100;
+        get("spread").value = 4;
+        render();
+      };
+      get("size").oninput = get("spread").oninput = render;
+      render();
+    </script>
+  </body>
+</html>

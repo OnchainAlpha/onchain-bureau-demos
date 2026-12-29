@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Preview a LinkedIn text post in narrow and wide layouts. Check the first three lines, count characters and clean extra spaces locally with Wirebrain."
+    />
+    <title>LinkedIn Post Preview, Formatter and Character Counter | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .choice {
+        padding: 2px;
+      }
+      .choice button {
+        font-size: 14px;
+      }
+      #draft {
+        margin: 14px 0;
+        min-height: 242px;
+        line-height: 1.55;
+      }
+      .numbers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        margin: 12px 0;
+      }
+      .numbers span {
+        font-size: 13px;
+        color: var(--subtle);
+      }
+      .numbers b {
+        display: block;
+        font-size: 22px;
+        color: var(--accent);
+        font-weight: 500;
+      }
+      .sheet {
+        margin: 16px auto;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        padding: 18px;
+        border-radius: 12px;
+      }
+      .sheet.mobile {
+        max-width: 314px;
+      }
+      .author {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .author b {
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        color: var(--bg);
+        background: var(--accent);
+      }
+      .author small {
+        display: block;
+        color: var(--subtle);
+      }
+      #copy {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #f2f6f5;
+        margin-top: 14px;
+        line-height: 1.5;
+      }
+      #copy.short {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      #toggle {
+        color: var(--accent);
+        padding: 8px 0 0;
+      }
+      #opening {
+        max-height: 7em;
+        overflow: auto;
+        margin: 6px 0 0;
+        white-space: pre-wrap;
+      }
+      .actions {
+        justify-content: flex-start;
+      }
+      .actions button {
+        border: 1px solid var(--line);
+        color: white;
+      }
+      .actions button:first-child {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Publishing / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>LinkedIn <em>post preview</em></h1>
+      <p class="lead">
+        See where your opener wraps, compare a phone with a wider feed and tidy your spacing before
+        sharing a post.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2><label for="draft">Your text</label></h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <textarea
+            id="draft"
+            autocomplete="off"
+            rows="9"
+            placeholder="Write or paste a draft here"
+          ></textarea>
+          <div class="row actions">
+            <button id="format">Clean spacing</button
+            ><button id="undo" disabled>Undo cleanup</button>
+          </div>
+          <div class="numbers">
+            <span><b id="characters"></b>Characters</span><span><b id="words"></b>Words</span>
+            <span><b id="paragraphs"></b>Paragraphs</span><span><b id="hashtags"></b>Hashtags</span>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Feed preview</h2>
+            <div class="choice" role="group" aria-label="Preview width">
+              <button id="desktop" aria-pressed="true">Desktop</button
+              ><button id="mobile" aria-pressed="false">Mobile</button>
+            </div>
+          </div>
+          <div class="sheet" id="sheet">
+            <div class="author">
+              <b>JL</b>
+              <div>Jo Lane<small>Product designer · Fictional</small></div>
+            </div>
+            <p class="short" id="copy"></p>
+            <button id="toggle" aria-expanded="false" aria-controls="copy">See more</button>
+          </div>
+          <span class="tag" id="openingLabel"></span>
+          <p id="opening"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This simulation folds after three visual lines. Your display width and LinkedIn’s actual
+        layout may differ. The counter includes spaces and line breaks and counts Unicode code
+        points. Your text stays in this tab. Nothing is published.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20linkedin-post-preview"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain campaigns ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      let mobile = false;
+      let expanded = false;
+      let previous = null;
+      const input = get("draft");
+      function render() {
+        const stats = analyzePost(input.value);
+        for (const id of ["characters", "words", "paragraphs", "hashtags"])
+          get(id).textContent = stats[id];
+        get("openingLabel").textContent =
+          "First typed line · " + stats.firstLineLength + " characters";
+        get("opening").textContent = stats.firstLine.trim()
+          ? stats.firstLine
+          : "Your first line is empty.";
+        get("sheet").classList.toggle("mobile", mobile);
+        get("mobile").setAttribute("aria-pressed", mobile);
+        get("desktop").setAttribute("aria-pressed", !mobile);
+        const copy = get("copy");
+        copy.textContent = stats.words ? input.value : "Your preview will appear here.";
+        copy.classList.add("short");
+        const folds = copy.scrollHeight > copy.clientHeight + 1;
+        get("toggle").hidden = !folds;
+        copy.classList.toggle("short", !expanded);
+        get("toggle").textContent = expanded ? "Show less" : "See more";
+        get("toggle").setAttribute("aria-expanded", expanded);
+        get("undo").disabled = previous === null;
+        get("format").disabled = cleanSpacing(input.value) === input.value;
+        const device = mobile ? "Mobile" : "Desktop";
+        get("result").textContent = !stats.words
+          ? "Write a post to preview it."
+          : device +
+            " preview · " +
+            stats.characters +
+            (stats.characters === 1 ? " character. " : " characters. ") +
+            (!folds
+              ? "The whole post fits in three lines."
+              : expanded
+                ? "Showing the full post."
+                : "Only the first three lines are visible.");
+      }
+      function changeText(value) {
+        input.value = value;
+        expanded = false;
+        render();
+      }
+      input.oninput = () => {
+        previous = null;
+        expanded = false;
+        render();
+      };
+      get("desktop").onclick = () => {
+        mobile = false;
+        expanded = false;
+        render();
+      };
+      get("mobile").onclick = () => {
+        mobile = true;
+        expanded = false;
+        render();
+      };
+      get("toggle").onclick = () => {
+        expanded = !expanded;
+        render();
+      };
+      get("format").onclick = () => {
+        previous = input.value;
+        changeText(cleanSpacing(input.value));
+      };
+      get("undo").onclick = () => {
+        const saved = previous;
+        previous = null;
+        changeText(saved);
+      };
+      get("reset").onclick = () => {
+        previous = null;
+        mobile = false;
+        changeText(examplePost());
+      };
+      window.addEventListener("resize", render);
+      changeText(examplePost());
+    </script>
+  </body>
+</html>

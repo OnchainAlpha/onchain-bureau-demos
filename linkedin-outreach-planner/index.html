@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Draft a personal LinkedIn introduction and an optional follow-up. Check the context, consent and wording locally with this free Wirebrain outreach planner."
+    />
+    <title>LinkedIn Outreach Planner and Message Preview | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      body {
+        --accent: #c3adff;
+      }
+      .field {
+        display: block;
+        margin-top: 12px;
+        color: var(--subtle);
+        font-size: 14px;
+      }
+      .field input,
+      .field select {
+        margin-top: 4px;
+        color: white;
+        font-size: 16px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      #delay {
+        flex: 1;
+      }
+      #review {
+        padding-top: 12px;
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+      }
+      .step {
+        margin-top: 20px;
+      }
+      .step p {
+        color: #edf4f6;
+        margin-top: 7px;
+      }
+      .step .label {
+        color: var(--accent);
+      }
+      #empty {
+        margin-top: 20px;
+      }
+      #gap {
+        margin-top: 8px;
+      }
+      #gap[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Outreach / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>LinkedIn <em>outreach planner</em></h1>
+      <p class="lead">
+        Turn one conversation into a personal introduction and an optional follow-up. Start with
+        someone who invited you to get in touch.
+      </p>
+      <div class="grid">
+        <article id="brief">
+          <div class="row">
+            <h2>Conversation notes</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field"
+            >First name<input type="text" autocomplete="off" maxlength="60" id="name"
+          /></label>
+          <label class="field"
+            >You mentioned…<input type="text" autocomplete="off" maxlength="220" id="context"
+          /></label>
+          <label class="field"
+            >I have…<input type="text" autocomplete="off" maxlength="220" id="resource"
+          /></label>
+          <label class="field"
+            >Conversation status<select id="state">
+              <option value="open">No reply yet</option>
+              <option value="replied">They replied</option>
+              <option value="opted-out">They opted out</option>
+            </select></label
+          >
+          <label class="check"
+            ><input id="reminder" type="checkbox" /> Include one follow-up for review</label
+          >
+          <div class="row" id="gap">
+            <label for="delay">Review after</label
+            ><input id="delay" type="range" min="1" max="30" /><output
+              id="days"
+              for="delay"
+            ></output>
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Message preview</h2>
+            <span class="tag">Draft only</span>
+          </div>
+          <p id="empty" hidden></p>
+          <div id="intro" class="step">
+            <span class="label"></span>
+            <p></p>
+          </div>
+          <div id="later" class="step">
+            <span class="label"></span>
+            <p></p>
+          </div>
+          <div id="review">
+            <label class="check"
+              ><input id="permission" type="checkbox" /> They invited contact about this
+              topic.</label
+            >
+            <label class="check"
+              ><input id="checked" type="checkbox" /> I checked the facts and exact wording.</label
+            >
+          </div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        The sample is fictional. Edits reset both review checks. A reply or opt-out stops the
+        sequence. Check for new replies and permission again before any follow-up. This tool never
+        connects to LinkedIn, sends messages or schedules reminders.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20linkedin-outreach-planner"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaigns.html">Explore Wirebrain playbooks ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function render() {
+        const b = {
+          name: get("name").value,
+          context: get("context").value,
+          resource: get("resource").value,
+          days: Number(get("delay").value),
+          state: get("state").value,
+          reminder: get("reminder").checked,
+        };
+        const { drafts, message } = planOutreach(b);
+        get("days").value = b.days + (b.days === 1 ? " day" : " days");
+        get("gap").hidden = !b.reminder || b.state !== "open";
+        get("reminder").disabled = b.state !== "open";
+        get("empty").hidden = drafts.length > 0;
+        get("empty").textContent = drafts.length ? "" : message;
+        get("review").hidden = !drafts.length;
+        ["intro", "later"].forEach((id, i) => {
+          const row = get(id);
+          const text = drafts[i] || "";
+          row.hidden = !text;
+          row.querySelector("p").textContent = text;
+          row.querySelector("span").textContent =
+            (i ? "Follow-up" : "First message") + " · " + Array.from(text).length + " characters";
+        });
+        const reviewed = get("permission").checked && get("checked").checked;
+        get("result").textContent =
+          drafts.length && reviewed
+            ? "Review complete for these drafts. Nothing has been sent."
+            : message;
+      }
+      function revise() {
+        get("permission").checked = get("checked").checked = false;
+        render();
+      }
+      function reset() {
+        const sample = exampleBrief();
+        for (const id of ["name", "context", "resource", "state"]) get(id).value = sample[id];
+        get("delay").value = sample.days;
+        get("reminder").checked = sample.reminder;
+        revise();
+      }
+      for (const el of get("brief").querySelectorAll("input,select")) el.oninput = revise;
+      get("permission").oninput = get("checked").oninput = render;
+      get("reset").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

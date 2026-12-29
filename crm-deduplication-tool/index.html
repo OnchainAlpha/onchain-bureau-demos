@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Find duplicate email addresses in two spreadsheet columns. Check conflicting names before deciding what belongs together."
+    />
+    <title>CRM deduplication tool and duplicate email finder | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      textarea {
+        display: block;
+        width: 100%;
+        margin-top: 16px;
+        resize: vertical;
+        font: 14px/1.65 var(--mono);
+        color: inherit;
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 12px;
+        tab-size: 12;
+      }
+      section {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      #issues {
+        margin-top: 15px;
+        max-height: 300px;
+        overflow: auto;
+      }
+      .flag {
+        color: var(--warm);
+      }
+      article p {
+        margin-top: 6px;
+        font-size: 15px;
+      }
+      button {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body class="crm">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">CRM data quality / Demo</span>
+      </header>
+      <h1>One inbox. <em>Two people?</em></h1>
+      <p class="lead">
+        Find duplicate email addresses in two spreadsheet columns. Check conflicting names before
+        deciding what belongs together.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label><input id="fold" type="checkbox" checked />Ignore case before the @ sign</label>
+        <div class="choice">
+          <button id="sample">Use sample</button><button id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="grid">
+        <article>
+          <h2><label for="data">Name and email</label></h2>
+          <p>Paste two tab-separated columns, one person per row.</p>
+          <textarea
+            id="data"
+            rows="9"
+            spellcheck="false"
+            autocomplete="off"
+            maxlength="80000"
+          ></textarea>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Review queue</h2>
+            <span class="tag" id="total"></span>
+          </div>
+          <div id="issues"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Everything stays in this tab. The check keeps plus tags and dots, always ignores domain case
+        and never merges records. Only the first 12 groups are shown. Clear the input when finished.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crm-deduplication-tool"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaign-answer-asks.html#crm-example"
+        >Explore Wirebrain CRM ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function draw() {
+        const result = findDuplicates(get("data").value, get("fold").checked);
+        const { duplicates, count, invalid, uniqueAddresses } = result;
+        get("total").textContent = count + " rows";
+        const list = get("issues");
+        list.replaceChildren();
+        function item(label, detail, flag) {
+          const box = document.createElement("section");
+          const title = document.createElement("strong");
+          title.textContent = label;
+          const copy = document.createElement("p");
+          copy.textContent = detail;
+          if (flag) title.className = "flag";
+          box.append(title, copy);
+          list.append(box);
+        }
+        for (const d of duplicates.slice(0, 12)) {
+          item(
+            d.address,
+            (d.conflict ? "Different names" : "Same name") +
+              " · Rows " +
+              d.rows.join(", ") +
+              " · " +
+              d.names.join(" / "),
+            d.conflict,
+          );
+        }
+        if (invalid.length)
+          item(
+            "Check row format",
+            "Missing or invalid name and email pair on rows " + invalid.join(", "),
+            true,
+          );
+        if (!list.children.length)
+          item(
+            count ? "No repeated email addresses" : "Waiting for rows",
+            count ? "No matches under this rule." : "Paste rows or choose Use sample.",
+          );
+        const conflicts = duplicates.filter((d) => d.conflict).length;
+        get("result").textContent =
+          uniqueAddresses +
+          " distinct addresses · " +
+          duplicates.length +
+          " repeated · " +
+          conflicts +
+          " with conflicting names";
+      }
+      get("sample").onclick = () => {
+        get("data").value = sampleContacts();
+        draw();
+      };
+      get("clear").onclick = () => {
+        get("data").value = "";
+        draw();
+        get("data").focus();
+      };
+      get("data").oninput = get("fold").onchange = draw;
+      get("sample").click();
+    </script>
+  </body>
+</html>

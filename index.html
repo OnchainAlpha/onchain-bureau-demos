@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Run three offline JavaScript demos and explore the Onchain Bureau and Wirebrain tools for markets, partnerships and communities."
+      content="Try Telegram bot automation, LinkedIn outreach, CRM, Jarvis task planning and crypto market making in 11 interactive demos. No signup or download required."
     />
-    <title>Demo library | Onchain Bureau × Wirebrain</title>
+    <title>Outreach, CRM and crypto demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -62,13 +62,44 @@
       .contact a {
         color: var(--accent);
       }
-      .repos {
+      .filters {
         display: flex;
         flex-wrap: wrap;
-        align-items: baseline;
-        gap: 10px 24px;
-        margin-bottom: 24px;
-        font-size: 15px;
+        gap: 8px;
+        margin-top: 24px;
+      }
+      .filters button {
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+      }
+      .repos {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border-radius: 15px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .repos[hidden] {
+        display: none;
+      }
+      .repos .card {
+        flex: 1;
+        border: none;
+        background: transparent;
+      }
+      .repos .source {
+        color: var(--subtle);
+        font-size: 14px;
+        padding: 12px 20px;
+        border-top: 1px solid var(--line);
+      }
+      .repos:hover,
+      .repos:focus-within {
+        border-color: var(--accent);
+      }
+      .repos .source:hover {
+        color: var(--accent);
       }
       .library {
         font-size: 32px;
@@ -129,47 +160,227 @@
       </header>
       <h1>Markets, partners <em>&amp; communities.</em></h1>
       <p class="lead">
-        Three interactive demos with fictional data. Open any example offline, then try changing the
-        numbers.
+        Try eleven tools right here in your browser. Start with the fictional examples or change the
+        inputs. No signup or download required.
       </p>
-      <div class="grid gallery">
-        <a href="order-book-depth/index.html" class="card depth">
-          <img src="order-book-depth/preview.png" alt="" />
-          <span class="tag">Onchain Bureau</span>
-          <h2>Would your order fit?</h2>
-          <p>
-            Sweep two order books with identical spreads. Change the size or sell into the bids to
-            find where liquidity runs out.
-          </p>
-          <b>Try the demo →</b>
-        </a>
-        <a href="wirebrain-warm-intros/index.html" class="card intros">
-          <img src="wirebrain-warm-intros/preview.png" alt="" />
-          <span class="tag">Wirebrain</span>
-          <h2>Who should make the introduction?</h2>
-          <p>
-            Rank three conversations with one founder. Move the last conversation back in time and
-            watch the first choice change.
-          </p>
-          <b>Try the demo →</b>
-        </a>
-        <a href="wirebrain-retention/index.html" class="card retention">
-          <img src="wirebrain-retention/preview.png" alt="" />
-          <span class="tag">Wirebrain</span>
-          <h2>How many members came back?</h2>
-          <p>
-            Step through three waves of new members. Count repeat participation only when everyone
-            in a group has had 30 days.
-          </p>
-          <b>Try the demo →</b>
-        </a>
-      </div>
-      <nav class="repos" aria-label="Project repositories">
-        <strong>Source on GitHub</strong>
-        <a href="https://github.com/OnchainAlpha/order-book-depth">order-book-depth ↗</a>
-        <a href="https://github.com/OnchainAlpha/wirebrain-warm-intros">wirebrain-warm-intros ↗</a>
-        <a href="https://github.com/OnchainAlpha/wirebrain-retention">wirebrain-retention ↗</a>
+      <nav class="filters" aria-label="Filter demos">
+        <button data-filter="all" aria-pressed="true">All demos · 11</button>
+        <button data-filter="outreach" aria-pressed="false">Outreach &amp; community</button>
+        <button data-filter="productivity" aria-pressed="false">CRM &amp; productivity</button>
+        <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
+      <div class="grid gallery">
+        <div class="repos retention" data-category="outreach">
+          <a href="telegram-outreach-planner/index.html" class="card">
+            <img src="telegram-outreach-planner/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>Telegram outreach planner</h2>
+            <p>
+              Plan opt-in Telegram conversations in daily batches. Check how reminders and opt-outs
+              change the review queue.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/telegram-outreach-planner"
+            aria-label="Telegram outreach planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos retention" data-category="outreach">
+          <a href="linkedin-outreach-planner/index.html" class="card">
+            <img src="linkedin-outreach-planner/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>LinkedIn outreach planner</h2>
+            <p>
+              Turn notes from a conversation into a connection message and follow-up. Review each
+              draft before using it.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/linkedin-outreach-planner"
+            aria-label="LinkedIn outreach planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos intros" data-category="productivity">
+          <a href="jarvis-personal-assistant/index.html" class="card">
+            <img src="jarvis-personal-assistant/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>Jarvis personal assistant</h2>
+            <p>
+              Type a command to plan your next 25 minutes. Fit tasks into a time budget and check
+              them off.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/jarvis-personal-assistant"
+            aria-label="Jarvis personal assistant source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos retention" data-category="outreach">
+          <a href="telegram-bot-automation/index.html" class="card">
+            <img src="telegram-bot-automation/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>Telegram bot automation</h2>
+            <p>
+              Test a bot’s commands and keyword routing. See which questions need human review
+              before connecting a bot.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/telegram-bot-automation"
+            aria-label="Telegram bot automation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos retention" data-category="outreach">
+          <a href="linkedin-post-preview/index.html" class="card">
+            <img src="linkedin-post-preview/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>LinkedIn post preview</h2>
+            <p>
+              Compare a draft on mobile and desktop. Count characters, check the opening and tidy up
+              line breaks.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/linkedin-post-preview"
+            aria-label="LinkedIn post preview source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos intros" data-category="productivity">
+          <a href="crm-deduplication-tool/index.html" class="card">
+            <img src="crm-deduplication-tool/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>CRM deduplication tool</h2>
+            <p>
+              Paste two columns to spot duplicate email addresses. Flag shared inboxes before
+              merging contacts.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crm-deduplication-tool"
+            aria-label="CRM deduplication tool source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos depth" data-category="markets">
+          <a href="order-book-depth/index.html" class="card">
+            <img src="order-book-depth/preview.png" alt="" />
+            <span class="tag">Onchain Bureau</span>
+            <h2>Order book depth simulator</h2>
+            <p>
+              Compare fills on two books with the same spread and find the order size that runs out
+              of liquidity.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/order-book-depth"
+            aria-label="Order book depth simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos depth" data-category="markets">
+          <a href="crypto-market-making-simulator/index.html" class="card">
+            <img src="crypto-market-making-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau</span>
+            <h2>Crypto market making simulator</h2>
+            <p>
+              Change the quotes and simulate fills. See how each trade changes inventory and
+              available cash.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-market-making-simulator"
+            aria-label="Crypto market making simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos depth" data-category="markets">
+          <a href="token-unlock-calculator/index.html" class="card">
+            <img src="token-unlock-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau</span>
+            <h2>Token unlock calculator</h2>
+            <p>
+              Explore a token vesting schedule. Check how many tokens unlock at the cliff and on
+              later dates.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/token-unlock-calculator"
+            aria-label="Token unlock calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos intros" data-category="productivity">
+          <a href="wirebrain-warm-intros/index.html" class="card">
+            <img src="wirebrain-warm-intros/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>Warm introduction finder</h2>
+            <p>
+              Rank three conversations with one founder. Change the date to see who is best placed
+              to introduce you.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/wirebrain-warm-intros"
+            aria-label="Warm introduction finder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div class="repos retention" data-category="outreach">
+          <a href="wirebrain-retention/index.html" class="card">
+            <img src="wirebrain-retention/preview.png" alt="" />
+            <span class="tag">Wirebrain</span>
+            <h2>Community retention calculator</h2>
+            <p>
+              Find out who came back in the final week. Compare the result on different reporting
+              dates.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/wirebrain-retention"
+            aria-label="Community retention calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+      </div>
+      <script>
+        const buttons = document.querySelectorAll("[data-filter]");
+        for (const button of buttons) {
+          button.onclick = () => {
+            for (const entry of buttons) entry.setAttribute("aria-pressed", entry === button);
+            const filter = button.dataset.filter;
+            for (const card of document.querySelectorAll("[data-category]")) {
+              card.hidden = filter !== "all" && filter !== card.dataset.category;
+            }
+          };
+        }
+      </script>
       <p class="contact">
         <strong>Want the rest of the code?</strong> Join
         <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral or email

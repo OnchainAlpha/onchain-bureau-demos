@@ -1,22 +1,34 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Order book simulator](https://onchainalpha.github.io/order-book-depth/) · [Warm introductions](https://onchainalpha.github.io/wirebrain-warm-intros/) · [Community retention](https://onchainalpha.github.io/wirebrain-retention/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Telegram outreach](https://onchainalpha.github.io/telegram-outreach-planner/) · [LinkedIn outreach](https://onchainalpha.github.io/linkedin-outreach-planner/) · [Jarvis assistant](https://onchainalpha.github.io/jarvis-personal-assistant/) · [Market making](https://onchainalpha.github.io/crypto-market-making-simulator/)
 
-Try three interactive JavaScript demos in your browser without signing up or downloading anything. Each example uses fictional data and includes source code and tests.
+Try eleven interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
+| [Telegram outreach planner](https://onchainalpha.github.io/telegram-outreach-planner/) | [LinkedIn post preview](https://onchainalpha.github.io/linkedin-post-preview/) | [Order book depth](https://onchainalpha.github.io/order-book-depth/) |
+| --- | --- | --- |
+| [![Telegram outreach planner](./telegram-outreach-planner/preview.png)](https://onchainalpha.github.io/telegram-outreach-planner/) | [![LinkedIn post preview](./linkedin-post-preview/preview.png)](https://onchainalpha.github.io/linkedin-post-preview/) | [![Order book depth comparison](./order-book-depth/preview.png)](https://onchainalpha.github.io/order-book-depth/) |
+
+## Interactive demos and source code
+
+| Live demo | What you can try | Code |
+| --- | --- | --- |
+| [Telegram outreach planner](https://onchainalpha.github.io/telegram-outreach-planner/) | Plan opt-in Telegram conversations in daily batches. Check how reminders and opt-outs change the review queue. | [GitHub](https://github.com/OnchainAlpha/telegram-outreach-planner) |
+| [LinkedIn outreach planner](https://onchainalpha.github.io/linkedin-outreach-planner/) | Turn notes from a conversation into a connection message and follow-up. Review each draft before using it. | [GitHub](https://github.com/OnchainAlpha/linkedin-outreach-planner) |
+| [Jarvis personal assistant](https://onchainalpha.github.io/jarvis-personal-assistant/) | Type a command to plan your next 25 minutes. Fit tasks into a time budget and check them off. | [GitHub](https://github.com/OnchainAlpha/jarvis-personal-assistant) |
+| [Telegram bot automation](https://onchainalpha.github.io/telegram-bot-automation/) | Test a bot’s commands and keyword routing. See which questions need human review before connecting a bot. | [GitHub](https://github.com/OnchainAlpha/telegram-bot-automation) |
+| [LinkedIn post preview](https://onchainalpha.github.io/linkedin-post-preview/) | Compare a draft on mobile and desktop. Count characters, check the opening and tidy up line breaks. | [GitHub](https://github.com/OnchainAlpha/linkedin-post-preview) |
+| [CRM deduplication tool](https://onchainalpha.github.io/crm-deduplication-tool/) | Paste two columns to spot duplicate email addresses. Flag shared inboxes before merging contacts. | [GitHub](https://github.com/OnchainAlpha/crm-deduplication-tool) |
+| [Order book depth simulator](https://onchainalpha.github.io/order-book-depth/) | Compare fills on two books with the same spread and find the order size that runs out of liquidity. | [GitHub](https://github.com/OnchainAlpha/order-book-depth) |
+| [Crypto market making simulator](https://onchainalpha.github.io/crypto-market-making-simulator/) | Change the quotes and simulate fills. See how each trade changes inventory and available cash. | [GitHub](https://github.com/OnchainAlpha/crypto-market-making-simulator) |
+| [Token unlock calculator](https://onchainalpha.github.io/token-unlock-calculator/) | Explore a token vesting schedule. Check how many tokens unlock at the cliff and on later dates. | [GitHub](https://github.com/OnchainAlpha/token-unlock-calculator) |
+| [Warm introduction finder](https://onchainalpha.github.io/wirebrain-warm-intros/) | Rank three conversations with one founder. Change the date to see who is best placed to introduce you. | [GitHub](https://github.com/OnchainAlpha/wirebrain-warm-intros) |
+| [Community retention calculator](https://onchainalpha.github.io/wirebrain-retention/) | Find out who came back in the final week. Compare the result on different reporting dates. | [GitHub](https://github.com/OnchainAlpha/wirebrain-retention) |
+
 ## Run the examples offline
 
-[Download all three demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. No signup, API key or package installation is needed. Each project also has its own GitHub repository.
-
-| [Order book depth and slippage](https://github.com/OnchainAlpha/order-book-depth) | [Warm introduction finder](https://github.com/OnchainAlpha/wirebrain-warm-intros) | [Community retention calculator](https://github.com/OnchainAlpha/wirebrain-retention) |
-| --- | --- | --- |
-| [![Two books with a 20 basis point spread fill 1,000 tokens at average prices of $10.0200 and $10.1308.](./order-book-depth/preview.png)](https://onchainalpha.github.io/order-book-depth/) | [![Maya scores 4 out of 5, Theo scores 2.5 and Jules has no reply.](./wirebrain-warm-intros/preview.png)](https://onchainalpha.github.io/wirebrain-warm-intros/) | [![A completed sample of 150 members shows 90 activated and 60 retained, or 40 percent.](./wirebrain-retention/preview.png)](https://onchainalpha.github.io/wirebrain-retention/) |
-| Two books have the same spread. A 1,000-token purchase costs **$110.80 more** in one. | Can **7 recent messages** outweigh a 38-message thread? Change the date and find out. | **60 of 150** members returned. See how the result changes when some have had fewer than 30 days. |
-| [GitHub repo](https://github.com/OnchainAlpha/order-book-depth) · [Local example](./order-book-depth/) | [GitHub repo](https://github.com/OnchainAlpha/wirebrain-warm-intros) · [Local example](./wirebrain-warm-intros/) | [GitHub repo](https://github.com/OnchainAlpha/wirebrain-retention) · [Local example](./wirebrain-retention/) |
-
-Run all tests with `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display. The examples never read an account, send a message or place an order.
+[Download all eleven demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 
