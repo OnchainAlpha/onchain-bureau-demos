@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Map a three-step email sequence with adjustable delays, weekend pauses and stop rules. Preview when to review a reply or opt-out without sending email."
+    />
+    <title>Email Sequence Builder and Follow-Up Timeline | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      body {
+        --accent: #a8bbff;
+      }
+      form {
+        margin: 0;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        color: var(--subtle);
+        margin-top: 14px;
+      }
+      .field > :is(input, textarea, select) {
+        margin-top: 5px;
+        font-size: 16px;
+        color: white;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .item p {
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .item:last-child {
+        padding-bottom: 0;
+      }
+      .summary {
+        color: var(--accent);
+        margin: 14px 0;
+        font-size: 22px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .detail {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .bar {
+        margin-top: 8px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      article label {
+        min-width: 0;
+      }
+      .grid input[type="range"] {
+        width: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Planning / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>Email sequence <em>builder</em></h1>
+      <p class="lead">
+        Plan three points to review a conversation. Adjust the gaps, skip weekends and see what
+        happens if a reply arrives between steps.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Review rules</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field"
+            >Start day<select id="start">
+              <option value="0">Monday</option>
+              <option value="1">Tuesday</option>
+              <option value="2">Wednesday</option>
+              <option value="3">Thursday</option>
+              <option value="4">Friday</option>
+              <option value="5">Saturday</option>
+              <option value="6">Sunday</option>
+            </select></label
+          >
+          <div class="row item">
+            <label for="gap">First gap</label><output id="firstLabel" for="gap"></output>
+          </div>
+          <input id="gap" type="range" min="1" max="30" />
+          <div class="row item">
+            <label for="last">Second gap</label><output id="lastLabel" for="last"></output>
+          </div>
+          <input id="last" type="range" min="1" max="30" />
+          <label class="check"
+            ><input type="checkbox" id="weekdays" />Move weekend reviews to Monday</label
+          >
+          <label class="field"
+            >Simulate an event<select id="event">
+              <option value="none">No reply</option>
+              <option value="reply">Reply after first review</option>
+              <option value="late">Reply after second review</option>
+              <option value="pause">Pause after first review</option>
+              <option value="blocked">Opted out before start</option>
+            </select></label
+          >
+        </article>
+        <article>
+          <h2>Review timeline</h2>
+          <div id="timeline"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Gaps count calendar days from the previous adjusted review. Check permission and current
+        replies again at every step. This fictional planner has no timer, inbox access or delivery
+        action.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20email-sequence-builder"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain campaigns ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function render() {
+        const options = {
+          start: Number(get("start").value),
+          gap: Number(get("gap").value),
+          last: Number(get("last").value),
+          weekdays: get("weekdays").checked,
+          event: get("event").value,
+        };
+        const plan = sequencePlan(options);
+        const duration = (n) => n + (n === 1 ? " day" : " days");
+        put("firstLabel", duration(options.gap));
+        put("lastLabel", duration(options.last));
+        const timeline = get("timeline");
+        timeline.replaceChildren();
+        const prompts = [
+          "Confirm permission and check the opening note.",
+          "Check for replies and decide whether a follow-up adds value.",
+          "Review once more, then close the sequence.",
+        ];
+        plan.forEach(({ day, offset, moved }, i) => {
+          const block = document.createElement("section");
+          block.className = "item";
+          const title = document.createElement("span");
+          title.className = "tag";
+          title.textContent =
+            "Step " + (i + 1) + " · Day " + offset + (moved ? " · Moved " + duration(moved) : "");
+          const value = document.createElement("strong");
+          value.textContent = day;
+          const prompt = document.createElement("p");
+          prompt.textContent = prompts[i];
+          block.append(title, value, prompt);
+          timeline.append(block);
+        });
+        if (!plan.length) timeline.textContent = "Recipient removed from the plan.";
+        const reply =
+          "Reply received. Stop after step " + plan.length + " and review the response.";
+        put(
+          "result",
+          options.event === "blocked"
+            ? "Opted out. No reviews planned."
+            : options.event === "pause"
+              ? "Paused after step 1. Later reviews are on hold."
+              : options.event === "none"
+                ? "3 reviews over " +
+                  duration(plan[2].offset - plan[0].offset) +
+                  ". Nothing is scheduled."
+                : reply,
+        );
+      }
+      function reset() {
+        for (const [key, value] of Object.entries(samplePlan())) {
+          if (key === "weekdays") get(key).checked = value;
+          else get(key).value = value;
+        }
+        render();
+      }
+      for (const key of Object.keys(samplePlan())) get(key).oninput = render;
+      get("reset").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Plan a relevant cold email, edit the exact message and review permission and opt-outs. Try Wirebrain’s offline draft editor without connecting an inbox."
+    />
+    <title>Cold Email Outreach Planner and Draft Editor | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      body {
+        --accent: #c3adff;
+      }
+      form {
+        margin: 0;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        color: var(--subtle);
+        margin-top: 14px;
+      }
+      .field > :is(input, textarea, select) {
+        margin-top: 5px;
+        font-size: 16px;
+        color: white;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .item p {
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .item:last-child {
+        padding-bottom: 0;
+      }
+      .summary {
+        color: var(--accent);
+        margin: 14px 0;
+        font-size: 22px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .detail {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .bar {
+        margin-top: 8px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      article label {
+        min-width: 0;
+      }
+      .grid input[type="range"] {
+        width: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Outreach / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>Cold email <em>draft editor</em></h1>
+      <p class="lead">
+        Write a first email around one verifiable detail. Explain why your offer fits and give the
+        recipient an easy way to decline.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Why this person?</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field"
+            >Recipient’s first name<input type="text" id="name" autocomplete="off"
+          /></label>
+          <label class="field">A verified detail<textarea id="fact" rows="2"></textarea></label>
+          <label class="field">Your relevant offer<textarea id="offer" rows="3"></textarea></label>
+          <label class="field">Your name<input id="sender" type="text" autocomplete="off" /></label>
+          <label class="check"><input type="checkbox" id="blocked" />Opted out</label>
+        </article>
+        <article>
+          <div class="row">
+            <h2>First email</h2>
+            <button id="rebuild">Rebuild draft</button>
+          </div>
+          <label class="field">Edit the exact text<textarea id="draft" rows="10"></textarea></label>
+          <p class="detail" id="words"></p>
+          <label class="check"
+            ><input type="checkbox" id="permission" />I have permission to contact this
+            person.</label
+          >
+          <label class="check"
+            ><input type="checkbox" id="review" />I checked the facts, wording and opt-out.</label
+          >
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Use only verified facts and respect each person’s contact preferences. The fictional example
+        never connects to an inbox, verifies consent or sends email.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20cold-email-outreach"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaigns.html">Explore Wirebrain playbooks ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const keys = ["name", "fact", "offer", "sender"];
+      let edited = false;
+      let stale = false;
+      function status() {
+        const ready = !!get("draft").value.trim() && !stale && !get("blocked").checked;
+        for (const id of ["permission", "review"]) get(id).disabled = !ready;
+        put("words", (get("draft").value.match(/\S+/gu)?.length ?? 0) + " words");
+        put(
+          "result",
+          get("blocked").checked
+            ? "Opted out. No draft is available."
+            : stale
+              ? "Notes changed. Rebuild the draft to apply them and replace your edits."
+              : !ready
+                ? "Complete the notes and draft first."
+                : get("permission").checked && get("review").checked
+                  ? "Review complete. Nothing was sent."
+                  : "Draft only. Check permission and exact wording.",
+        );
+      }
+      function uncheck() {
+        get("permission").checked = get("review").checked = false;
+      }
+      function rebuild() {
+        const blocked = get("blocked").checked;
+        const body = composeEmail({
+          ...Object.fromEntries(keys.map((k) => [k, get(k).value])),
+          blocked,
+        });
+        edited = stale = false;
+        get("draft").value = body;
+        get("draft").disabled = !body;
+        uncheck();
+        status();
+      }
+      function reset() {
+        const sample = sampleContext();
+        for (const k of keys) get(k).value = sample[k];
+        get("blocked").checked = false;
+        rebuild();
+      }
+      for (const k of keys)
+        get(k).oninput = () => {
+          if (!edited) return rebuild();
+          stale = true;
+          uncheck();
+          status();
+        };
+      get("draft").oninput = () => {
+        edited = true;
+        uncheck();
+        status();
+      };
+      get("permission").oninput = get("review").oninput = status;
+      get("blocked").oninput = get("rebuild").onclick = rebuild;
+      get("reset").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

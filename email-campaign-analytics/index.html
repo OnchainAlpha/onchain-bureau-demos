@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Measure delivery, bounce, reply and meeting rates with explicit denominators. Compare campaign funnel stages using this offline Wirebrain email analytics calculator."
+    />
+    <title>Email Campaign Analytics and Reply Rate Calculator | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      body {
+        --accent: #84ded6;
+      }
+      form {
+        margin: 0;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        color: var(--subtle);
+        margin-top: 14px;
+      }
+      .field > :is(input, textarea, select) {
+        margin-top: 5px;
+        font-size: 16px;
+        color: white;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .item p {
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .item:last-child {
+        padding-bottom: 0;
+      }
+      .summary {
+        color: var(--accent);
+        margin: 14px 0;
+        font-size: 22px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .detail {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .bar {
+        margin-top: 8px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      article label {
+        min-width: 0;
+      }
+      .grid input[type="range"] {
+        width: 100%;
+        display: block;
+      }
+      .field {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .field input[type="number"] {
+        max-width: 118px;
+        min-width: 0;
+        width: 100%;
+        padding: 8px;
+        height: auto;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        background: var(--bg);
+        cursor: text;
+      }
+      .item {
+        margin-top: 8px;
+        padding: 7px 0;
+      }
+      .item span {
+        font-size: 14px;
+      }
+      .item strong {
+        color: var(--accent);
+      }
+      .bar {
+        height: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Measurement / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>Email campaign <em>analytics</em></h1>
+      <p class="lead">
+        Trace a single email campaign from first attempts to booked meetings. See which audience
+        each rate actually measures.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Unique recipients</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field"
+            >Attempted<input type="number" id="attempted" min="0" step="1"
+          /></label>
+          <label class="field">Bounced<input type="number" id="bounced" min="0" step="1" /></label>
+          <label class="field">Replied<input type="number" id="replies" min="0" step="1" /></label>
+          <label class="field"
+            >Positive replies<input type="number" id="positive" min="0" step="1"
+          /></label>
+          <label class="field"
+            >Booked a meeting<input type="number" id="meetings" min="0" step="1"
+          /></label>
+          <div class="item"><button id="clear">Clear counts</button></div>
+        </article>
+        <article>
+          <h2>Conversion by stage</h2>
+          <div id="metrics"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Use one final outcome per person at each stage. The sample assumes every attempt has either
+        delivered or bounced, with no pending results. A dash means the denominator is zero. No
+        inbox data is requested.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20email-campaign-analytics"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/results.html">Explore campaign reports ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const keys = Object.keys(sampleCounts());
+      function render() {
+        const box = get("metrics");
+        box.replaceChildren();
+        const data = Object.fromEntries(keys.map((k) => [k, get(k).valueAsNumber]));
+        const percent = (n) => (n === null ? "—" : (n * 100).toFixed(2) + "%");
+        try {
+          const r = campaignRates(data);
+          const items = [
+            ["Delivered / attempted", r.deliveryRate],
+            ["Bounced / attempted", r.bounceRate],
+            ["Replies / delivered", r.replyRate],
+            ["Positive / replies", r.positiveShare],
+            ["Meetings / positive", r.meetingConversion],
+            ["Meetings / delivered", r.meetingYield],
+          ];
+          for (const [name, value] of items) {
+            const item = document.createElement("section");
+            item.className = "item";
+            const row = document.createElement("div");
+            row.className = "row";
+            const label = document.createElement("span");
+            label.textContent = name;
+            const rate = document.createElement("strong");
+            rate.textContent = percent(value);
+            const bar = document.createElement("div");
+            bar.className = "bar";
+            const fill = document.createElement("b");
+            fill.style.width = percent(value ?? 0);
+            bar.append(fill);
+            row.append(label, rate);
+            item.append(row, bar);
+            box.append(item);
+          }
+          put(
+            "result",
+            r.delivered
+              ? data.replies +
+                  " replies from " +
+                  r.delivered +
+                  " deliveries. Reply rate " +
+                  percent(r.replyRate) +
+                  ". Meeting yield " +
+                  percent(r.meetingYield) +
+                  "."
+              : "No deliveries yet. Reply rate is unavailable.",
+          );
+        } catch (error) {
+          put("result", error.message);
+        }
+      }
+      function loadSample(clear = false) {
+        for (const [key, n] of Object.entries(sampleCounts())) get(key).value = clear ? 0 : n;
+        render();
+      }
+      for (const key of keys) get(key).oninput = render;
+      get("reset").onclick = () => loadSample();
+      get("clear").onclick = () => loadSample(true);
+      loadSample();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rank sample opportunities using adjustable weights for fit, engagement and timing. Inspect each rating and compare tied scores."
+    />
+    <title>Lead scoring tool for ranking sales opportunities | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #c3adff;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article label {
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Lead scoring / Demo</span>
+      </header>
+      <h1>Which lead <em>comes first?</em></h1>
+      <p class="lead">
+        One team fits the product, another has asked for a walkthrough, and a third needs a solution
+        this month. Change the weights to rank their priorities.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+
+      <div class="grid">
+        <article>
+          <h2>Relative weights</h2>
+          <label for="fit">Product fit <output for="fit" id="fitOut"></output></label
+          ><input id="fit" type="range" min="0" max="100" value="50" step="5" /><label
+            for="interest"
+            >Engagement <output for="interest" id="interestOut"></output></label
+          ><input id="interest" type="range" min="0" max="100" value="30" step="5" /><label
+            for="timing"
+            >Timing <output for="timing" id="timingOut"></output></label
+          ><input id="timing" type="range" min="0" max="100" value="20" step="5" />
+          <p class="math" id="total"></p>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Review order</h2>
+            <span class="tag">Score / 100</span>
+          </div>
+          <div id="ranking"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Each fictional opportunity has three ratings from 0 to 5. Weights are scaled to their total.
+        A high score signals a match to your criteria and gives no probability of a sale.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20lead-scoring-tool"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaign-answer-asks.html#crm-example"
+        >See partner qualification in Wirebrain ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const fmt = (n) => n.toLocaleString("en-US");
+      function render() {
+        const weights = ["fit", "interest", "timing"].map((id) => {
+          show(id + "Out", number(id));
+          return number(id);
+        });
+        const rows = rank(opportunities, weights);
+        show("total", "Total weight · " + fmt(weights.reduce((a, b) => a + b, 0)));
+        get("ranking").replaceChildren();
+        for (const { name, ratings, score } of rows) {
+          const row = document.createElement("div");
+          row.className = "row mini";
+          const label = document.createElement("strong");
+          label.textContent = name;
+          const value = document.createElement("span");
+          value.textContent = score.toFixed(1);
+          row.append(label, value);
+          const detail = document.createElement("p");
+          detail.textContent =
+            "Fit " + ratings[0] + " · Engagement " + ratings[1] + " · Timing " + ratings[2];
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          const fill = document.createElement("b");
+          fill.style.width = score + "%";
+          bar.append(fill);
+          get("ranking").append(row, detail, bar);
+        }
+        if (!rows.length) {
+          show("result", "Choose at least one positive weight to rank the opportunities.");
+          return;
+        }
+        const winners = rows.filter((r) => r.score === rows[0].score);
+        show(
+          "result",
+          winners.map((r) => r.name).join(" and ") +
+            (winners.length > 1 ? " tie for first" : " ranks first") +
+            " with " +
+            rows[0].score.toFixed(1) +
+            " points out of 100.",
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

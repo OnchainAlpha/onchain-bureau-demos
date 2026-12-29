@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Build a probability-weighted revenue forecast. Set open amounts and closing probabilities by stage and compare expected bookings with your target."
+    />
+    <title>Sales pipeline forecast by deal stage | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #ffc594;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article label {
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      input[type="number"] {
+        background: var(--bg);
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        height: 31px;
+        text-align: right;
+        font: 16px var(--mono);
+        width: 46%;
+        cursor: text;
+      }
+      input:invalid {
+        border-color: var(--warm);
+      }
+      article input[type="range"] {
+        width: auto;
+        min-width: 0;
+      }
+      article output {
+        order: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Sales forecast / Demo</span>
+      </header>
+      <h1>How much pipeline <em>might close?</em></h1>
+      <p class="lead">
+        Estimate bookings for one quarter. Edit each stage’s open value and chance of closing by
+        quarter end, then compare the weighted total with your goal.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="target">Quarterly goal</label
+        ><input
+          id="target"
+          type="range"
+          min="10000"
+          max="300000"
+          value="75000"
+          step="5000"
+        /><output for="target" id="targetOut"></output>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Open deals</h2>
+            <span class="tag">Value · chance</span>
+          </div>
+          <label for="amount0"
+            >Discovery ($)<input
+              type="number"
+              id="amount0"
+              value="80000"
+              min="0"
+              max="1000000"
+              required
+          /></label>
+          <div class="row">
+            <input
+              aria-label="Discovery close probability"
+              type="range"
+              id="p0"
+              min="0"
+              max="100"
+              value="15"
+            /><output id="p0Out" for="p0"></output>
+          </div>
+          <label for="amount1"
+            >Proposal ($)<input
+              type="number"
+              id="amount1"
+              value="50000"
+              min="0"
+              max="1000000"
+              required
+          /></label>
+          <div class="row">
+            <input
+              aria-label="Proposal close probability"
+              type="range"
+              id="p1"
+              min="0"
+              max="100"
+              value="50"
+            /><output id="p1Out" for="p1"></output>
+          </div>
+          <label for="amount2"
+            >Contract ($)<input
+              type="number"
+              id="amount2"
+              value="30000"
+              min="0"
+              max="1000000"
+              required
+          /></label>
+          <div class="row">
+            <input
+              aria-label="Contract close probability"
+              type="range"
+              id="p2"
+              min="0"
+              max="100"
+              value="80"
+            /><output id="p2Out" for="p2"></output>
+          </div>
+        </article>
+        <article>
+          <h2>Weighted bookings</h2>
+          <div class="number" id="forecast"></div>
+          <p id="gross"></p>
+          <div class="mini">
+            <div class="row"><span>Discovery</span><strong id="stage0"></strong></div>
+            <div class="bar"><b id="stage0Bar"></b></div>
+            <div class="row"><span>Proposal</span><strong id="stage1"></strong></div>
+            <div class="bar"><b id="stage1Bar"></b></div>
+            <div class="row"><span>Contract</span><strong id="stage2"></strong></div>
+            <div class="bar"><b id="stage2Bar"></b></div>
+          </div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Each deal belongs to a single stage. Bars show each stage’s share of weighted bookings.
+        These fictional probabilities describe the chance of closing by the deadline. Actual results
+        can vary.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20sales-pipeline-forecast"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/results.html">Explore campaign attribution ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const fmt = (n) => n.toLocaleString("en-US");
+      const dollars = (n) => "$" + fmt(n);
+      function render() {
+        const target = number("target");
+        show("targetOut", dollars(target));
+        const stages = [0, 1, 2].map((i) => {
+          const chance = number("p" + i);
+          show("p" + i + "Out", chance + "%");
+          return { chance, amount: number("amount" + i) };
+        });
+        const valid = !document.querySelector("input:invalid");
+        const result = valid ? forecast(stages, target) : null;
+        show("forecast", valid ? dollars(result.expected) : "—");
+        show(
+          "gross",
+          valid ? "From " + dollars(result.open) + " of open deals" : "Check each open amount.",
+        );
+        for (let i = 0; i < 3; i++) {
+          show("stage" + i, valid ? dollars(result.contributions[i]) : "—");
+          get("stage" + i + "Bar").style.width =
+            (result?.expected ? (100 * result.contributions[i]) / result.expected : 0) + "%";
+        }
+        if (!valid) {
+          show("result", "Enter a whole amount from $0 to $1,000,000 for each stage.");
+          return;
+        }
+        show(
+          "result",
+          "Weighted bookings of " +
+            dollars(result.expected) +
+            (result.gap === 0
+              ? " match the goal."
+              : " are " +
+                dollars(Math.abs(result.gap)) +
+                (result.gap > 0 ? " below" : " above") +
+                " the quarterly goal."),
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

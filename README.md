@@ -1,8 +1,8 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Telegram outreach](https://onchainalpha.github.io/telegram-outreach-planner/) · [LinkedIn outreach](https://onchainalpha.github.io/linkedin-outreach-planner/) · [Jarvis assistant](https://onchainalpha.github.io/jarvis-personal-assistant/) · [Market making](https://onchainalpha.github.io/crypto-market-making-simulator/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Twitter automation planner](https://onchainalpha.github.io/twitter-automation-planner/) · [AI agents workflow builder](https://onchainalpha.github.io/ai-agents-workflow-builder/) · [Lead generation calculator](https://onchainalpha.github.io/lead-generation-calculator/) · [Cold email outreach](https://onchainalpha.github.io/cold-email-outreach/)
 
-Try eleven interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 31 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
@@ -14,6 +14,26 @@ Try eleven interactive JavaScript demos without signing up or downloading anythi
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [Twitter automation planner](https://onchainalpha.github.io/twitter-automation-planner/) | Plan a Twitter/X post queue and inspect which posts need review before their proposed time. | [GitHub](https://github.com/OnchainAlpha/twitter-automation-planner) |
+| [AI agents workflow builder](https://onchainalpha.github.io/ai-agents-workflow-builder/) | Route a fictional task through a team of agents, inspect the handoffs and test a budget cap. | [GitHub](https://github.com/OnchainAlpha/ai-agents-workflow-builder) |
+| [Lead generation calculator](https://onchainalpha.github.io/lead-generation-calculator/) | Work backward from a sales goal to see how many leads each funnel stage needs. | [GitHub](https://github.com/OnchainAlpha/lead-generation-calculator) |
+| [Cold email outreach](https://onchainalpha.github.io/cold-email-outreach/) | Draft a relevant cold email, check the message and review opt-out language before any outreach. | [GitHub](https://github.com/OnchainAlpha/cold-email-outreach) |
+| [Twitter thread maker](https://onchainalpha.github.io/twitter-thread-maker/) | Turn a draft into a numbered Twitter/X thread and preview the length of each post. | [GitHub](https://github.com/OnchainAlpha/twitter-thread-maker) |
+| [RAG chunking playground](https://onchainalpha.github.io/rag-chunking-playground/) | Compare chunk size and overlap, then search the passages that would enter a retrieval prompt. | [GitHub](https://github.com/OnchainAlpha/rag-chunking-playground) |
+| [Lead scoring tool](https://onchainalpha.github.io/lead-scoring-tool/) | Adjust qualification weights and see why your top lead changes. | [GitHub](https://github.com/OnchainAlpha/lead-scoring-tool) |
+| [Email subject line tester](https://onchainalpha.github.io/email-subject-line-tester/) | Preview how a subject line fits in different inbox widths and check the wording. | [GitHub](https://github.com/OnchainAlpha/email-subject-line-tester) |
+| [Social media content calendar](https://onchainalpha.github.io/social-media-content-calendar/) | Lay out a week of posts across channels and check the editorial mix. | [GitHub](https://github.com/OnchainAlpha/social-media-content-calendar) |
+| [LLM cost calculator](https://onchainalpha.github.io/llm-cost-calculator/) | Compare model costs for your workload using input, output and cached token prices. | [GitHub](https://github.com/OnchainAlpha/llm-cost-calculator) |
+| [Sales pipeline forecast](https://onchainalpha.github.io/sales-pipeline-forecast/) | Estimate weighted pipeline value and see how stage probabilities affect the forecast. | [GitHub](https://github.com/OnchainAlpha/sales-pipeline-forecast) |
+| [Mail merge generator](https://onchainalpha.github.io/mail-merge-generator/) | Preview a personalized template for several rows and catch missing fields. | [GitHub](https://github.com/OnchainAlpha/mail-merge-generator) |
+| [Discord moderation bot simulator](https://onchainalpha.github.io/discord-moderation-bot/) | Test message rules in a local sandbox and see what a moderator would review. | [GitHub](https://github.com/OnchainAlpha/discord-moderation-bot) |
+| [Prompt template builder](https://onchainalpha.github.io/prompt-template-builder/) | Build a reusable prompt with named variables and spot missing context before copying it. | [GitHub](https://github.com/OnchainAlpha/prompt-template-builder) |
+| [RFM customer segmentation](https://onchainalpha.github.io/customer-segmentation-rfm/) | Group buyers by recency, frequency and spend, then see how the segments shift. | [GitHub](https://github.com/OnchainAlpha/customer-segmentation-rfm) |
+| [Email campaign analytics](https://onchainalpha.github.io/email-campaign-analytics/) | Use delivered emails, replies and conversions to diagnose a campaign funnel. | [GitHub](https://github.com/OnchainAlpha/email-campaign-analytics) |
+| [YouTube chapter generator](https://onchainalpha.github.io/youtube-chapter-generator/) | Format timestamps and chapter titles into a timeline you can copy into a video description. | [GitHub](https://github.com/OnchainAlpha/youtube-chapter-generator) |
+| [AI agent evaluation](https://onchainalpha.github.io/ai-agent-evaluation/) | Score example agent responses against a test set, identify regressions and compare versions. | [GitHub](https://github.com/OnchainAlpha/ai-agent-evaluation) |
+| [A/B test calculator](https://onchainalpha.github.io/ab-test-calculator/) | Compare two conversion rates and inspect the uncertainty around the difference. | [GitHub](https://github.com/OnchainAlpha/ab-test-calculator) |
+| [Email sequence builder](https://onchainalpha.github.io/email-sequence-builder/) | Preview multi-step email timing and test when a response or pause should stop the sequence. | [GitHub](https://github.com/OnchainAlpha/email-sequence-builder) |
 | [Telegram outreach planner](https://onchainalpha.github.io/telegram-outreach-planner/) | Plan opt-in Telegram conversations in daily batches. Check how reminders and opt-outs change the review queue. | [GitHub](https://github.com/OnchainAlpha/telegram-outreach-planner) |
 | [LinkedIn outreach planner](https://onchainalpha.github.io/linkedin-outreach-planner/) | Turn notes from a conversation into a connection message and follow-up. Review each draft before using it. | [GitHub](https://github.com/OnchainAlpha/linkedin-outreach-planner) |
 | [Jarvis personal assistant](https://onchainalpha.github.io/jarvis-personal-assistant/) | Type a command to plan your next 25 minutes. Fit tasks into a time budget and check them off. | [GitHub](https://github.com/OnchainAlpha/jarvis-personal-assistant) |
@@ -28,7 +48,7 @@ Try eleven interactive JavaScript demos without signing up or downloading anythi
 
 ## Run the examples offline
 
-[Download all eleven demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 31 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

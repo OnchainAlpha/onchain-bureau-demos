@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare two sets of recorded agent outputs against a labeled test set. Inspect individual regressions even when overall accuracy improves."
+    />
+    <title>AI agent evaluation and regression testing | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <link rel="canonical" href="https://onchainalpha.github.io/ai-agent-evaluation/" />
+    <style>
+      body {
+        --accent: #d4e98e;
+      }
+      .controls {
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      button,
+      input[type="number"],
+      select {
+        font: inherit;
+        padding: 8px 13px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--accent);
+      }
+      input[type="number"],
+      select {
+        height: 42px;
+        background: var(--bg);
+        color: inherit;
+        min-width: 0;
+        max-width: 100%;
+      }
+      input[type="number"] {
+        width: 118px;
+        cursor: text;
+      }
+      input[type="range"] {
+        width: 140px;
+      }
+      label {
+        font-size: 15px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      textarea {
+        resize: vertical;
+        font: 15px/1.5 var(--mono);
+        padding: 12px;
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--bg);
+        color: inherit;
+        overflow-wrap: anywhere;
+        display: block;
+        margin: 10px 0;
+      }
+      .field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 9px 0;
+        gap: 6px;
+      }
+      .step {
+        border-top: 1px solid var(--line);
+        padding: 12px 0;
+        overflow-wrap: anywhere;
+      }
+      .step p {
+        font-size: 15px;
+      }
+      .tag {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 15px;
+      }
+      output {
+        font-size: 16px;
+      }
+      pre {
+        font: 15px/1.5 var(--mono);
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        margin: 10px 0;
+      }
+      .bar {
+        margin: 12px 0;
+      }
+      #result,
+      strong,
+      p {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 500px) {
+        .controls label {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .field {
+          flex-wrap: wrap;
+        }
+        .row {
+          flex-wrap: wrap;
+        }
+        select {
+          font-size: 14px;
+        }
+      }
+      #changes {
+        max-height: 300px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body class="ai">
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">AI tools / Demo</span>
+      </header>
+      <h1>Did the new agent <em>improve?</em></h1>
+      <p class="lead">
+        Compare two sets of recorded agent outputs against a labeled test set. Inspect individual
+        regressions even when overall accuracy improves.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label><input id="fold" type="checkbox" checked />Ignore case</label
+        ><label><input id="gate" type="checkbox" checked />Flag every regression</label
+        ><button id="sample">Reset cases</button>
+      </div>
+      <div class="grid">
+        <article>
+          <h2><label for="cases">Routing test set</label></h2>
+          <p>One case per line, separated by vertical bars.</p>
+          <div class="tag" style="margin-top: 16px">Case | Expected | Old | New</div>
+          <textarea id="cases" rows="8" maxlength="8000" spellcheck="false"></textarea>
+          <p>Use your own labels to compare two versions.</p>
+        </article>
+        <article>
+          <h2>Pass rates</h2>
+          <div id="runs"></div>
+          <div id="changes"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This local evaluator checks exact labels after trimming spaces. It does not call an AI model
+        or assess open-ended writing quality. Review individual cases before making a release
+        decision.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20ai-agent-evaluation"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/">Explore Wirebrain ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function draw() {
+        get("runs").replaceChildren();
+        get("changes").replaceChildren();
+        try {
+          const { rows, oldPass, newPass, regressions } = evaluate(
+            get("cases").value,
+            get("fold").checked,
+          );
+          for (const [label, score] of [
+            ["Old", oldPass],
+            ["New", newPass],
+          ]) {
+            const percent = Math.round((100 * score) / rows.length);
+            const line = document.createElement("strong");
+            line.textContent = label + " · " + score + " / " + rows.length + " (" + percent + "%)";
+            const bar = document.createElement("div");
+            bar.className = "bar";
+            const fill = document.createElement("b");
+            fill.style.width = percent + "%";
+            bar.append(fill);
+            get("runs").append(line, bar);
+          }
+          for (const row of rows.filter((r) => r.status !== "Pass")) {
+            const line = document.createElement("div");
+            line.className = "step";
+            const tag = document.createElement("strong");
+            tag.textContent = row.id + " · " + row.status;
+            const desc = document.createElement("p");
+            desc.textContent = row.before + " → " + row.after + " · Expected " + row.expected;
+            line.append(tag, desc);
+            get("changes").append(line);
+          }
+          get("result").textContent =
+            regressions +
+            " regression" +
+            (regressions === 1 ? "" : "s") +
+            " · " +
+            (regressions && get("gate").checked
+              ? "Hold for review."
+              : newPass > oldPass
+                ? "The new version passed more cases."
+                : newPass < oldPass
+                  ? "The new version passed fewer cases."
+                  : "The pass counts are equal.");
+        } catch (e) {
+          get("result").textContent = e.message;
+        }
+      }
+      document.oninput = draw;
+      get("sample").onclick = () => {
+        get("cases").value = sampleCases;
+        get("fold").checked = true;
+        get("gate").checked = true;
+        draw();
+      };
+      get("sample").click();
+    </script>
+  </body>
+</html>

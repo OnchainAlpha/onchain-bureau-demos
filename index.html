@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try Telegram bot automation, LinkedIn outreach, CRM, Jarvis task planning and crypto market making in 11 interactive demos. No signup or download required."
+      content="Try 31 free browser demos for Twitter automation, AI agents, lead generation, cold email outreach, Telegram bots and crypto markets. Explore the JavaScript on GitHub."
     />
-    <title>Outreach, CRM and crypto demos | Onchain Bureau × Wirebrain</title>
+    <title>AI agents, outreach and crypto demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -61,6 +61,31 @@
       }
       .contact a {
         color: var(--accent);
+      }
+      .search {
+        margin-top: 24px;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #query {
+        max-width: 100%;
+        width: 420px;
+        height: 46px;
+        min-width: 0;
+        padding: 12px 16px;
+        font: inherit;
+        color: inherit;
+        background: var(--surface);
+        border-radius: 10px;
+        border: 1px solid var(--line);
+      }
+      #query:focus {
+        outline: 2px solid var(--accent);
+      }
+      #count {
+        color: var(--subtle);
       }
       .filters {
         display: flex;
@@ -158,18 +183,442 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>Markets, partners <em>&amp; communities.</em></h1>
+      <h1>31 tools for <em>growth teams.</em></h1>
       <p class="lead">
-        Try eleven tools right here in your browser. Start with the fictional examples or change the
-        inputs. No signup or download required.
+        Try a Twitter automation plan, build an AI agent workflow or calculate how many leads you
+        need. Each demo runs in your browser with sample data. No signup or download required.
       </p>
+      <div class="search" role="search">
+        <input
+          id="query"
+          type="search"
+          aria-label="Search demos"
+          placeholder="Search demos, e.g. cold email"
+          autocomplete="off"
+        />
+        <span id="count" role="status">31 demos</span>
+      </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All demos · 11</button>
-        <button data-filter="outreach" aria-pressed="false">Outreach &amp; community</button>
+        <button data-filter="all" aria-pressed="true">All 31</button>
+        <button data-filter="social" aria-pressed="false">Social media</button>
+        <button data-filter="agents" aria-pressed="false">AI agents</button>
+        <button data-filter="sales" aria-pressed="false">Sales</button>
+        <button data-filter="email" aria-pressed="false">Email</button>
+        <button data-filter="outreach" aria-pressed="false">Outreach</button>
         <button data-filter="productivity" aria-pressed="false">CRM &amp; productivity</button>
         <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
       <div class="grid gallery">
+        <div
+          class="repos"
+          data-category="social"
+          data-terms="twitter automation twitter social media automation content scheduling"
+        >
+          <a href="twitter-automation-planner/index.html" class="card">
+            <img src="twitter-automation-planner/preview.png" alt="" />
+            <span class="tag">Wirebrain · Social media</span>
+            <h2>Twitter automation planner</h2>
+            <p>
+              Plan a Twitter/X post queue and inspect which posts need review before their proposed
+              time.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/twitter-automation-planner"
+            aria-label="Twitter automation planner source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="agents"
+          data-terms="ai agents agentic workflows multi agent systems workflow automation"
+        >
+          <a href="ai-agents-workflow-builder/index.html" class="card">
+            <img src="ai-agents-workflow-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · AI agents</span>
+            <h2>AI agents workflow builder</h2>
+            <p>
+              Route a fictional task through a team of agents, inspect the handoffs and test a
+              budget cap.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ai-agents-workflow-builder"
+            aria-label="AI agents workflow builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos depth"
+          data-category="sales"
+          data-terms="lead generation sales funnel conversion rate marketing analytics"
+        >
+          <a href="lead-generation-calculator/index.html" class="card">
+            <img src="lead-generation-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Sales</span>
+            <h2>Lead generation calculator</h2>
+            <p>Work backward from a sales goal to see how many leads each funnel stage needs.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/lead-generation-calculator"
+            aria-label="Lead generation calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="email"
+          data-terms="cold email cold email outreach email marketing sales outreach"
+        >
+          <a href="cold-email-outreach/index.html" class="card">
+            <img src="cold-email-outreach/preview.png" alt="" />
+            <span class="tag">Wirebrain · Email</span>
+            <h2>Cold email outreach</h2>
+            <p>
+              Draft a relevant cold email, check the message and review opt-out language before any
+              outreach.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/cold-email-outreach"
+            aria-label="Cold email outreach source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="social"
+          data-terms="twitter thread twitter text splitter content creation"
+        >
+          <a href="twitter-thread-maker/index.html" class="card">
+            <img src="twitter-thread-maker/preview.png" alt="" />
+            <span class="tag">Wirebrain · Social media</span>
+            <h2>Twitter thread maker</h2>
+            <p>
+              Turn a draft into a numbered Twitter/X thread and preview the length of each post.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/twitter-thread-maker"
+            aria-label="Twitter thread maker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="agents"
+          data-terms="rag retrieval augmented generation text splitting chunking"
+        >
+          <a href="rag-chunking-playground/index.html" class="card">
+            <img src="rag-chunking-playground/preview.png" alt="" />
+            <span class="tag">Wirebrain · AI agents</span>
+            <h2>RAG chunking playground</h2>
+            <p>
+              Compare chunk size and overlap, then search the passages that would enter a retrieval
+              prompt.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/rag-chunking-playground"
+            aria-label="RAG chunking playground source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos depth"
+          data-category="sales"
+          data-terms="lead scoring lead generation crm sales automation"
+        >
+          <a href="lead-scoring-tool/index.html" class="card">
+            <img src="lead-scoring-tool/preview.png" alt="" />
+            <span class="tag">Wirebrain · Sales</span>
+            <h2>Lead scoring tool</h2>
+            <p>Adjust qualification weights and see why your top lead changes.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/lead-scoring-tool"
+            aria-label="Lead scoring tool source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="email"
+          data-terms="email marketing subject line copywriting email preview"
+        >
+          <a href="email-subject-line-tester/index.html" class="card">
+            <img src="email-subject-line-tester/preview.png" alt="" />
+            <span class="tag">Wirebrain · Email</span>
+            <h2>Email subject line tester</h2>
+            <p>Preview how a subject line fits in different inbox widths and check the wording.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/email-subject-line-tester"
+            aria-label="Email subject line tester source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="social"
+          data-terms="social media content calendar content marketing editorial calendar"
+        >
+          <a href="social-media-content-calendar/index.html" class="card">
+            <img src="social-media-content-calendar/preview.png" alt="" />
+            <span class="tag">Wirebrain · Social media</span>
+            <h2>Social media content calendar</h2>
+            <p>Lay out a week of posts across channels and check the editorial mix.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/social-media-content-calendar"
+            aria-label="Social media content calendar source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="agents"
+          data-terms="llm token cost ai tools cost estimation"
+        >
+          <a href="llm-cost-calculator/index.html" class="card">
+            <img src="llm-cost-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · AI agents</span>
+            <h2>LLM cost calculator</h2>
+            <p>
+              Compare model costs for your workload using input, output and cached token prices.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/llm-cost-calculator"
+            aria-label="LLM cost calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos depth"
+          data-category="sales"
+          data-terms="sales forecasting sales pipeline crm business intelligence"
+        >
+          <a href="sales-pipeline-forecast/index.html" class="card">
+            <img src="sales-pipeline-forecast/preview.png" alt="" />
+            <span class="tag">Wirebrain · Sales</span>
+            <h2>Sales pipeline forecast</h2>
+            <p>
+              Estimate weighted pipeline value and see how stage probabilities affect the forecast.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/sales-pipeline-forecast"
+            aria-label="Sales pipeline forecast source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="email"
+          data-terms="mail merge email templates template engine personalization"
+        >
+          <a href="mail-merge-generator/index.html" class="card">
+            <img src="mail-merge-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Email</span>
+            <h2>Mail merge generator</h2>
+            <p>Preview a personalized template for several rows and catch missing fields.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/mail-merge-generator"
+            aria-label="Mail merge generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="social"
+          data-terms="discord bot discord moderation moderation bot community management"
+        >
+          <a href="discord-moderation-bot/index.html" class="card">
+            <img src="discord-moderation-bot/preview.png" alt="" />
+            <span class="tag">Wirebrain · Social media</span>
+            <h2>Discord moderation bot simulator</h2>
+            <p>Test message rules in a local sandbox and see what a moderator would review.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/discord-moderation-bot"
+            aria-label="Discord moderation bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="agents"
+          data-terms="prompt engineering prompt templates llm tools template engine"
+        >
+          <a href="prompt-template-builder/index.html" class="card">
+            <img src="prompt-template-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · AI agents</span>
+            <h2>Prompt template builder</h2>
+            <p>
+              Build a reusable prompt with named variables and spot missing context before copying
+              it.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/prompt-template-builder"
+            aria-label="Prompt template builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos depth"
+          data-category="sales"
+          data-terms="customer segmentation rfm analysis customer analytics crm"
+        >
+          <a href="customer-segmentation-rfm/index.html" class="card">
+            <img src="customer-segmentation-rfm/preview.png" alt="" />
+            <span class="tag">Wirebrain · Sales</span>
+            <h2>RFM customer segmentation</h2>
+            <p>Group buyers by recency, frequency and spend, then see how the segments shift.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/customer-segmentation-rfm"
+            aria-label="RFM customer segmentation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="email"
+          data-terms="email marketing campaign analytics email analytics marketing analytics"
+        >
+          <a href="email-campaign-analytics/index.html" class="card">
+            <img src="email-campaign-analytics/preview.png" alt="" />
+            <span class="tag">Wirebrain · Email</span>
+            <h2>Email campaign analytics</h2>
+            <p>Use delivered emails, replies and conversions to diagnose a campaign funnel.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/email-campaign-analytics"
+            aria-label="Email campaign analytics source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="social"
+          data-terms="youtube youtube chapters timestamps video tools"
+        >
+          <a href="youtube-chapter-generator/index.html" class="card">
+            <img src="youtube-chapter-generator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Social media</span>
+            <h2>YouTube chapter generator</h2>
+            <p>
+              Format timestamps and chapter titles into a timeline you can copy into a video
+              description.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/youtube-chapter-generator"
+            aria-label="YouTube chapter generator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="agents"
+          data-terms="ai agents llm evaluation evals ai testing"
+        >
+          <a href="ai-agent-evaluation/index.html" class="card">
+            <img src="ai-agent-evaluation/preview.png" alt="" />
+            <span class="tag">Wirebrain · AI agents</span>
+            <h2>AI agent evaluation</h2>
+            <p>
+              Score example agent responses against a test set, identify regressions and compare
+              versions.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ai-agent-evaluation"
+            aria-label="AI agent evaluation source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos depth"
+          data-category="sales"
+          data-terms="ab testing statistics conversion rate optimization experimentation"
+        >
+          <a href="ab-test-calculator/index.html" class="card">
+            <img src="ab-test-calculator/preview.png" alt="" />
+            <span class="tag">Wirebrain · Sales</span>
+            <h2>A/B test calculator</h2>
+            <p>Compare two conversion rates and inspect the uncertainty around the difference.</p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ab-test-calculator"
+            aria-label="A/B test calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="email"
+          data-terms="email automation email sequence workflow builder email marketing"
+        >
+          <a href="email-sequence-builder/index.html" class="card">
+            <img src="email-sequence-builder/preview.png" alt="" />
+            <span class="tag">Wirebrain · Email</span>
+            <h2>Email sequence builder</h2>
+            <p>
+              Preview multi-step email timing and test when a response or pause should stop the
+              sequence.
+            </p>
+            <b>Try the demo →</b></a
+          >
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/email-sequence-builder"
+            aria-label="Email sequence builder source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
         <div class="repos retention" data-category="outreach">
           <a href="telegram-outreach-planner/index.html" class="card">
             <img src="telegram-outreach-planner/preview.png" alt="" />
@@ -371,15 +820,41 @@
       </div>
       <script>
         const buttons = document.querySelectorAll("[data-filter]");
-        for (const button of buttons) {
-          button.onclick = () => {
-            for (const entry of buttons) entry.setAttribute("aria-pressed", entry === button);
-            const filter = button.dataset.filter;
-            for (const card of document.querySelectorAll("[data-category]")) {
-              card.hidden = filter !== "all" && filter !== card.dataset.category;
-            }
-          };
+        const cards = Array.from(document.querySelectorAll("[data-category]"));
+        const search = document.getElementById("query");
+        const count = document.getElementById("count");
+        const normalize = (value) =>
+          value
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, " ")
+            .trim();
+        const text = cards.map((card) =>
+          normalize([card.dataset.category, card.dataset.terms, card.textContent].join(" ")),
+        );
+        let filter = "all";
+        function update() {
+          const words = normalize(search.value).split(" ");
+          let visible = 0;
+          cards.forEach((card, i) => {
+            card.hidden =
+              (filter !== "all" && filter !== card.dataset.category) ||
+              !words.every((word) => text[i].includes(word));
+            if (!card.hidden) visible++;
+          });
+          count.textContent = visible
+            ? visible + (visible === 1 ? " demo" : " demos")
+            : "No matches. Try another word or category.";
         }
+        for (const button of buttons) {
+          button.addEventListener("click", () => {
+            filter = button.dataset.filter;
+            for (const other of buttons)
+              other.setAttribute("aria-pressed", String(other === button));
+            update();
+          });
+        }
+        search.addEventListener("input", update);
+        update();
       </script>
       <p class="contact">
         <strong>Want the rest of the code?</strong> Join

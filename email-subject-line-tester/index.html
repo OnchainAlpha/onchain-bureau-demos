@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare narrow and wide email subject previews, count characters and check copy for repeated punctuation, all caps and reply prefixes. Works offline."
+    />
+    <title>Email Subject Line Tester and Inbox Preview | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      body {
+        --accent: #86dcd2;
+      }
+      form {
+        margin: 0;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        color: var(--subtle);
+        margin-top: 14px;
+      }
+      .field > :is(input, textarea, select) {
+        margin-top: 5px;
+        font-size: 16px;
+        color: white;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .item p {
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .item:last-child {
+        padding-bottom: 0;
+      }
+      .summary {
+        color: var(--accent);
+        margin: 14px 0;
+        font-size: 22px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .detail {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .bar {
+        margin-top: 8px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      article label {
+        min-width: 0;
+      }
+      .grid input[type="range"] {
+        width: 100%;
+        display: block;
+      }
+      .item strong {
+        display: block;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Email copy / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>Email <em>subject line tester</em></h1>
+      <p class="lead">
+        See what survives a narrow inbox. Pair a subject with preview text and check whether your
+        most useful detail appears before the cutoff.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Message details</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field">Subject<input type="text" id="subject" autocomplete="off" /></label>
+          <label class="field"
+            >Preview text<textarea id="snippet" rows="3">
+A printable lesson that uses only sample balances.</textarea
+            >
+          </label>
+          <div class="row item">
+            <label for="width">Narrow width</label><output id="count" for="width"></output>
+          </div>
+          <input type="range" min="12" max="55" id="width" />
+          <button id="noisy">Try noisy copy</button>
+        </article>
+        <article>
+          <h2>Inbox simulation</h2>
+          <div class="item">
+            <span id="small" class="tag"></span><strong id="short"></strong>
+            <p id="snippetSmall"></p>
+          </div>
+          <div class="item">
+            <span class="tag">Wide · 68 characters</span><strong id="long"></strong>
+            <p id="snippetLong"></p>
+          </div>
+          <div class="item">
+            <span class="tag">Copy review</span>
+            <p id="flags"></p>
+          </div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Preview widths use Unicode code points and reserve one position for the ellipsis. Real
+        inboxes use different fonts and layouts. This fictional inbox never sends a test email.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20email-subject-line-tester"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore Wirebrain campaigns ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function render() {
+        const width = Number(get("width").value);
+        const report = inspectSubject(get("subject").value, width);
+        put("count", width + " chars");
+        put("small", "Narrow · " + width + " characters");
+        put("short", report.preview || "(No subject)");
+        put("long", inspectSubject(get("subject").value, 68).preview || "(No subject)");
+        put("snippetSmall", inspectSubject(get("snippet").value, width).preview);
+        put("snippetLong", inspectSubject(get("snippet").value, 68).preview);
+        put(
+          "flags",
+          report.flags.join("\n") || "No flagged patterns. Does the subject match your email?",
+        );
+        put(
+          "result",
+          !report.characters
+            ? "Add a subject to compare previews."
+            : report.characters +
+                " characters. " +
+                (report.clipped
+                  ? "The narrow preview cuts off early."
+                  : "Fits the narrow preview.") +
+                " Review flags: " +
+                report.flags.length +
+                ".",
+        );
+      }
+      function reset() {
+        get("subject").value = "A wallet safety exercise for your next workshop";
+        get("snippet").value = get("snippet").defaultValue;
+        get("width").value = 30;
+        render();
+      }
+      get("subject").oninput = get("snippet").oninput = get("width").oninput = render;
+      get("noisy").onclick = () => {
+        get("subject").value = "Re: URGENT!! Workshop materials";
+        render();
+      };
+      get("reset").onclick = reset;
+      reset();
+    </script>
+  </body>
+</html>

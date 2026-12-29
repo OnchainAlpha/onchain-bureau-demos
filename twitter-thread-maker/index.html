@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn a draft into a numbered Twitter thread for X. Adjust the character budget, keep words together, preview each post length and copy the thread offline."
+    />
+    <title>Twitter thread maker for X | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      textarea,
+      input[type="text"],
+      input[type="time"],
+      select {
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        min-width: 0;
+        max-width: 100%;
+        padding: 9px 12px;
+        height: auto;
+        font: inherit;
+      }
+      textarea,
+      input[type="text"] {
+        width: 100%;
+        cursor: text;
+        margin: 8px 0;
+      }
+      textarea {
+        resize: vertical;
+      }
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      button {
+        padding: 7px 15px;
+      }
+      button.action {
+        border: 1px solid var(--line);
+        color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article .row {
+        margin-bottom: 10px;
+      }
+      body {
+        --accent: #8be3bc;
+      }
+      #textOut {
+        color: var(--accent);
+      }
+      #lengths {
+        font: 14px/1.5 var(--mono);
+      }
+      @media (max-width: 450px) {
+        .action {
+          padding: 7px 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Thread drafts / Demo</span>
+      </header>
+      <h1>Give your draft a <em>thread.</em></h1>
+      <p class="lead">
+        Turn one story into a series of short Twitter posts. Set your own character budget and see
+        how much room the numbering takes.
+      </p>
+      <noscript>Turn on JavaScript to split the draft.</noscript>
+      <div class="controls">
+        <label for="budget">Characters per post</label
+        ><input id="budget" type="range" min="60" max="280" step="10" value="120" /><output
+          id="size"
+          for="budget"
+        ></output
+        ><label><input id="numbers" type="checkbox" checked />Number posts</label>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <label for="draft"><strong>Draft</strong></label
+            ><button class="action" id="sample">Restore example</button>
+          </div>
+          <textarea id="draft" rows="9" maxlength="16000" autocomplete="off"></textarea>
+          <p>Start a new paragraph to force a break.</p>
+        </article>
+        <article>
+          <div class="row">
+            <label for="textOut"><strong>Thread preview</strong></label
+            ><button class="action" id="copy">Copy thread</button>
+          </div>
+          <textarea id="textOut" rows="9" readonly></textarea>
+          <p id="lengths"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This offline estimate counts Unicode code points, including spaces and number labels. X may
+        count links, emojis and other characters differently. Check each post before publishing.
+        Nothing leaves this page unless you copy it.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20twitter-thread-maker"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/make.html">Explore the campaign builder ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const example =
+        "We asked six illustrators to draw the same street corner. Each of them noticed something different.\n\nOne drew the shop signs. Another saw only the shadows. A third spent the hour drawing a single bicycle.\n\nWe hung the six prints side by side. Now the corner feels like six different places. Which would you visit?";
+      function render() {
+        const budget = Number(get("budget").value);
+        get("size").value = budget;
+        const out = get("textOut");
+        try {
+          const parts = makeThread(get("draft").value, budget, get("numbers").checked);
+          out.value = parts.join("\n\n");
+          const sizes = parts.map((part) => Array.from(part).length);
+          get("lengths").textContent = sizes.length
+            ? "Lengths · " + sizes.slice(0, 10).join(" / ") + (sizes.length > 10 ? " …" : "")
+            : "";
+          get("result").textContent = parts.length
+            ? parts.length +
+              (parts.length === 1 ? " post " : " posts ") +
+              "in this thread. Longest post uses " +
+              Math.max(...sizes) +
+              " of " +
+              budget +
+              " characters."
+            : "Add a draft to start.";
+        } catch (error) {
+          out.value = "";
+          get("lengths").textContent = "";
+          get("result").textContent = error.message;
+        }
+        get("copy").disabled = !out.value;
+      }
+      get("draft").oninput = get("budget").oninput = get("numbers").onchange = render;
+      get("sample").onclick = () => {
+        get("draft").value = example;
+        render();
+      };
+      get("copy").onclick = async () => {
+        const field = get("textOut");
+        field.select();
+        try {
+          await navigator.clipboard.writeText(field.value);
+          get("result").textContent = "Copied to your clipboard.";
+        } catch {
+          get("result").textContent = "Text selected. Use your device’s Copy command.";
+        }
+      };
+      get("draft").value = example;
+      render();
+    </script>
+  </body>
+</html>

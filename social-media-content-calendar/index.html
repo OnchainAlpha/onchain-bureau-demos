@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Build a weekly social media content calendar with editable post ideas, one channel per day and a live count of how much work each channel gets."
+    />
+    <title>Social media content calendar | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      textarea,
+      input[type="text"],
+      input[type="time"],
+      select {
+        background: var(--bg);
+        color: inherit;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        min-width: 0;
+        max-width: 100%;
+        padding: 9px 12px;
+        height: auto;
+        font: inherit;
+      }
+      textarea,
+      input[type="text"] {
+        width: 100%;
+        cursor: text;
+        margin: 8px 0;
+      }
+      textarea {
+        resize: vertical;
+      }
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      button {
+        padding: 7px 15px;
+      }
+      button.action {
+        border: 1px solid var(--line);
+        color: var(--accent);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article .row {
+        margin-bottom: 10px;
+      }
+      body {
+        --accent: #f6cb90;
+      }
+      #week {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 16px;
+      }
+      #week button {
+        display: flex;
+        flex-direction: column;
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        padding: 13px 10px;
+        gap: 8px;
+        min-height: 145px;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+      #week button[aria-pressed="true"] {
+        border-color: var(--accent);
+        color: white;
+        background: #2c2521;
+      }
+      #week b {
+        font: 13px var(--mono);
+        color: var(--accent);
+      }
+      #week button:disabled {
+        opacity: 0.55;
+      }
+      #mix {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 24px;
+        margin-top: 12px;
+      }
+      #mix strong {
+        float: right;
+        color: var(--accent);
+      }
+      .bar {
+        margin-top: 5px;
+        height: 5px;
+      }
+      @media (max-width: 850px) {
+        #week {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        #week {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        #week button {
+          min-height: 105px;
+        }
+        #mix {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Editorial week / Demo</span>
+      </header>
+      <h1>Map out your <em>content week.</em></h1>
+      <p class="lead">
+        One pottery workshop, seven story ideas. Choose a day to edit its pitch, move it to another
+        channel or leave the slot open.
+      </p>
+      <noscript>Turn on JavaScript to edit the week.</noscript>
+      <div class="controls">
+        <div class="choice" role="group" aria-label="Days in the plan">
+          <button id="weekdays">Weekdays</button><button id="weekend">Full week</button>
+        </div>
+        <span class="tag">Studio journal / Week 01</span>
+      </div>
+      <div id="week" role="group" aria-label="Choose a day"></div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2 id="editing"></h2>
+            <select id="channel" aria-label="Channel"></select>
+          </div>
+          <label for="idea" class="label">Story idea</label
+          ><input id="idea" type="text" maxlength="85" autocomplete="off" />
+        </article>
+        <article>
+          <h2>Channel mix</h2>
+          <div id="mix"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Clear an idea to free that day. Weekend edits stay in the page when you switch to weekdays.
+        This is a fictional local calendar. No accounts or posting tools are connected.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20social-media-content-calendar"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaigns.html">Explore campaign playbooks ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const channels = ["Instagram", "LinkedIn", "YouTube", "X"];
+      const plan = sampleWeek();
+      let selected = 0,
+        full = false;
+      for (const name of channels) get("channel").add(new Option(name, name));
+      const buttons = plan.map(({ day }, i) => {
+        const btn = document.createElement("button");
+        btn.onclick = () => {
+          selected = i;
+          loadDay();
+        };
+        get("week").append(btn);
+        return btn;
+      });
+      function loadDay() {
+        const item = plan[selected];
+        get("channel").value = item.channel;
+        get("idea").value = item.idea;
+        get("editing").textContent = item.day;
+        render();
+      }
+      function render() {
+        get("weekdays").setAttribute("aria-pressed", String(!full));
+        get("weekend").setAttribute("aria-pressed", String(full));
+        const { counts, total } = weekMix(plan, full);
+        plan.forEach(({ day, channel, idea }, i) => {
+          const btn = buttons[i];
+          btn.disabled = !full && i >= 5;
+          btn.setAttribute("aria-pressed", String(i === selected));
+          const label = document.createElement("strong"),
+            target = document.createElement("b");
+          label.textContent = day.slice(0, 3);
+          target.textContent = btn.disabled ? "Off" : idea.trim() ? channel : "Open";
+          btn.replaceChildren(label, target, btn.disabled ? "" : idea.trim());
+        });
+        get("mix").replaceChildren();
+        for (const name of channels) {
+          const amount = counts.get(name) || 0;
+          const line = document.createElement("div"),
+            value = document.createElement("strong"),
+            bar = document.createElement("div"),
+            fill = document.createElement("b");
+          value.textContent = amount;
+          bar.className = "bar";
+          fill.style.width = (amount / Math.max(1, total)) * 100 + "%";
+          bar.append(fill);
+          line.append(value, name, bar);
+          get("mix").append(line);
+        }
+        get("result").textContent =
+          total +
+          (total === 1 ? " idea" : " ideas") +
+          " across " +
+          counts.size +
+          (counts.size === 1 ? " channel." : " channels.") +
+          " Open days in this plan: " +
+          ((full ? 7 : 5) - total) +
+          ".";
+      }
+      get("weekdays").onclick = () => {
+        full = false;
+        if (selected >= 5) selected = 0;
+        loadDay();
+      };
+      get("weekend").onclick = () => {
+        full = true;
+        loadDay();
+      };
+      get("idea").oninput = get("channel").onchange = () => {
+        plan[selected].idea = get("idea").value;
+        plan[selected].channel = get("channel").value;
+        render();
+      };
+      loadDay();
+    </script>
+  </body>
+</html>

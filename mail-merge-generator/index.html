@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Preview a personalized mail merge from an editable template and rows of example data. Find missing fields before reviewing individual drafts in your browser."
+    />
+    <title>Mail Merge Generator with Missing Field Checks | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .row button,
+      .choice button {
+        padding: 7px 12px;
+      }
+      input[type="text"],
+      textarea,
+      select {
+        width: 100%;
+        min-width: 0;
+        border: 1px solid #536a74;
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: inherit;
+        background: var(--bg);
+        font: inherit;
+        height: auto;
+        cursor: text;
+      }
+      textarea {
+        resize: vertical;
+        display: block;
+      }
+      .tag {
+        display: block;
+      }
+      .result,
+      article {
+        overflow-wrap: anywhere;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      body {
+        --accent: #ffba86;
+      }
+      form {
+        margin: 0;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        color: var(--subtle);
+        margin-top: 14px;
+      }
+      .field > :is(input, textarea, select) {
+        margin-top: 5px;
+        font-size: 16px;
+        color: white;
+      }
+      .check {
+        margin: 14px 0;
+        font-size: 15px;
+      }
+      .check input {
+        flex-shrink: 0;
+      }
+      .item {
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .item p {
+        margin-top: 6px;
+        white-space: pre-wrap;
+      }
+      .item:last-child {
+        padding-bottom: 0;
+      }
+      .summary {
+        color: var(--accent);
+        margin: 14px 0;
+        font-size: 22px;
+      }
+      select {
+        cursor: pointer;
+      }
+      .detail {
+        font-size: 14px;
+        margin-top: 12px;
+      }
+      .bar {
+        margin-top: 8px;
+      }
+      .row span {
+        min-width: 0;
+      }
+      article label {
+        min-width: 0;
+      }
+      .grid input[type="range"] {
+        width: 100%;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Mail merge / Demo</span>
+      </header>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <h1>Mail merge <em>generator</em></h1>
+      <p class="lead">
+        Write a template once and inspect the result for each row. Spot missing values before a
+        greeting or company name slips through unfinished.
+      </p>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Template and rows</h2>
+            <button id="reset">Reset example</button>
+          </div>
+          <label class="field"
+            >Template<textarea id="template" maxlength="1600" rows="4">
+Hi {{name}}, would your team at {{team}} like a copy of the workshop notes on {{topic}}?</textarea
+            >
+          </label>
+          <label class="field"
+            >Fields separated by |<textarea id="data" rows="6" maxlength="8000" spellcheck="false">
+name|team|topic
+Rae|Atlas|onboarding
+Jo||wallet safety
+Kai|Cobalt|support</textarea
+            >
+          </label>
+          <button id="fill">Fill sample gap</button>
+        </article>
+        <article>
+          <h2>Individual previews</h2>
+          <div id="rows"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Use fictional examples. Column headings must be unique. Each line is a separate record. The
+        generator treats inserted values as plain text and never uploads, stores or sends a mailing
+        list.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20mail-merge-generator"
+          >Email Onchain Bureau</a
+        >
+        or join <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/campaigns.html">Explore Wirebrain playbooks ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      function render() {
+        const area = get("rows");
+        area.replaceChildren();
+        get("fill").disabled = !get("data").value.includes("Jo||wallet safety");
+        try {
+          const rows = mergeRows(get("template").value, get("data").value);
+          for (const [index, row] of rows.entries()) {
+            const box = document.createElement("section");
+            box.className = "item";
+            const label = document.createElement("span");
+            label.className = "tag";
+            label.textContent =
+              "Row " + (index + 1) + (row.missing.length ? " · On hold" : " · Preview");
+            const body = document.createElement("p");
+            body.textContent = row.text || "Missing fields: " + row.missing.join(", ");
+            box.append(label, body);
+            area.append(box);
+          }
+          const ready = rows.filter((row) => !row.missing.length).length;
+          put(
+            "result",
+            ready +
+              " of " +
+              rows.length +
+              " rows complete. " +
+              (ready === rows.length ? "Review each draft." : "Incomplete drafts are hidden."),
+          );
+        } catch (error) {
+          put("result", error.message);
+        }
+      }
+      get("data").oninput = get("template").oninput = render;
+      get("fill").onclick = () => {
+        get("data").value = get("data").value.replace(
+          "Jo||wallet safety",
+          "Jo|Beacon|wallet safety",
+        );
+        render();
+      };
+      get("reset").onclick = () => {
+        for (const id of ["template", "data"]) get(id).value = get(id).defaultValue;
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

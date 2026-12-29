@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare conversion rates and absolute lift. See an approximate 95% confidence interval for the difference and how changing sample size affects uncertainty."
+    />
+    <title>A/B test calculator for conversion rate differences | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #80e1d3;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article label {
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article + article {
+        --accent: #ffba86;
+      }
+      article input {
+        background: var(--bg);
+        color: var(--accent);
+        border: 1px solid var(--line);
+        border-radius: 5px;
+        height: 36px;
+        text-align: right;
+        font: 16px var(--mono);
+        width: 50%;
+        cursor: text;
+      }
+      input:invalid {
+        border-color: var(--warm);
+      }
+      .choice button {
+        padding: 7px 10px;
+      }
+      .choice {
+        max-width: 100%;
+      }
+      .number {
+        margin: 18px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">Experiment analysis / Demo</span>
+      </header>
+      <h1>Is the lift <em>clear yet?</em></h1>
+      <p class="lead">
+        Compare two versions of a signup page. Keep their conversion rates the same and increase the
+        sample size to see what happens to uncertainty.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="choice" role="group" aria-label="Sample size presets">
+          <button id="sample">1,000 per group</button><button id="large">10,000 per group</button>
+        </div>
+        <span class="label">One conversion per visitor</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>A · Original page</h2>
+          <div class="number" id="aRate"></div>
+          <div class="bar"><b id="aBar"></b></div>
+          <label for="aN"
+            >Visitors<input id="aN" type="number" min="1" max="100000000" required value="1000"
+          /></label>
+          <label for="aX"
+            >Signups<input id="aX" type="number" min="0" max="100000000" required value="120"
+          /></label>
+        </article>
+        <article>
+          <h2>B · New page</h2>
+          <div class="number" id="bRate"></div>
+          <div class="bar"><b id="bBar"></b></div>
+          <label for="bN"
+            >Visitors<input id="bN" type="number" min="1" max="100000000" required value="1000"
+          /></label>
+          <label for="bX"
+            >Signups<input id="bX" type="number" min="0" max="100000000" required value="145"
+          /></label>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Newcombe’s method combines two Wilson score intervals to estimate the difference between
+        independent groups. It assumes random assignment, one observation per visitor and a fixed
+        stopping point. Repeated peeking and multiple comparisons need separate treatment. The data
+        are fictional.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20ab-test-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/results.html">Explore campaign results ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const points = (n) =>
+        n !== 0 && Math.abs(n) < 0.00005 ? (100 * n).toPrecision(2) : (100 * n).toFixed(2);
+      function render() {
+        const values = ["aX", "aN", "bX", "bN"].map(number);
+        for (const [id, n] of [
+          ["sample", 1000],
+          ["large", 10000],
+        ]) {
+          get(id).setAttribute(
+            "aria-pressed",
+            values.join(",") === [(n * 120) / 1000, n, (n * 145) / 1000, n].join(","),
+          );
+        }
+        let stats;
+        try {
+          if (document.querySelector("input:invalid")) throw new RangeError();
+          stats = compare(...values);
+        } catch (error) {
+          if (!(error instanceof RangeError)) throw error;
+          for (const key of ["a", "b"]) {
+            show(key + "Rate", "—");
+            get(key + "Bar").style.width = "0%";
+          }
+          show(
+            "result",
+            "Enter whole visitors from 1 to 100,000,000 and signups from zero to the group size.",
+          );
+          return;
+        }
+        for (const [key, rate] of [
+          ["a", stats.rateA],
+          ["b", stats.rateB],
+        ]) {
+          show(key + "Rate", points(rate) + "%");
+          get(key + "Bar").style.width = 100 * rate + "%";
+        }
+        const finding =
+          stats.low > 0
+            ? "The interval favors B."
+            : stats.high < 0
+              ? "The interval favors A."
+              : "The interval includes zero.";
+        show(
+          "result",
+          "B minus A is " +
+            points(stats.difference) +
+            " percentage points. The 95% interval runs from " +
+            points(stats.low) +
+            " to " +
+            points(stats.high) +
+            " points. " +
+            finding,
+        );
+      }
+      for (const [id, k] of [
+        ["sample", 1],
+        ["large", 10],
+      ]) {
+        get(id).onclick = () => {
+          for (const [key, n] of [
+            ["aN", 1000],
+            ["bN", 1000],
+            ["aX", 120],
+            ["bX", 145],
+          ])
+            get(key).value = n * k;
+          render();
+        };
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

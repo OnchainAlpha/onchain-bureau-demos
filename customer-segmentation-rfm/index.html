@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Group fictional customers by recency, frequency and monetary value. Change thresholds and inspect which accounts stay active or lapse."
+    />
+    <title>RFM customer segmentation with adjustable thresholds | Wirebrain</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a7ceff;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article label {
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      .customer {
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .customer:last-child {
+        border-bottom: 0;
+      }
+      .customer p {
+        font-size: 13px;
+      }
+      .customer span {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://wirebrain.onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Wirebrain <span>by Onchain Bureau</span>
+        </a>
+        <span class="tag">RFM segments / Demo</span>
+      </header>
+      <h1>Which customers <em>came back?</em></h1>
+      <p class="lead">
+        Use recency, frequency and monetary value to group six customers. Adjust one threshold at a
+        time to see who moves between segments.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+
+      <div class="grid">
+        <article>
+          <h2>Customer thresholds</h2>
+          <label for="days">Last order within <output for="days" id="daysOut"></output></label
+          ><input id="days" type="range" min="1" max="120" value="30" step="1" /><label for="orders"
+            >Minimum orders <output for="orders" id="ordersOut"></output></label
+          ><input id="orders" type="range" min="1" max="10" value="3" step="1" /><label for="spend"
+            >Minimum spend <output for="spend" id="spendOut"></output></label
+          ><input id="spend" type="range" min="100" max="2500" value="1000" step="50" />
+          <p class="math" id="share"></p>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Customer groups</h2>
+            <span class="tag">Past year</span>
+          </div>
+          <div id="customers"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Core customers meet all three thresholds. Recent customers who miss a threshold are
+        developing. Among older accounts, those meeting both order and spend minimums are lapsed
+        core. The rest are inactive. All records are fictional.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20customer-segmentation-rfm"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://wirebrain.onchainbureau.com/companies.html">Explore company workspaces ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const fmt = (n) => n.toLocaleString("en-US");
+      function render() {
+        const days = number("days"),
+          orders = number("orders"),
+          spend = number("spend");
+        show("daysOut", days + (days === 1 ? " day" : " days"));
+        show("ordersOut", orders);
+        show("spendOut", "$" + fmt(spend));
+        const rows = segment(customers, days, orders, spend);
+        get("customers").replaceChildren();
+        for (const row of rows) {
+          const item = document.createElement("div");
+          item.className = "customer";
+          const heading = document.createElement("div");
+          heading.className = "row";
+          const name = document.createElement("strong");
+          name.textContent = row.name;
+          const group = document.createElement("span");
+          group.textContent = row.group;
+          heading.append(name, group);
+          const details = document.createElement("p");
+          details.textContent =
+            row.days +
+            " days ago · " +
+            row.orders +
+            (row.orders === 1 ? " order" : " orders") +
+            " · $" +
+            fmt(row.spend);
+          item.append(heading, details);
+          get("customers").append(item);
+        }
+        const core = rows.filter((row) => row.group === "Core");
+        const lapsed = rows.filter((row) => row.group === "Lapsed core");
+        const total = core.reduce((sum, row) => sum + row.spend, 0);
+        show("share", "Core spend · $" + fmt(total));
+        show(
+          "result",
+          core.length +
+            " of " +
+            rows.length +
+            " customers meet all three thresholds. " +
+            (lapsed.length === 1
+              ? "One more meets the order and spend minimums but falls outside the recent window."
+              : lapsed.length +
+                " more meet the order and spend minimums but fall outside the recent window."),
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>
