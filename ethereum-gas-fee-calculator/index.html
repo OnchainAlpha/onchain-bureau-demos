@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ethereum gas fee calculator | Onchain Bureau</title>
+    <meta
+      name="description"
+      content="Adjust the base fee, tip and fee cap to see how much an example transaction could cost. Try the interactive JavaScript demo with fictional data, no wallet or signup."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #75eddf;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .setting {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        margin-top: 18px;
+      }
+      .setting input {
+        grid-column: span 2;
+        width: 100%;
+      }
+      output {
+        order: 0;
+        font-size: 16px;
+        align-self: center;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 5px 12px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 14px 0 8px;
+        overflow-wrap: anywhere;
+      }
+      .track {
+        margin: 14px 0 5px;
+      }
+      .track p {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+      small {
+        font-size: 13px;
+        color: var(--subtle);
+      }
+      #split {
+        display: flex;
+        height: 24px;
+        border-radius: 4px;
+        overflow: hidden;
+        background: var(--line);
+        margin: 18px 0;
+      }
+      #used {
+        background: var(--accent);
+      }
+      #reward,
+      #paid {
+        background: var(--warm);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Web3 / Gas fees</span>
+      </header>
+      <h1>What does <em>one transaction cost?</em></h1>
+      <p class="lead">
+        Explore an Ethereum gas fee estimate. Increase the base fee to see when a transaction would
+        have to wait, then change the fee cap.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Transaction settings</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="setting">
+            <label for="gas">Gas used</label><output id="gasText" for="gas"></output
+            ><input type="range" min="21000" max="251000" step="1000" value="21000" id="gas" />
+          </div>
+          <div class="setting">
+            <label for="base">Base fee</label><output id="baseText" for="base"></output
+            ><input type="range" min="1" max="150" step="1" value="24" id="base" />
+          </div>
+          <div class="setting">
+            <label for="tip">Priority fee limit</label><output id="tipText" for="tip"></output
+            ><input type="range" min="0" max="10" step="1" value="3" id="tip" />
+          </div>
+          <div class="setting">
+            <label for="cap">Maximum fee</label><output id="capText" for="cap"></output
+            ><input type="range" min="1" max="180" step="1" value="40" id="cap" />
+          </div>
+        </article>
+        <article>
+          <h2>Fee breakdown</h2>
+          <div id="amount" class="number"></div>
+          <p id="unit"></p>
+          <div id="split">
+            <div id="used"></div>
+            <div id="reward"></div>
+          </div>
+          <div class="track">
+            <p>Base fee burned<strong id="burnVal"></strong></p>
+            <div class="bar" aria-hidden="true"><b id="burn"></b></div>
+          </div>
+          <div class="track">
+            <p>Validator tip<strong id="paidVal"></strong></p>
+            <div class="bar" aria-hidden="true"><b id="paid"></b></div>
+          </div>
+          <p class="math" id="room"></p>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Fees are in gwei per unit of gas. The chart splits the cost into the burned base fee and the
+        validator tip. This offline example excludes blob fees, rollup fees and live network
+        conditions.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20ethereum-gas-fee-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Try more Web3 demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function render() {
+        const gas = Number(get("gas").value);
+        show("gasText", gas.toLocaleString("en-US") + "");
+        const base = Number(get("base").value);
+        show("baseText", base.toLocaleString("en-US") + " gwei");
+        const tip = Number(get("tip").value);
+        show("tipText", tip.toLocaleString("en-US") + " gwei");
+        const cap = Number(get("cap").value);
+        show("capText", cap.toLocaleString("en-US") + " gwei");
+        const data = calculate(gas, base, tip, cap);
+        const eth = (n) => (n / 1e9).toLocaleString("en-US", { maximumFractionDigits: 9 }) + " ETH";
+        show("amount", data.ready ? eth(data.fee) : tip > cap ? "Invalid cap" : "Waiting");
+        show(
+          "unit",
+          data.ready
+            ? data.price + " gwei per gas"
+            : tip > cap
+              ? "Priority fee limit exceeds the cap"
+              : "No inclusion at this base fee",
+        );
+        for (const [id, value, bar] of [
+          ["burn", data.burn, "used"],
+          ["paid", data.tip, "reward"],
+        ]) {
+          show(id + "Val", eth(value));
+          for (const key of [bar, id])
+            get(key).style.width = (data.fee ? (100 * value) / data.fee : 0) + "%";
+        }
+        show("room", "Cost at the cap · " + eth(cap * gas));
+        show(
+          "result",
+          data.ready
+            ? "Effective tip is " +
+                data.tip / gas +
+                " gwei per gas. The estimate uses " +
+                data.price +
+                " gwei per gas including the base fee."
+            : tip > cap
+              ? "The maximum fee must cover the priority fee limit."
+              : "Fee cap below base fee. Increase the cap or lower the example base fee.",
+        );
+      }
+      for (const input of document.querySelectorAll("input"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input")) input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

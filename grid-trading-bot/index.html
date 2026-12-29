@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Replay a seven-level trading grid on fictional prices. Change grid spacing and inspect every simulated fill, cash balance and remaining token."
+    />
+    <title>Grid trading bot simulator with a step-by-step fill replay | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a9e3be;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article .setting {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article .math {
+        overflow-wrap: anywhere;
+      }
+      .sub {
+        font-size: 14px;
+      }
+      article .row + .row {
+        margin-top: 9px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      @media (max-width: 370px) {
+        article output {
+          font-size: 16px;
+        }
+      }
+      #levels .row {
+        display: grid;
+        grid-template-columns: 55px 1fr 62px;
+        gap: 8px;
+      }
+      #levels .bar {
+        margin: 0;
+      }
+      #levels strong {
+        text-align: right;
+      }
+      #levels .sell b {
+        background: var(--warm);
+      }
+      #levels .anchor b {
+        background: white;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Grid replay / Demo</span>
+      </header>
+      <h1>One price move. <em>How many fills?</em></h1>
+      <p class="lead">
+        Walk a fictional price through seven grid levels. Each crossing trades one token and moves
+        the next buy and sell one level away from the latest fill.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="tick">Price observation</label
+        ><input id="tick" type="range" min="1" max="7" value="4" /><output
+          id="tickOut"
+          for="tick"
+        ></output>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Grid around $100</h2>
+          <div class="setting">
+            <label for="spacing">Level spacing</label
+            ><output for="spacing" id="spacingOut"></output>
+          </div>
+          <input id="spacing" type="range" min="1" max="5" value="2" step="1" />
+          <p class="math" id="path"></p>
+          <div class="number" id="price"></div>
+          <p id="balance"></p>
+          <details>
+            <summary>Inspect all fills</summary>
+            <div id="rows" class="mini"></div>
+          </details>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Resting orders</h2>
+            <span class="tag">1 token each</span>
+          </div>
+          <div id="levels" class="mini"></div>
+          <p class="math" id="counts"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This paper account begins with $300 and three tokens. Each move follows a straight path and
+        fills all crossed orders at their grid prices. The ladder stops at both ends. Fees, slippage
+        and partial fills are excluded.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20grid-trading-bot"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/labs/bot-lab">Compare strategies in Bot Lab ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      function addLine(id, name, value) {
+        const row = document.createElement("div");
+        row.className = "row sub";
+        const left = document.createElement("span");
+        left.textContent = name;
+        const right = document.createElement("strong");
+        right.textContent = value;
+        row.append(left, right);
+        get(id).append(row);
+      }
+      function render() {
+        const tick = number("tick"),
+          spacing = number("spacing");
+        const prices = path.slice(0, tick);
+        const run = grid(prices, spacing);
+        show("spacingOut", usd(spacing));
+        show("tickOut", tick + " / 7");
+        show("path", prices.join(" → "));
+        show("price", usd(prices.at(-1)));
+        show("balance", usd(run.cash) + " cash · " + run.tokens + " tokens held");
+        get("rows").replaceChildren();
+        get("levels").replaceChildren();
+        for (const fill of run.fills)
+          addLine("rows", "Step " + fill.tick + " · " + fill.side, usd(fill.price));
+        if (!run.fills.length) show("rows", "No crossed orders yet.");
+        for (let i = 6; i >= 0; i--) {
+          const side = i === run.anchor ? "anchor" : i > run.anchor ? "sell" : "buy";
+          const row = document.createElement("div");
+          row.className = "row sub " + side;
+          const price = document.createElement("span");
+          price.textContent = "$" + run.levels[i];
+          const track = document.createElement("div");
+          track.className = "bar";
+          const fill = document.createElement("b");
+          fill.style.width = (100 * run.levels[i]) / run.levels[6] + "%";
+          track.append(fill);
+          const label = document.createElement("strong");
+          label.textContent = side;
+          row.append(price, track, label);
+          get("levels").append(row);
+        }
+        const buys = run.fills.filter((r) => r.side === "buy").length;
+        show("counts", "Buys · " + buys + "   /   Sells · " + (run.fills.length - buys));
+        show(
+          "result",
+          "Step " +
+            tick +
+            " · " +
+            usd(spacing) +
+            " spacing · " +
+            run.fills.length +
+            " total fills. The anchor at " +
+            usd(run.levels[run.anchor]) +
+            " has no open order.",
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

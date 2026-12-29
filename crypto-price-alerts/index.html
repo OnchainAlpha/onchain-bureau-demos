@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crypto price alerts | Onchain Bureau</title>
+    <meta
+      name="description"
+      content="Test threshold crossings and cooldowns against a price replay before choosing when to alert. Try the interactive JavaScript demo with fictional data, no wallet or signup."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #75eddf;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .setting {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        margin-top: 18px;
+      }
+      .setting input {
+        grid-column: span 2;
+        width: 100%;
+      }
+      output {
+        order: 0;
+        font-size: 16px;
+        align-self: center;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 5px 12px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 14px 0 8px;
+        overflow-wrap: anywhere;
+      }
+      .track {
+        margin: 14px 0 5px;
+      }
+      .track p {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+      small {
+        font-size: 13px;
+        color: var(--subtle);
+      }
+      #chart {
+        display: flex;
+        position: relative;
+        gap: 4px;
+        height: 176px;
+        margin: 12px 0 34px;
+        align-items: flex-end;
+      }
+      #chart div {
+        position: relative;
+        flex: 1;
+        background: #48626f;
+        border-radius: 4px 4px 0 0;
+      }
+      #chart span {
+        position: absolute;
+        bottom: -23px;
+        left: 50%;
+        transform: translateX(-50%);
+        font: 11px var(--mono);
+      }
+      #chart i {
+        position: absolute;
+        border-top: 1px dashed white;
+        left: 0;
+        right: 0;
+      }
+      #chart strong {
+        position: absolute;
+        top: -19px;
+        font: 11px var(--mono);
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      @media (max-width: 470px) {
+        #chart {
+          gap: 2px;
+        }
+        #chart strong {
+          font-size: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Web3 / Price alerts</span>
+      </header>
+      <h1>When would <em>the alert fire?</em></h1>
+      <p class="lead">
+        Replay twelve fictional hourly prices. Highlight upward crossings and see which repeat
+        alerts a cooldown would silence.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Alert settings</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="setting">
+            <label for="threshold">Price threshold</label
+            ><output id="thresholdText" for="threshold"></output
+            ><input type="range" min="90" max="120" step="1" value="105" id="threshold" />
+          </div>
+          <div class="setting">
+            <label for="cooldown">Cooldown</label><output id="cooldownText" for="cooldown"></output
+            ><input type="range" min="0" max="12" step="1" value="4" id="cooldown" />
+          </div>
+          <div class="setting">
+            <label for="hours">Hours shown</label><output id="hoursText" for="hours"></output
+            ><input type="range" min="2" max="12" step="1" value="12" id="hours" />
+          </div>
+        </article>
+        <article>
+          <h2>Price replay</h2>
+          <div id="chart" role="img"></div>
+          <p class="math" id="alerts"></p>
+          <small>Mint marks alerts. Peach marks suppressed crossings.</small>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        An alert needs a move from below the line to the threshold or higher. Only a triggered alert
+        starts the cooldown. The vertical scale starts at $85. No live feed, notification service or
+        background timer is used.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-price-alerts"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Try more Web3 demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function render() {
+        const threshold = Number(get("threshold").value);
+        show("thresholdText", threshold.toLocaleString("en-US") + " USD");
+        const cooldown = Number(get("cooldown").value);
+        show("cooldownText", cooldown.toLocaleString("en-US") + " h");
+        const hours = Number(get("hours").value);
+        show("hoursText", hours.toLocaleString("en-US") + " h");
+        const data = calculate(threshold, cooldown, hours);
+        get("chart").replaceChildren();
+        const height = (price) => (100 * (price - 85)) / 40 + "%";
+        data.path.forEach((value, i) => {
+          const bar = document.createElement("div"),
+            hour = document.createElement("span"),
+            price = document.createElement("strong");
+          bar.style.height = height(value);
+          hour.textContent = i + 1;
+          price.textContent = value;
+          if (data.alerts.includes(i + 1)) bar.style.background = "var(--accent)";
+          if (data.suppressed.includes(i + 1)) bar.style.background = "var(--warm)";
+          bar.append(price, hour);
+          get("chart").append(bar);
+        });
+        const line = document.createElement("i");
+        line.style.bottom = height(threshold);
+        get("chart").append(line);
+        get("chart").setAttribute(
+          "aria-label",
+          "Example hourly prices in dollars, " + data.path.join(", "),
+        );
+        show("alerts", "Alert hours · " + (data.alerts.join(", ") || "None"));
+        show(
+          "result",
+          data.alerts.length +
+            " alerts triggered. " +
+            (data.suppressed.length
+              ? "Cooldown blocked crossings at hour " + data.suppressed.join(", ") + "."
+              : "No crossings suppressed."),
+        );
+      }
+      for (const input of document.querySelectorAll("input"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input")) input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

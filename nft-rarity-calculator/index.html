@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NFT rarity calculator | Onchain Bureau</title>
+    <meta
+      name="description"
+      content="Explore how trait frequency changes the ranking of items in a fictional NFT collection. Try the interactive JavaScript demo with fictional data, no wallet or signup."
+    />
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      :root {
+        --accent: #c3adff;
+      }
+      .grid {
+        margin-top: 24px;
+      }
+      .setting {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        margin-top: 18px;
+      }
+      .setting input {
+        grid-column: span 2;
+        width: 100%;
+      }
+      output {
+        order: 0;
+        font-size: 16px;
+        align-self: center;
+      }
+      .row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      button {
+        border: 1px solid var(--line);
+        padding: 5px 12px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 14px 0 8px;
+        overflow-wrap: anywhere;
+      }
+      .track {
+        margin: 14px 0 5px;
+      }
+      .track p {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-size: 15px;
+        margin-bottom: 5px;
+      }
+      small {
+        font-size: 13px;
+        color: var(--subtle);
+      }
+      #badges {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+        margin-top: 18px;
+      }
+      #badges button {
+        min-width: 0;
+        padding: 4px 0;
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        font-size: 12px;
+      }
+      #badges b {
+        font-size: 22px;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        color: #0a1116;
+      }
+      #badges button[aria-pressed="true"] {
+        background: transparent;
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      @media (max-width: 410px) {
+        #badges {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Web3 / NFT rarity</span>
+      </header>
+      <h1>Which traits <em>stand out?</em></h1>
+      <p class="lead">
+        Compare twelve fictional badges. Select a badge and change which traits count toward its
+        rarity score.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <section class="grid">
+        <article>
+          <div class="row">
+            <h2>Collection of 12</h2>
+            <button id="reset">Reset</button>
+          </div>
+          <div class="setting">
+            <label for="item">Badge number</label><output id="itemText" for="item"></output
+            ><input type="range" min="1" max="12" step="1" value="7" id="item" />
+          </div>
+          <div class="setting">
+            <label for="traits">Traits scored</label><output id="traitsText" for="traits"></output
+            ><input type="range" min="1" max="3" step="1" value="3" id="traits" />
+          </div>
+          <div id="badges" aria-label="Select a badge"></div>
+        </article>
+        <article>
+          <h2>Trait frequency</h2>
+          <div class="number" id="rank"></div>
+          <p id="score"></p>
+          <div id="frequencies"></div>
+        </article>
+      </section>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        Each selected trait adds the collection size divided by its count. The bars show frequency.
+        Shorter bars contribute more points. This scoring convention does not estimate a market
+        price.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20nft-rarity-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainalpha.github.io/onchain-bureau-demos/">Try more Web3 demos ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const show = (id, text) => {
+        get(id).textContent = text;
+      };
+      function render() {
+        const item = Number(get("item").value);
+        show("itemText", item.toLocaleString("en-US") + "");
+        const traits = Number(get("traits").value);
+        show("traitsText", traits.toLocaleString("en-US") + "");
+        const data = calculate(item, traits);
+        get("badges").replaceChildren();
+        data.badges.forEach(([color, motif, frame], i) => {
+          const button = document.createElement("button"),
+            tile = document.createElement("b");
+          tile.textContent = { Circle: "●", Square: "■", Triangle: "▲", Star: "★" }[motif];
+          tile.style.background = { Mint: "#75eddf", Peach: "#ffba86", Lilac: "#c3adff" }[color];
+          if (frame === "Ring") tile.style.boxShadow = "inset 0 0 0 3px #fff";
+          button.append(tile, "#" + (i + 1));
+          button.setAttribute(
+            "aria-label",
+            "Badge " + (i + 1) + ", " + color + " " + motif + " " + frame,
+          );
+          button.setAttribute("aria-pressed", String(i + 1 === item));
+          button.addEventListener("click", () => {
+            get("item").value = i + 1;
+            render();
+            get("badges").children[i].focus();
+          });
+          get("badges").append(button);
+        });
+        show("rank", "Rank " + data.rank + " of 12");
+        show(
+          "score",
+          data.score.toFixed(2) +
+            " points · " +
+            (data.tied > 1 ? data.tied + " badges share this rank" : "Unique score"),
+        );
+        get("frequencies").replaceChildren();
+        for (const { value, count } of data.parts) {
+          const row = document.createElement("div");
+          row.className = "track";
+          const p = document.createElement("p"),
+            b = document.createElement("strong"),
+            bar = document.createElement("div"),
+            fill = document.createElement("b");
+          b.textContent = count + " of 12 · " + (12 / count).toFixed(2) + " pts";
+          p.append(value, b);
+          bar.className = "bar";
+          fill.style.width = (100 * count) / 12 + "%";
+          bar.append(fill);
+          row.append(p, bar);
+          get("frequencies").append(row);
+        }
+        show(
+          "result",
+          "Badge #" +
+            item +
+            " scores " +
+            data.score.toFixed(2) +
+            " points using " +
+            ["", "background only", "background and motif", "background, motif and frame"][traits] +
+            ".",
+        );
+      }
+      for (const input of document.querySelectorAll("input"))
+        input.addEventListener("input", render);
+      get("reset").addEventListener("click", () => {
+        for (const input of document.querySelectorAll("input")) input.value = input.defaultValue;
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

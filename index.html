@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Try 31 free browser demos for Twitter automation, AI agents, lead generation, cold email outreach, Telegram bots and crypto markets. Explore the JavaScript on GitHub."
+      content="Try 51 free JavaScript demos for crypto trading bots, copy trading, wallet tracking, DeFi, AI agents and outreach. Browse the code on GitHub."
     />
-    <title>AI agents, outreach and crypto demos | Onchain Bureau × Wirebrain</title>
+    <title>Crypto, DeFi, AI agent and outreach demos | Onchain Bureau × Wirebrain</title>
     <link rel="stylesheet" href="demo.css" />
     <style>
       .gallery {
@@ -183,23 +183,27 @@
         >
         <a class="brand" href="https://wirebrain.onchainbureau.com/">Wirebrain ↗</a>
       </header>
-      <h1>31 tools for <em>growth teams.</em></h1>
+      <h1>51 demos for <em>Web3 and growth.</em></h1>
       <p class="lead">
-        Try a Twitter automation plan, build an AI agent workflow or calculate how many leads you
-        need. Each demo runs in your browser with sample data. No signup or download required.
+        Replay a trading bot, track a sample wallet or build an AI agent workflow. Each example runs
+        in your browser with fictional data. No wallet, signup or download required.
       </p>
       <div class="search" role="search">
         <input
           id="query"
           type="search"
           aria-label="Search demos"
-          placeholder="Search demos, e.g. cold email"
+          placeholder="Search demos, e.g. copy trading"
           autocomplete="off"
         />
-        <span id="count" role="status">31 demos</span>
+        <span id="count" role="status">51 demos</span>
       </div>
       <nav class="filters" aria-label="Filter demos">
-        <button data-filter="all" aria-pressed="true">All 31</button>
+        <button data-filter="all" aria-pressed="true">All 51</button>
+        <button data-filter="bots" aria-pressed="false">Trading bots</button>
+        <button data-filter="wallets" aria-pressed="false">Wallet analytics</button>
+        <button data-filter="defi" aria-pressed="false">DeFi</button>
+        <button data-filter="web3" aria-pressed="false">Web3 tools</button>
         <button data-filter="social" aria-pressed="false">Social media</button>
         <button data-filter="agents" aria-pressed="false">AI agents</button>
         <button data-filter="sales" aria-pressed="false">Sales</button>
@@ -209,6 +213,423 @@
         <button data-filter="markets" aria-pressed="false">Crypto markets</button>
       </nav>
       <div class="grid gallery">
+        <div
+          class="repos"
+          data-category="bots"
+          data-terms="crypto trading bot trading bot backtesting algorithmic trading trading bot crypto"
+        >
+          <a href="crypto-trading-bot-simulator/index.html" class="card">
+            <img src="crypto-trading-bot-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Trading bots</span>
+            <h2>Crypto trading bot simulator</h2>
+            <p>
+              Replay a moving average strategy on synthetic prices and see how fees affect the
+              result.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-trading-bot-simulator"
+            aria-label="Crypto trading bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="bots"
+          data-terms="copy trading social trading paper trading trade simulator copy trading crypto"
+        >
+          <a href="copy-trading-simulator/index.html" class="card">
+            <img src="copy-trading-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Trading bots</span>
+            <h2>Copy trading simulator</h2>
+            <p>
+              Follow a sample trader with a smaller budget and see how allocation limits change each
+              copied order.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/copy-trading-simulator"
+            aria-label="Copy trading simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="wallets"
+          data-terms="wallet tracker wallet tracking crypto wallet blockchain analytics wallet tracker crypto"
+        >
+          <a href="crypto-wallet-tracker/index.html" class="card">
+            <img src="crypto-wallet-tracker/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Wallet analytics</span>
+            <h2>Crypto wallet tracker</h2>
+            <p>Trace sample transfers and filter the activity that changes a wallet’s balance.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-wallet-tracker"
+            aria-label="Crypto wallet tracker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="defi"
+          data-terms="defi defi lending lending protocol health factor defi lending crypto"
+        >
+          <a href="defi-lending-simulator/index.html" class="card">
+            <img src="defi-lending-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · DeFi</span>
+            <h2>DeFi lending simulator</h2>
+            <p>
+              Change a collateral price or debt balance to see how a lending position’s health
+              factor changes.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/defi-lending-simulator"
+            aria-label="DeFi lending simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="bots"
+          data-terms="grid trading bot grid trading trading bot crypto trading grid trading crypto"
+        >
+          <a href="grid-trading-bot/index.html" class="card">
+            <img src="grid-trading-bot/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Trading bots</span>
+            <h2>Grid trading bot simulator</h2>
+            <p>Build an order grid and replay the fills as a sample price crosses each level.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/grid-trading-bot"
+            aria-label="Grid trading bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="wallets"
+          data-terms="whale alert whale tracker blockchain analytics crypto alerts whale alert crypto"
+        >
+          <a href="whale-alert-simulator/index.html" class="card">
+            <img src="whale-alert-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Wallet analytics</span>
+            <h2>Whale alert simulator</h2>
+            <p>Set a transfer threshold and see which large transactions trigger an alert.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/whale-alert-simulator"
+            aria-label="Whale alert simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="defi"
+          data-terms="impermanent loss liquidity pool defi automated market maker impermanent loss crypto"
+        >
+          <a href="impermanent-loss-calculator/index.html" class="card">
+            <img src="impermanent-loss-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · DeFi</span>
+            <h2>Impermanent loss calculator</h2>
+            <p>
+              Compare a constant product pool with holding the same tokens as their relative price
+              changes.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/impermanent-loss-calculator"
+            aria-label="Impermanent loss calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="web3"
+          data-terms="ethereum gas fees gas calculator eip 1559 gas fee crypto"
+        >
+          <a href="ethereum-gas-fee-calculator/index.html" class="card">
+            <img src="ethereum-gas-fee-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Web3 tools</span>
+            <h2>Ethereum gas fee calculator</h2>
+            <p>
+              Adjust the base fee, tip and fee cap to see how much an example transaction could
+              cost.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/ethereum-gas-fee-calculator"
+            aria-label="Ethereum gas fee calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="bots"
+          data-terms="dca bot dollar cost averaging trading bot crypto trading dca bot crypto"
+        >
+          <a href="dca-trading-bot/index.html" class="card">
+            <img src="dca-trading-bot/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Trading bots</span>
+            <h2>DCA trading bot simulator</h2>
+            <p>
+              Replay a recurring purchase plan and compare it with a single purchase using the same
+              budget.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/dca-trading-bot"
+            aria-label="DCA trading bot simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="wallets"
+          data-terms="portfolio tracker crypto portfolio portfolio management cryptocurrency crypto portfolio crypto"
+        >
+          <a href="crypto-portfolio-tracker/index.html" class="card">
+            <img src="crypto-portfolio-tracker/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Wallet analytics</span>
+            <h2>Crypto portfolio tracker</h2>
+            <p>Revalue a sample portfolio and see which holdings drive the change.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-portfolio-tracker"
+            aria-label="Crypto portfolio tracker source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="defi"
+          data-terms="yield farming defi compound interest apy yield farming crypto"
+        >
+          <a href="yield-farming-calculator/index.html" class="card">
+            <img src="yield-farming-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · DeFi</span>
+            <h2>Yield farming calculator</h2>
+            <p>Compare compounding schedules and see how harvest costs affect a sample farm.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/yield-farming-calculator"
+            aria-label="Yield farming calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="web3"
+          data-terms="nft nft rarity rarity calculator nft collection nft rarity crypto"
+        >
+          <a href="nft-rarity-calculator/index.html" class="card">
+            <img src="nft-rarity-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Web3 tools</span>
+            <h2>NFT rarity calculator</h2>
+            <p>
+              Explore how trait frequency changes the ranking of items in a fictional NFT
+              collection.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/nft-rarity-calculator"
+            aria-label="NFT rarity calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="bots"
+          data-terms="crypto arbitrage arbitrage crypto trading exchange crypto arbitrage crypto"
+        >
+          <a href="crypto-arbitrage-calculator/index.html" class="card">
+            <img src="crypto-arbitrage-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Trading bots</span>
+            <h2>Crypto arbitrage calculator</h2>
+            <p>
+              Compare prices across two venues and see whether the spread covers simulated trading
+              and transfer costs.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-arbitrage-calculator"
+            aria-label="Crypto arbitrage calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="wallets"
+          data-terms="blockchain explorer block explorer blockchain transaction history blockchain explorer crypto"
+        >
+          <a href="blockchain-explorer-demo/index.html" class="card">
+            <img src="blockchain-explorer-demo/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Wallet analytics</span>
+            <h2>Blockchain explorer demo</h2>
+            <p>Look up a sample block or transaction and follow the links between records.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/blockchain-explorer-demo"
+            aria-label="Blockchain explorer demo source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="defi"
+          data-terms="automated market maker amm defi liquidity pool automated market maker crypto"
+        >
+          <a href="amm-swap-simulator/index.html" class="card">
+            <img src="amm-swap-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · DeFi</span>
+            <h2>AMM swap simulator</h2>
+            <p>
+              Quote a swap against fictional reserves and inspect the effect of pool depth and fees.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/amm-swap-simulator"
+            aria-label="AMM swap simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="web3"
+          data-terms="dao dao governance governance voting dao voting crypto"
+        >
+          <a href="dao-voting-simulator/index.html" class="card">
+            <img src="dao-voting-simulator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Web3 tools</span>
+            <h2>DAO voting simulator</h2>
+            <p>
+              Reassign voting power and inspect how quorum and approval rules affect a proposal.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/dao-voting-simulator"
+            aria-label="DAO voting simulator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos"
+          data-category="wallets"
+          data-terms="token holders token distribution onchain analytics tokenomics token holders crypto"
+        >
+          <a href="token-holder-distribution/index.html" class="card">
+            <img src="token-holder-distribution/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Wallet analytics</span>
+            <h2>Token holder distribution</h2>
+            <p>
+              Explore holder concentration and compare the largest balances with the rest of the
+              supply.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/token-holder-distribution"
+            aria-label="Token holder distribution source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos retention"
+          data-category="defi"
+          data-terms="staking staking rewards proof of stake crypto calculator staking rewards crypto"
+        >
+          <a href="staking-rewards-calculator/index.html" class="card">
+            <img src="staking-rewards-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · DeFi</span>
+            <h2>Staking rewards calculator</h2>
+            <p>
+              Estimate sample staking rewards over time and inspect the effect of validator
+              commission.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/staking-rewards-calculator"
+            aria-label="Staking rewards calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="web3"
+          data-terms="tokenomics token allocation token distribution web3 tokenomics crypto"
+        >
+          <a href="tokenomics-calculator/index.html" class="card">
+            <img src="tokenomics-calculator/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Web3 tools</span>
+            <h2>Tokenomics calculator</h2>
+            <p>Divide a fixed token supply among groups and spot unallocated or excess shares.</p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/tokenomics-calculator"
+            aria-label="Tokenomics calculator source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
+        <div
+          class="repos intros"
+          data-category="web3"
+          data-terms="price alerts crypto price alert cryptocurrency price tracker crypto price alert crypto"
+        >
+          <a href="crypto-price-alerts/index.html" class="card">
+            <img src="crypto-price-alerts/preview.png" alt="" />
+            <span class="tag">Onchain Bureau · Web3 tools</span>
+            <h2>Crypto price alerts</h2>
+            <p>
+              Test threshold crossings and cooldowns against a price replay before choosing when to
+              alert.
+            </p>
+            <b>Try the demo →</b>
+          </a>
+          <a
+            class="source"
+            href="https://github.com/OnchainAlpha/crypto-price-alerts"
+            aria-label="Crypto price alerts source on GitHub"
+            >Source on GitHub ↗</a
+          >
+        </div>
         <div
           class="repos"
           data-category="social"

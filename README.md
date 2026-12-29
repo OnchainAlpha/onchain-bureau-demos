@@ -1,19 +1,39 @@
 # Onchain Bureau × Wirebrain demos
 
-**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Twitter automation planner](https://onchainalpha.github.io/twitter-automation-planner/) · [AI agents workflow builder](https://onchainalpha.github.io/ai-agents-workflow-builder/) · [Lead generation calculator](https://onchainalpha.github.io/lead-generation-calculator/) · [Cold email outreach](https://onchainalpha.github.io/cold-email-outreach/)
+**[Open the live demo gallery →](https://onchainalpha.github.io/onchain-bureau-demos/)** · [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) · [Copy trading simulator](https://onchainalpha.github.io/copy-trading-simulator/) · [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) · [DeFi lending simulator](https://onchainalpha.github.io/defi-lending-simulator/)
 
-Try 31 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
+Try 51 interactive JavaScript demos without signing up or downloading anything. Each one includes a working example, source code and tests. The examples never read an account, send a message or place an order.
 
 **Want the rest of the code?** Join [Web3 BD Hub](https://t.me/web3bdhub) by referral or email [info@onchainbureau.com](mailto:info@onchainbureau.com?subject=GitHub%20%2F%20Onchain%20Bureau%20demos) to request access. Tell us which demo you tried and what you want to build.
 
-| [Telegram outreach planner](https://onchainalpha.github.io/telegram-outreach-planner/) | [LinkedIn post preview](https://onchainalpha.github.io/linkedin-post-preview/) | [Order book depth](https://onchainalpha.github.io/order-book-depth/) |
+| [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) | [DeFi lending simulator](https://onchainalpha.github.io/defi-lending-simulator/) |
 | --- | --- | --- |
-| [![Telegram outreach planner](./telegram-outreach-planner/preview.png)](https://onchainalpha.github.io/telegram-outreach-planner/) | [![LinkedIn post preview](./linkedin-post-preview/preview.png)](https://onchainalpha.github.io/linkedin-post-preview/) | [![Order book depth comparison](./order-book-depth/preview.png)](https://onchainalpha.github.io/order-book-depth/) |
+| [![Crypto trading bot simulator](./crypto-trading-bot-simulator/preview.png)](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | [![Crypto wallet tracker](./crypto-wallet-tracker/preview.png)](https://onchainalpha.github.io/crypto-wallet-tracker/) | [![DeFi lending simulator](./defi-lending-simulator/preview.png)](https://onchainalpha.github.io/defi-lending-simulator/) |
 
 ## Interactive demos and source code
 
 | Live demo | What you can try | Code |
 | --- | --- | --- |
+| [Crypto trading bot simulator](https://onchainalpha.github.io/crypto-trading-bot-simulator/) | Replay a moving average strategy on synthetic prices and see how fees affect the result. | [GitHub](https://github.com/OnchainAlpha/crypto-trading-bot-simulator) |
+| [Copy trading simulator](https://onchainalpha.github.io/copy-trading-simulator/) | Follow a sample trader with a smaller budget and see how allocation limits change each copied order. | [GitHub](https://github.com/OnchainAlpha/copy-trading-simulator) |
+| [Crypto wallet tracker](https://onchainalpha.github.io/crypto-wallet-tracker/) | Trace sample transfers and filter the activity that changes a wallet’s balance. | [GitHub](https://github.com/OnchainAlpha/crypto-wallet-tracker) |
+| [DeFi lending simulator](https://onchainalpha.github.io/defi-lending-simulator/) | Change a collateral price or debt balance to see how a lending position’s health factor changes. | [GitHub](https://github.com/OnchainAlpha/defi-lending-simulator) |
+| [Grid trading bot simulator](https://onchainalpha.github.io/grid-trading-bot/) | Build an order grid and replay the fills as a sample price crosses each level. | [GitHub](https://github.com/OnchainAlpha/grid-trading-bot) |
+| [Whale alert simulator](https://onchainalpha.github.io/whale-alert-simulator/) | Set a transfer threshold and see which large transactions trigger an alert. | [GitHub](https://github.com/OnchainAlpha/whale-alert-simulator) |
+| [Impermanent loss calculator](https://onchainalpha.github.io/impermanent-loss-calculator/) | Compare a constant product pool with holding the same tokens as their relative price changes. | [GitHub](https://github.com/OnchainAlpha/impermanent-loss-calculator) |
+| [Ethereum gas fee calculator](https://onchainalpha.github.io/ethereum-gas-fee-calculator/) | Adjust the base fee, tip and fee cap to see how much an example transaction could cost. | [GitHub](https://github.com/OnchainAlpha/ethereum-gas-fee-calculator) |
+| [DCA trading bot simulator](https://onchainalpha.github.io/dca-trading-bot/) | Replay a recurring purchase plan and compare it with a single purchase using the same budget. | [GitHub](https://github.com/OnchainAlpha/dca-trading-bot) |
+| [Crypto portfolio tracker](https://onchainalpha.github.io/crypto-portfolio-tracker/) | Revalue a sample portfolio and see which holdings drive the change. | [GitHub](https://github.com/OnchainAlpha/crypto-portfolio-tracker) |
+| [Yield farming calculator](https://onchainalpha.github.io/yield-farming-calculator/) | Compare compounding schedules and see how harvest costs affect a sample farm. | [GitHub](https://github.com/OnchainAlpha/yield-farming-calculator) |
+| [NFT rarity calculator](https://onchainalpha.github.io/nft-rarity-calculator/) | Explore how trait frequency changes the ranking of items in a fictional NFT collection. | [GitHub](https://github.com/OnchainAlpha/nft-rarity-calculator) |
+| [Crypto arbitrage calculator](https://onchainalpha.github.io/crypto-arbitrage-calculator/) | Compare prices across two venues and see whether the spread covers simulated trading and transfer costs. | [GitHub](https://github.com/OnchainAlpha/crypto-arbitrage-calculator) |
+| [Blockchain explorer demo](https://onchainalpha.github.io/blockchain-explorer-demo/) | Look up a sample block or transaction and follow the links between records. | [GitHub](https://github.com/OnchainAlpha/blockchain-explorer-demo) |
+| [AMM swap simulator](https://onchainalpha.github.io/amm-swap-simulator/) | Quote a swap against fictional reserves and inspect the effect of pool depth and fees. | [GitHub](https://github.com/OnchainAlpha/amm-swap-simulator) |
+| [DAO voting simulator](https://onchainalpha.github.io/dao-voting-simulator/) | Reassign voting power and inspect how quorum and approval rules affect a proposal. | [GitHub](https://github.com/OnchainAlpha/dao-voting-simulator) |
+| [Token holder distribution](https://onchainalpha.github.io/token-holder-distribution/) | Explore holder concentration and compare the largest balances with the rest of the supply. | [GitHub](https://github.com/OnchainAlpha/token-holder-distribution) |
+| [Staking rewards calculator](https://onchainalpha.github.io/staking-rewards-calculator/) | Estimate sample staking rewards over time and inspect the effect of validator commission. | [GitHub](https://github.com/OnchainAlpha/staking-rewards-calculator) |
+| [Tokenomics calculator](https://onchainalpha.github.io/tokenomics-calculator/) | Divide a fixed token supply among groups and spot unallocated or excess shares. | [GitHub](https://github.com/OnchainAlpha/tokenomics-calculator) |
+| [Crypto price alerts](https://onchainalpha.github.io/crypto-price-alerts/) | Test threshold crossings and cooldowns against a price replay before choosing when to alert. | [GitHub](https://github.com/OnchainAlpha/crypto-price-alerts) |
 | [Twitter automation planner](https://onchainalpha.github.io/twitter-automation-planner/) | Plan a Twitter/X post queue and inspect which posts need review before their proposed time. | [GitHub](https://github.com/OnchainAlpha/twitter-automation-planner) |
 | [AI agents workflow builder](https://onchainalpha.github.io/ai-agents-workflow-builder/) | Route a fictional task through a team of agents, inspect the handoffs and test a budget cap. | [GitHub](https://github.com/OnchainAlpha/ai-agents-workflow-builder) |
 | [Lead generation calculator](https://onchainalpha.github.io/lead-generation-calculator/) | Work backward from a sales goal to see how many leads each funnel stage needs. | [GitHub](https://github.com/OnchainAlpha/lead-generation-calculator) |
@@ -48,7 +68,7 @@ Try 31 interactive JavaScript demos without signing up or downloading anything. 
 
 ## Run the examples offline
 
-[Download all 31 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
+[Download all 51 demos](https://github.com/OnchainAlpha/onchain-bureau-demos/archive/refs/heads/main.zip), extract the ZIP and open `index.html`. Run `node --test` from the extracted directory using Node.js 22. Each project keeps the calculation in `model.js`, separate from its display.
 
 ## Explore the live demos and tools
 

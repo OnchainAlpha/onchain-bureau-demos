@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare a fictional ask and bid across venues. Subtract buy fees, sell fees and one fixed transfer cost from the quoted gap."
+    />
+    <title>Crypto arbitrage calculator for exchange fees and transfer costs | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #ffbe8e;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article .setting {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article .math {
+        overflow-wrap: anywhere;
+      }
+      .sub {
+        font-size: 14px;
+      }
+      article .row + .row {
+        margin-top: 9px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      @media (max-width: 370px) {
+        article output {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Venue comparison / Demo</span>
+      </header>
+      <h1>A price gap. <em>What survives fees?</em></h1>
+      <p class="lead">
+        Compare the cost of buying on one fictional venue with the proceeds of selling on another.
+        Change the size and prices to see how flat and proportional costs add up.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="quantity">Tokens transferred</label
+        ><input id="quantity" type="range" min="1" max="200" value="50" /><output
+          for="quantity"
+          id="quantityOut"
+        ></output>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Quotes and costs</h2>
+          <div class="setting">
+            <label for="ask">Venue A ask ($)</label><output for="ask" id="askOut"></output>
+          </div>
+          <input id="ask" type="range" min="90" max="110" value="100" step="1" />
+          <div class="setting">
+            <label for="bid">Venue B bid ($)</label><output for="bid" id="bidOut"></output>
+          </div>
+          <input id="bid" type="range" min="90" max="110" value="101" step="1" />
+          <div class="setting">
+            <label for="fee">Fee on each side</label><output for="fee" id="feeOut"></output>
+          </div>
+          <input id="fee" type="range" min="0" max="100" value="20" step="5" />
+          <div class="setting">
+            <label for="transfer">Flat transfer cost</label
+            ><output for="transfer" id="transferOut"></output>
+          </div>
+          <input id="transfer" type="range" min="0" max="100" value="25" step="5" />
+        </article>
+        <article>
+          <h2>Net difference</h2>
+          <div class="number" id="net"></div>
+          <p id="gross"></p>
+          <div class="mini">
+            <div class="row"><span>Buy fee</span><strong id="buy"></strong></div>
+            <div class="bar"><b id="buyBar"></b></div>
+            <div class="row"><span>Sell fee</span><strong id="sell"></strong></div>
+            <div class="bar"><b id="sellBar"></b></div>
+            <div class="row"><span>Transfer</span><strong id="flat"></strong></div>
+            <div class="bar"><b id="flatBar"></b></div>
+          </div>
+          <p class="math" id="costs"></p>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Bars show each share of total costs. The two fictional quotes assume an immediate full fill
+        and an unchanged token quantity. Transfer delays, slippage, minimum sizes and taxes are
+        excluded. This is a calculation exercise only.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-arbitrage-calculator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/research/market-quality">Explore market quality ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      function render() {
+        const ask = number("ask"),
+          bid = number("bid"),
+          quantity = number("quantity"),
+          fee = number("fee"),
+          transfer = number("transfer");
+        const run = difference(ask, bid, quantity, fee, transfer);
+        show("askOut", usd(ask));
+        show("bidOut", usd(bid));
+        show("quantityOut", quantity);
+        show("feeOut", (fee / 100).toFixed(2) + "%");
+        show("transferOut", usd(transfer));
+        show("net", usd(run.net));
+        show("gross", usd(run.gross) + " before fees and transfer");
+        for (const [id, value] of [
+          ["buy", run.buyFee],
+          ["sell", run.sellFee],
+          ["flat", transfer],
+        ]) {
+          show(id, usd(value));
+          get(id + "Bar").style.width = (run.costs ? (100 * value) / run.costs : 0) + "%";
+        }
+        show("costs", usd(run.costs) + " total costs");
+        show(
+          "result",
+          "The gross gap is " +
+            usd(run.gross) +
+            ". After both venue fees and one transfer, the difference is " +
+            usd(run.net) +
+            ".",
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

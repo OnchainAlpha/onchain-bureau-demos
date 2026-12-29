@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Compare six equal weekly purchases with one upfront buy using the same budget. Switch fictional price paths, adjust fees and inspect units bought."
+    />
+    <title>DCA trading bot simulator for recurring and one-time purchases | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a7c7ff;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article .setting {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article .math {
+        overflow-wrap: anywhere;
+      }
+      .sub {
+        font-size: 14px;
+      }
+      article .row + .row {
+        margin-top: 9px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      @media (max-width: 370px) {
+        article output {
+          font-size: 16px;
+        }
+      }
+      .tape {
+        display: flex;
+        gap: 6px;
+        align-items: end;
+        height: 76px;
+        margin: 12px 0 6px;
+      }
+      .tape b {
+        flex: 1;
+        background: var(--accent);
+        border-radius: 4px 4px 0 0;
+      }
+      #oneBar {
+        background: var(--warm);
+      }
+      #once {
+        color: var(--warm);
+      }
+      .choice button {
+        padding: 7px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Recurring buys / Demo</span>
+      </header>
+      <h1>Six purchases <em>or one?</em></h1>
+      <p class="lead">
+        Spend the same budget in six weekly installments or all at once. Switch between two
+        fictional price paths to see how timing changes the number of tokens held.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <div class="choice" role="group" aria-label="Price path">
+          <button id="dip">Dip and rebound</button><button id="rise">Steady rise</button>
+        </div>
+        <span class="tag">6 weekly closes</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Equal starting budgets</h2>
+          <div class="setting">
+            <label for="budget">Total budget</label><output for="budget" id="budgetOut"></output>
+          </div>
+          <input id="budget" type="range" min="120" max="3000" value="600" step="60" />
+          <div class="setting">
+            <label for="fee">Fee per purchase</label><output for="fee" id="feeOut"></output>
+          </div>
+          <input id="fee" type="range" min="0" max="200" value="0" step="10" />
+          <p class="math" id="tranche"></p>
+          <div id="prices" class="tape" aria-hidden="true"></div>
+          <p class="sub" id="series"></p>
+        </article>
+        <article>
+          <h2>Value at week six</h2>
+          <div class="mini">
+            <span class="label">Recurring buys</span>
+            <div class="number" id="recurring"></div>
+            <p id="units"></p>
+            <div class="bar"><b id="recBar"></b></div>
+          </div>
+          <span class="label">Single purchase</span>
+          <div class="number" id="once"></div>
+          <p id="oneUnits"></p>
+          <div class="bar"><b id="oneBar"></b></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Dollar-cost averaging here buys fractional tokens at each close. The fee comes out of each
+        purchase budget. Both holdings use the same final price, with no sale or exit fees. This
+        fictional comparison makes no prediction about future returns.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20dca-trading-bot"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://labs.onchainbureau.com/">Explore Bureau Labs ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      let selected = "dip";
+      for (const id of ["dip", "rise"])
+        get(id).onclick = () => {
+          selected = id;
+          render();
+        };
+      function render() {
+        const budget = number("budget"),
+          fee = number("fee"),
+          prices = paths[selected];
+        const run = compare(prices, budget, fee);
+        for (const id of ["dip", "rise"]) get(id).setAttribute("aria-pressed", selected === id);
+        show("budgetOut", usd(budget));
+        show("feeOut", (fee / 100).toFixed(1) + "%");
+        show(
+          "tranche",
+          usd(budget / prices.length) + " per week · " + usd(run.fees) + " total fees per plan",
+        );
+        get("prices").replaceChildren();
+        for (const price of prices) {
+          const bar = document.createElement("b");
+          bar.style.height = (100 * price) / 130 + "%";
+          get("prices").append(bar);
+        }
+        show("series", prices.map((price) => "$" + price).join(" → "));
+        show("recurring", usd(run.recurring));
+        show("once", usd(run.upfront));
+        show("units", run.units.toFixed(4) + " tokens");
+        show("oneUnits", run.upfrontUnits.toFixed(4) + " tokens");
+        const max = Math.max(run.recurring, run.upfront);
+        get("recBar").style.width = (100 * run.recurring) / max + "%";
+        get("oneBar").style.width = (100 * run.upfront) / max + "%";
+        const difference = run.recurring - run.upfront;
+        show(
+          "result",
+          (difference > 0 ? "Recurring buys" : "The single purchase") +
+            " finish" +
+            (difference > 0 ? "" : "es") +
+            " " +
+            usd(Math.abs(difference)) +
+            " higher on this path. Each plan spends " +
+            usd(budget) +
+            " including fees.",
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

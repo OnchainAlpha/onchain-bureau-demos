@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Replay a moving average rule over 16 fictional closes. Compare signal days with later fills and inspect the effect of fees on a paper account."
+    />
+    <title>Crypto trading bot simulator with moving averages | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #75eddf;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article .setting {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article .math {
+        overflow-wrap: anywhere;
+      }
+      .sub {
+        font-size: 14px;
+      }
+      article .row + .row {
+        margin-top: 9px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      @media (max-width: 370px) {
+        article output {
+          font-size: 16px;
+        }
+      }
+      .tape {
+        display: flex;
+        gap: 4px;
+        align-items: end;
+        height: 108px;
+        margin: 12px 0 6px;
+      }
+      .tape b {
+        flex: 1;
+        background: #536c79;
+        border-radius: 4px 4px 0 0;
+      }
+      .tape .buy {
+        background: var(--accent);
+      }
+      .tape .sell {
+        background: var(--warm);
+      }
+      .buyKey {
+        color: var(--accent);
+      }
+      .sellKey {
+        color: var(--warm);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Bot replay / Demo</span>
+      </header>
+      <h1>Signal today. <em>Fill tomorrow.</em></h1>
+      <p class="lead">
+        Replay 16 fictional daily closes. The bot uses today’s moving average to decide what to do
+        at the next close. Change the lookback and inspect each fill.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+      <div class="controls">
+        <label for="day">Replay through day</label
+        ><input id="day" type="range" min="1" max="16" value="16" /><output
+          id="dayOut"
+          for="day"
+        ></output>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Moving average rule</h2>
+          <div class="setting">
+            <label for="windowSize">Lookback in days</label
+            ><output for="windowSize" id="windowSizeOut"></output>
+          </div>
+          <input id="windowSize" type="range" min="2" max="8" value="3" step="1" />
+          <div class="setting">
+            <label for="fee">Fee per fill</label><output for="fee" id="feeOut"></output>
+          </div>
+          <input id="fee" type="range" min="0" max="100" value="10" step="5" />
+          <p class="mini sub">
+            Above the average, buy 10 tokens if flat. Below it, sell the holding. A tie keeps the
+            position unchanged.
+          </p>
+        </article>
+        <article>
+          <h2>Account at the last close</h2>
+          <div class="number" id="value"></div>
+          <p id="holdings"></p>
+          <div id="bars" class="tape" aria-hidden="true"></div>
+          <div class="row sub">
+            <span>Closes from $90</span><span class="buyKey">Buy fill</span
+            ><span class="sellKey">Sell fill</span>
+          </div>
+          <details>
+            <summary>Inspect signals and fills</summary>
+            <div id="rows" class="mini"></div>
+          </details>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        This paper account starts with $2,000. Each fill pays a fee on trade value. One basis point
+        is 0.01%. The final value includes unsold tokens at the last close. Slippage and taxes are
+        excluded. Educational simulation only.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-trading-bot-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/labs/bot-lab">Explore Bot Lab ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      function addLine(id, name, value) {
+        const row = document.createElement("div");
+        row.className = "row sub";
+        const left = document.createElement("span");
+        left.textContent = name;
+        const right = document.createElement("strong");
+        right.textContent = value;
+        row.append(left, right);
+        get(id).append(row);
+      }
+      function render() {
+        const day = number("day"),
+          lookback = number("windowSize"),
+          fee = number("fee");
+        const run = replay(closes.slice(0, day), lookback, fee);
+        show("dayOut", day + " / 16");
+        show("windowSizeOut", lookback);
+        show("feeOut", fee + " bps");
+        show("value", usd(run.value));
+        show("holdings", usd(run.cash) + " cash · " + run.tokens + " tokens");
+        get("bars").replaceChildren();
+        get("rows").replaceChildren();
+        for (const row of run.rows) {
+          const bar = document.createElement("b");
+          bar.style.height = (row.price - 90) * 5 + "%";
+          bar.className = row.fill || "";
+          get("bars").append(bar);
+          addLine(
+            "rows",
+            "Day " + row.day + " · $" + row.price + " · avg " + (row.average?.toFixed(2) ?? "—"),
+            (row.fill || "—") + " / next " + (row.next || "—"),
+          );
+        }
+        const count = run.rows.filter((row) => row.fill).length;
+        show(
+          "result",
+          "Day " +
+            day +
+            " · " +
+            lookback +
+            "-day average · " +
+            count +
+            (count === 1 ? " fill" : " fills") +
+            " with " +
+            usd(run.fees) +
+            " in fees. " +
+            (run.rows.at(-1).next
+              ? "A " + run.rows.at(-1).next + " signal awaits the next close."
+              : "No pending order."),
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

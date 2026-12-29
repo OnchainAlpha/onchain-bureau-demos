@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Rank ten fictional addresses by token balance. Adjust the number of top holders and see how excluding a project reserve changes the denominator and the ranking."
+    />
+    <title>Token holder distribution calculator | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .choice {
+        gap: 4px;
+      }
+      button {
+        padding: 7px 14px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+      }
+      .warm {
+        color: var(--warm);
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 4px;
+      }
+      .track {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .track .bar {
+        flex: 1;
+      }
+      .track b {
+        display: block;
+      }
+      .track span:last-child {
+        font: 14px var(--mono);
+        text-align: right;
+      }
+      @media (max-width: 810px) {
+        .controls > * {
+          order: 0 !important;
+        }
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .choice button {
+          padding: 6px 10px;
+        }
+      }
+      #ring {
+        width: min(208px, 90%);
+        aspect-ratio: 1;
+        margin: 18px auto;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: conic-gradient(var(--accent) var(--share), #405460 0);
+      }
+      #ring > div {
+        width: 80%;
+        height: 80%;
+        background: var(--surface);
+        border-radius: 50%;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      #ring .number {
+        font-size: clamp(28px, 6vw, 42px);
+        margin: 0;
+      }
+      #held {
+        color: var(--accent);
+      }
+      #rest {
+        color: var(--subtle);
+      }
+      .track {
+        margin-top: 7px;
+        font-size: 14px;
+        gap: 8px;
+      }
+      .track span:first-child {
+        width: 85px;
+      }
+      .track span:last-child {
+        min-width: 5ch;
+      }
+      #ranking .bar {
+        height: 9px;
+      }
+      @media (max-width: 440px) {
+        #ring {
+          width: 176px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau</a
+        ><span class="tag">Ownership study / Demo</span>
+      </header>
+      <h1>How concentrated is <em>the supply?</em></h1>
+      <p class="lead">
+        Rank ten fictional addresses by token balance. Adjust the number of top holders and see how
+        excluding a project reserve changes the denominator and the ranking.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <label for="top">Top addresses</label
+        ><input id="top" type="range" min="1" max="10" value="3" /><output
+          id="count"
+          for="top"
+        ></output
+        ><label><input id="reserve" type="checkbox" />Exclude reserve</label>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Share of included tokens</h2>
+            <span class="tag" id="scope"></span>
+          </div>
+          <div id="ring">
+            <div>
+              <div class="number" id="share"></div>
+              <p id="group"></p>
+            </div>
+          </div>
+          <div class="row"><span id="held"></span><span id="rest"></span></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Balance ranking</h2>
+            <span class="tag">Tokens</span>
+          </div>
+          <div id="ranking"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This example counts fictional addresses. Several addresses can belong to one person, and one
+        address can represent many people. The chart cannot establish beneficial ownership. No
+        wallet data is accessed.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20token-holder-distribution"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/research/market-quality"
+        >Explore the market quality lab ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      function track(parent, label, value, width, color = "var(--accent)") {
+        const row = element("div", "", "track"),
+          bar = element("div", "", "bar"),
+          fill = element("b");
+        fill.style.width = width + "%";
+        fill.style.background = color;
+        bar.setAttribute("aria-hidden", "true");
+        bar.append(fill);
+        row.append(element("span", label), bar, element("span", value));
+        parent.append(row);
+      }
+      const fmt = (n) => n.toLocaleString("en-US");
+      function render() {
+        const state = concentration(
+          sampleHolders(),
+          Number(get("top").value),
+          get("reserve").checked,
+        );
+        get("top").max = state.ranked.length;
+        get("top").value = state.count;
+        get("count").value = state.count + " of " + state.ranked.length;
+        const percent = state.share.toFixed(1) + "%";
+        get("scope").textContent = fmt(state.total) + " included";
+        get("share").textContent = percent;
+        get("ring").style.setProperty("--share", percent);
+        get("group").textContent = "Top " + state.count;
+        get("held").textContent = fmt(state.held) + " in top " + state.count;
+        get("rest").textContent = fmt(state.remaining) + " elsewhere";
+        get("ranking").replaceChildren();
+        state.ranked.forEach((row, i) =>
+          track(
+            get("ranking"),
+            row.name,
+            fmt(row.tokens),
+            (100 * row.tokens) / state.ranked[0].tokens,
+            i < state.count ? "var(--accent)" : "#50646d",
+          ),
+        );
+        get("result").textContent =
+          "Top " +
+          state.count +
+          (state.count === 1 ? " address holds " : " addresses hold ") +
+          percent +
+          " of the " +
+          fmt(state.total) +
+          " included tokens.";
+      }
+      get("top").oninput = get("reserve").onchange = render;
+      render();
+    </script>
+  </body>
+</html>

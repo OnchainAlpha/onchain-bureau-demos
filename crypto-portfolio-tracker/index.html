@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Revalue a fictional $10,000 crypto portfolio. Change three token prices independently and compare each holding’s contribution to the total dollar change."
+    />
+    <title>Crypto portfolio tracker | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .choice {
+        gap: 4px;
+      }
+      button {
+        padding: 7px 14px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+      }
+      .warm {
+        color: var(--warm);
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 4px;
+      }
+      .track {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .track .bar {
+        flex: 1;
+      }
+      .track b {
+        display: block;
+      }
+      .track span:last-child {
+        font: 14px var(--mono);
+        text-align: right;
+      }
+      @media (max-width: 810px) {
+        .controls > * {
+          order: 0 !important;
+        }
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .choice button {
+          padding: 6px 10px;
+        }
+      }
+      .price {
+        margin-top: 16px;
+      }
+      .price .row {
+        gap: 4px;
+      }
+      .price input {
+        display: block;
+        width: 100%;
+        margin-top: 3px;
+      }
+      .price label {
+        font-weight: 600;
+      }
+      .price output {
+        order: 0;
+      }
+      .price p,
+      .axis {
+        font-size: 14px;
+      }
+      #chart {
+        margin: 20px 0 0;
+      }
+      .axis {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 22px;
+      }
+      .track {
+        margin: 19px 0;
+      }
+      .track span:first-child {
+        width: 3.5em;
+      }
+      .track span:last-child {
+        min-width: 7ch;
+      }
+      .bar {
+        position: relative;
+        overflow: visible;
+      }
+      .bar::before {
+        position: absolute;
+        content: "";
+        left: 50%;
+        border-left: 1px solid white;
+        top: -5px;
+        bottom: -5px;
+      }
+      .bar b {
+        position: absolute;
+      }
+      @media (max-width: 420px) {
+        .track {
+          gap: 6px;
+        }
+        .track span:last-child {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau</a
+        ><span class="tag">Portfolio study / Demo</span>
+      </header>
+      <h1>What moved your <em>portfolio?</em></h1>
+      <p class="lead">
+        Revalue a fictional $10,000 crypto portfolio. Change three token prices independently and
+        compare each holding’s contribution to the total dollar change.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div class="choice" role="group" aria-label="Price scenarios">
+          <button id="mix">Mixed moves</button><button id="dip">Pullback</button
+          ><button id="flat">Flat</button>
+        </div>
+        <span class="tag">Fixed quantities</span>
+      </div>
+      <div class="grid">
+        <article>
+          <h2>Price changes</h2>
+          <div id="sliders"></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Portfolio value</h2>
+            <span class="tag">USD</span>
+          </div>
+          <div class="number" id="value"></div>
+          <p id="change"></p>
+          <div id="chart"></div>
+          <p class="axis"><span>← Decrease</span><span>Increase →</span></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        These fictional holdings keep the same quantities throughout. The example omits fees,
+        deposits and withdrawals. It reads no wallets or market feeds and offers no investment
+        advice.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-portfolio-tracker"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/research/market-quality"
+        >Explore the market quality lab ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      function track(parent, label, value, width, color = "var(--accent)") {
+        const row = element("div", "", "track"),
+          bar = element("div", "", "bar"),
+          fill = element("b");
+        fill.style.width = width + "%";
+        fill.style.background = color;
+        bar.setAttribute("aria-hidden", "true");
+        bar.append(fill);
+        row.append(element("span", label), bar, element("span", value));
+        parent.append(row);
+      }
+      const scenarios = { mix: [12, -10, 5], dip: [-8, -20, -15], flat: [0, 0, 0] };
+      const dollars = (cents) => "$" + (cents / 100).toLocaleString("en-US");
+      const signed = (n) => (n > 0 ? "+" : n < 0 ? "−" : "");
+      const price = (cents) => "$" + (cents / 100).toFixed(2);
+      const inputs = revalue(scenarios.mix).rows.map((row, i) => {
+        const block = element("div", "", "price"),
+          heading = element("div", "", "row");
+        const input = element("input"),
+          label = element("label", row.name),
+          output = element("output"),
+          info = element("p");
+        input.id = "price" + i;
+        input.type = "range";
+        input.min = -50;
+        input.max = 50;
+        input.value = row.move;
+        label.htmlFor = input.id;
+        output.id = "pct" + i;
+        output.setAttribute("for", input.id);
+        info.id = "info" + i;
+        heading.append(label, output);
+        block.append(heading, info, input);
+        get("sliders").append(block);
+        input.oninput = render;
+        return input;
+      });
+      function render() {
+        const moves = inputs.map((node) => Number(node.value));
+        const report = revalue(moves);
+        for (const [id, preset] of Object.entries(scenarios))
+          get(id).setAttribute("aria-pressed", String(preset.every((v, i) => moves[i] === v)));
+        get("chart").replaceChildren();
+        report.rows.forEach((row, i) => {
+          get("pct" + i).value = (row.move > 0 ? "+" : "") + row.move + "%";
+          get("info" + i).textContent =
+            row.units + " units · " + price(row.startPrice) + " → " + price(row.endPrice);
+          const width = (50 * Math.abs(row.change)) / 250000;
+          track(
+            get("chart"),
+            row.name,
+            signed(row.change) + dollars(Math.abs(row.change)),
+            width,
+            row.change < 0 ? "var(--warm)" : "var(--accent)",
+          );
+          get("chart").lastElementChild.querySelector("b").style.left =
+            (row.change < 0 ? 50 - width : 50) + "%";
+        });
+        get("value").textContent = dollars(report.total);
+        get("change").textContent =
+          signed(report.change) +
+          dollars(Math.abs(report.change)) +
+          " · " +
+          signed(report.percent) +
+          Math.abs(report.percent).toFixed(1) +
+          "% from the start";
+        const largest = Math.max(...report.rows.map((r) => Math.abs(r.change)));
+        const names = report.rows.filter((r) => Math.abs(r.change) === largest).map((r) => r.name);
+        get("result").textContent = largest
+          ? "Largest dollar impact from " +
+            names.join(" and ") +
+            " at " +
+            dollars(largest) +
+            (names.length > 1 ? " each." : ".")
+          : "No change. All three prices are at their starting values.";
+      }
+      for (const [id, moves] of Object.entries(scenarios))
+        get(id).onclick = () => {
+          inputs.forEach((node, i) => (node.value = moves[i]));
+          render();
+        };
+      render();
+    </script>
+  </body>
+</html>

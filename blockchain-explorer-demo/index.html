@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Search three fictional blocks by height or transaction ID. Open a transfer, trace its sender and recipient, then follow the block links to see what happened next."
+    />
+    <title>Blockchain explorer demo | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .choice {
+        gap: 4px;
+      }
+      button {
+        padding: 7px 14px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+      }
+      .warm {
+        color: var(--warm);
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 4px;
+      }
+      .track {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .track .bar {
+        flex: 1;
+      }
+      .track b {
+        display: block;
+      }
+      .track span:last-child {
+        font: 14px var(--mono);
+        text-align: right;
+      }
+      @media (max-width: 810px) {
+        .controls > * {
+          order: 0 !important;
+        }
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .choice button {
+          padding: 6px 10px;
+        }
+      }
+      .controls input {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        flex: 1;
+        background: var(--surface);
+        color: inherit;
+        height: auto;
+        min-width: 100px;
+        padding: 10px;
+        font: inherit;
+        cursor: text;
+      }
+      .find {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      .find:hover {
+        background: #aafbee;
+        color: var(--bg);
+      }
+      .chain,
+      #blocks,
+      #route {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .chain {
+        margin: 0 0 18px;
+      }
+      #blocks {
+        flex: 1;
+        gap: 0;
+      }
+      #blocks button {
+        flex: 1;
+        border: 1px solid var(--line);
+      }
+      #blocks i,
+      #route i {
+        width: 7%;
+        border-top: 1px dashed var(--subtle);
+      }
+      #list button {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        margin-top: 15px;
+        flex-wrap: wrap;
+        gap: 5px;
+        border: 1px solid var(--line);
+        padding: 11px;
+      }
+      #route {
+        margin: 22px 0;
+        justify-content: space-between;
+      }
+      #route span {
+        border-radius: 10px;
+        background: var(--bg);
+        padding: 10px;
+      }
+      #route i {
+        flex: 1;
+      }
+      #parent {
+        color: var(--accent);
+        padding: 4px 0;
+        text-decoration: underline;
+      }
+      @media (max-width: 480px) {
+        .chain {
+          gap: 4px;
+        }
+        .chain button {
+          padding: 9px 5px;
+        }
+        #blocks i {
+          width: 4%;
+        }
+        .controls input {
+          flex-basis: 100%;
+        }
+        #route {
+          gap: 4px;
+        }
+        #route span {
+          padding: 9px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau</a
+        ><span class="tag">Block explorer / Demo</span>
+      </header>
+      <h1>Follow a transfer <em>through a block.</em></h1>
+      <p class="lead">
+        Search three fictional blocks by height or transaction ID. Open a transfer, trace its sender
+        and recipient, then follow the block links to see what happened next.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <form id="lookup" class="controls" autocomplete="off">
+        <label for="query">Block or transaction</label
+        ><input id="query" type="text" maxlength="24" placeholder="4101 or TX-04" /><button
+          type="submit"
+          class="find"
+        >
+          Find record</button
+        ><button type="button" id="sample">Try TX-06</button>
+      </form>
+      <nav class="chain" aria-label="Block history">
+        <button id="prev" aria-label="Previous block">←</button>
+        <div id="blocks"></div>
+        <button id="next" aria-label="Next block">→</button>
+      </nav>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2 id="heading"></h2>
+            <span class="tag" id="stamp"></span>
+          </div>
+          <p id="volume"></p>
+          <div id="list"></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Transaction</h2>
+            <span class="tag" id="txid"></span>
+          </div>
+          <div class="number" id="value"></div>
+          <div id="route"></div>
+          <button id="parent"></button>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This educational ledger uses invented IDs, names and times. It performs local lookups only.
+        It cannot verify a real transfer or connect to a network.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20blockchain-explorer-demo"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/research/market-replay">Explore market replay ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      const blocks = sampleChain();
+      let index = 1;
+      const buttons = blocks.map(({ height }, i) => {
+        const btn = element("button", String(height));
+        btn.onclick = () => openRecord(height);
+        if (i) get("blocks").append(element("i"));
+        get("blocks").append(btn);
+        return btn;
+      });
+      function openRecord(query) {
+        const record = locateRecord(query);
+        if (!record) {
+          get("result").textContent =
+            "No match. Choose block 4100–4102 or TX-01 through TX-06. The previous record is still shown.";
+          return;
+        }
+        const { block, selected, total } = record;
+        index = blocks.findIndex((b) => b.height === block.height);
+        get("query").value = String(query).trim().toUpperCase();
+        buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(index === i)));
+        get("prev").disabled = index === 0;
+        get("next").disabled = index === blocks.length - 1;
+        get("heading").textContent = "Block " + block.height;
+        get("stamp").textContent = block.time + " UTC";
+        get("volume").textContent =
+          block.transfers.length + " transfers · " + total + " tokens moved";
+        get("list").replaceChildren();
+        for (const tx of block.transfers) {
+          const btn = element("button");
+          btn.append(element("span", tx.id), element("span", tx.from + " → " + tx.to));
+          btn.setAttribute("aria-pressed", String(tx.id === selected.id));
+          btn.onclick = () => openRecord(tx.id);
+          get("list").append(btn);
+        }
+        get("txid").textContent = selected.id;
+        get("value").textContent = selected.amount + " tokens";
+        get("route").replaceChildren(
+          element("span", selected.from),
+          element("i"),
+          element("b", "→"),
+          element("span", selected.to),
+        );
+        get("parent").textContent = "View block " + block.height;
+        get("parent").onclick = () => openRecord(block.height);
+        get("result").textContent =
+          "Block " +
+          block.height +
+          " contains " +
+          selected.id +
+          ". " +
+          selected.from +
+          " transferred " +
+          selected.amount +
+          " tokens to " +
+          selected.to +
+          ".";
+      }
+      get("prev").onclick = () => openRecord(blocks[index - 1].height);
+      get("next").onclick = () => openRecord(blocks[index + 1].height);
+      get("sample").onclick = () => openRecord("TX-06");
+      get("lookup").onsubmit = (event) => {
+        event.preventDefault();
+        openRecord(get("query").value);
+      };
+      openRecord(4101);
+    </script>
+  </body>
+</html>

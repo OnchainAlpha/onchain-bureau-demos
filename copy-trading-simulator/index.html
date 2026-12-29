@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="See how a follower budget, copy ratio and per-trade cap limit a sequence of five fictional purchases. Compare requested and allocated amounts."
+    />
+    <title>Copy trading simulator with a follower budget and trade caps | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      body {
+        --accent: #a7c7ff;
+      }
+      .grid {
+        margin-top: 22px;
+      }
+      article .setting {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+      }
+      article input[type="range"] {
+        width: 100%;
+      }
+      article output {
+        order: 0;
+      }
+      article .row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .bar {
+        margin: 6px 0 15px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+        overflow-wrap: anywhere;
+      }
+      .mini {
+        margin-top: 16px;
+      }
+      article .math {
+        overflow-wrap: anywhere;
+      }
+      .sub {
+        font-size: 14px;
+      }
+      article .row + .row {
+        margin-top: 9px;
+      }
+      details {
+        margin-top: 16px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--accent);
+      }
+      @media (max-width: 370px) {
+        article output {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Copy sizing / Demo</span>
+      </header>
+      <h1>Same trades. <em>Smaller budget.</em></h1>
+      <p class="lead">
+        Scale five fictional purchases to a follower’s budget. See when the per-trade cap limits a
+        purchase and when the remaining cash runs out.
+      </p>
+      <noscript>Turn on JavaScript to try the example.</noscript>
+
+      <div class="grid">
+        <article>
+          <h2>Follower rules</h2>
+          <div class="setting">
+            <label for="budget">Cash budget</label><output for="budget" id="budgetOut"></output>
+          </div>
+          <input id="budget" type="range" min="100" max="2000" value="600" step="50" />
+          <div class="setting">
+            <label for="ratio">Copy ratio</label><output for="ratio" id="ratioOut"></output>
+          </div>
+          <input id="ratio" type="range" min="1" max="50" value="10" step="1" />
+          <div class="setting">
+            <label for="cap">Maximum per buy</label><output for="cap" id="capOut"></output>
+          </div>
+          <input id="cap" type="range" min="20" max="500" value="180" step="10" />
+          <p class="math" id="remaining"></p>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Follower allocations</h2>
+            <span class="tag" id="spent"></span>
+          </div>
+          <p class="sub mini">Filled bars show the share of each scaled request.</p>
+          <div id="rows" class="mini"></div>
+        </article>
+      </div>
+      <p id="result" class="result" role="status"></p>
+      <p class="note">
+        Each purchase uses cash once, in the order shown. There are no sales, fees or price changes
+        in this sizing exercise. The example uses fictional amounts and never copies a live account.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20copy-trading-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://fablex.onchainbureau.com/">Explore a simulated exchange ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+
+      const number = (id) => Number(get(id).value);
+      const show = (id, value) => {
+        get(id).textContent = value;
+      };
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      function render() {
+        const budget = number("budget"),
+          ratio = number("ratio"),
+          cap = number("cap");
+        show("budgetOut", usd(budget));
+        show("ratioOut", ratio + "%");
+        show("capOut", usd(cap));
+        const run = allocate(purchases, budget, ratio, cap);
+        show("remaining", usd(run.remaining) + " unallocated");
+        show("spent", usd(run.spent) + " used");
+        get("rows").replaceChildren();
+        for (const order of run.rows) {
+          const row = document.createElement("div");
+          row.className = "row sub";
+          const left = document.createElement("span");
+          left.textContent =
+            usd(order.leader) +
+            (order.cashLimited ? " · cash limit" : order.capLimited ? " · capped" : " · full");
+          const right = document.createElement("strong");
+          right.textContent = usd(order.allocated) + " / " + usd(order.requested);
+          row.append(left, right);
+          const track = document.createElement("div");
+          track.className = "bar";
+          const fill = document.createElement("b");
+          fill.style.width = (100 * order.allocated) / order.requested + "%";
+          if (order.cashLimited) fill.style.background = "var(--warm)";
+          track.append(fill);
+          get("rows").append(row, track);
+        }
+        const limited = run.rows.filter((r) => r.allocated < r.requested).length;
+        show(
+          "result",
+          "At " +
+            ratio +
+            "% with a " +
+            usd(cap) +
+            " cap, " +
+            limited +
+            " of 5 requests were reduced or skipped. The follower used " +
+            usd(run.spent) +
+            " of " +
+            usd(budget) +
+            ".",
+        );
+      }
+      for (const input of document.querySelectorAll("input")) input.oninput = render;
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Simulate a constant-product token swap. Separate the input fee from the price impact of moving along a reserve curve, then compare the quoted and average prices."
+    />
+    <title>AMM Swap Simulator and Price Impact Calculator | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .grid {
+        margin-top: 24px;
+      }
+      .row {
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .slider {
+        margin: 18px 0;
+      }
+      .slider:last-child {
+        margin-bottom: 0;
+      }
+      button {
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+      }
+      input[type="range"] {
+        display: block;
+        width: 100%;
+        margin-top: 7px;
+        min-width: 0;
+      }
+      article {
+        overflow-wrap: anywhere;
+      }
+      output {
+        font-size: 16px;
+      }
+      .number {
+        color: var(--accent);
+        margin: 9px 0 0;
+        font-size: clamp(34px, 4vw, 47px);
+      }
+      #caption {
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+      .strip {
+        margin-top: 14px;
+      }
+      .strip .row {
+        font-size: 14px;
+        color: var(--subtle);
+      }
+      .bar {
+        height: 9px;
+        margin-top: 6px;
+      }
+      .strip.warm b {
+        background: var(--warm);
+      }
+      .strip.warm strong {
+        color: var(--warm);
+      }
+      #detail {
+        padding-top: 14px;
+        margin-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      @media (max-width: 480px) {
+        .slider .row {
+          font-size: 14px;
+        }
+        .row {
+          gap: 6px;
+        }
+        .slider output {
+          order: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau
+        </a>
+        <span class="tag">Token swaps / Demo</span>
+      </header>
+      <h1>What moves <em>the swap price?</em></h1>
+      <p class="lead">
+        Spend fictional dollars in a constant-product pool. Compare the tokens available at the
+        initial price with the actual quote after fees and the reserve curve.
+      </p>
+      <noscript>Turn on JavaScript to try this simulation.</noscript>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Pool and swap</h2>
+            <button id="reset">Reset</button>
+          </div>
+
+          <div class="slider">
+            <div class="row">
+              <label for="amount">Dollars in</label><output id="amountValue" for="amount"></output>
+            </div>
+            <input id="amount" type="range" min="100" max="20000" step="100" value="1000" />
+          </div>
+
+          <div class="slider">
+            <div class="row">
+              <label for="reserve">Pool dollar reserve</label
+              ><output id="reserveValue" for="reserve"></output>
+            </div>
+            <input id="reserve" type="range" min="10000" max="200000" step="5000" value="100000" />
+          </div>
+
+          <div class="slider">
+            <div class="row">
+              <label for="fee">Fee in basis points</label><output id="feeValue" for="fee"></output>
+            </div>
+            <input id="fee" type="range" min="0" max="100" step="5" value="30" />
+          </div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Tokens received</h2>
+            <span class="tag">$10 initial price</span>
+          </div>
+          <div class="number" id="headline"></div>
+          <p id="caption"></p>
+          <div id="chart"></div>
+          <p id="detail"></p>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        One constant-product pool starts at $10 per token. Each change resets the reserves. The
+        simulation omits rounding to onchain units, transaction costs, routing and market movement.
+        This fictional example is for education only and gives no financial advice.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20amm-swap-simulator"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/hooks">Explore pool design ↗</a>
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      const put = (id, value) => {
+        get(id).textContent = value;
+      };
+      const num = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      const usd = (n) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+      const pct = (n) => (100 * n).toFixed(2) + "%";
+      function bars(items, format) {
+        const scale = Math.max(...items.map(([, value]) => Math.abs(value))) || 1;
+        const chart = get("chart");
+        chart.replaceChildren();
+        for (const [label, value, warm] of items) {
+          const strip = document.createElement("div");
+          strip.className = warm ? "strip warm" : "strip";
+          const row = document.createElement("div");
+          row.className = "row";
+          const name = document.createElement("span");
+          name.textContent = label;
+          const figure = document.createElement("strong");
+          figure.textContent = format(value);
+          row.append(name, figure);
+          const bar = document.createElement("div");
+          bar.className = "bar";
+          bar.setAttribute("aria-hidden", "true");
+          const fill = document.createElement("b");
+          fill.style.width = (100 * Math.abs(value)) / scale + "%";
+          bar.append(fill);
+          strip.append(row, bar);
+          chart.append(strip);
+        }
+      }
+      function render() {
+        const amount = Number(get("amount").value);
+        get("amountValue").value = usd(amount);
+        const reserve = Number(get("reserve").value);
+        get("reserveValue").value = usd(reserve);
+        const fee = Number(get("fee").value);
+        get("feeValue").value = fee + " bps";
+        const swap = quoteSwap(amount, reserve, fee);
+        put("headline", swap.output.toFixed(4));
+        put("caption", usd(swap.average) + " per token including the fee");
+        bars(
+          [
+            ["At the initial price", swap.spotTokens],
+            ["After the fee only", swap.afterFee],
+            ["Final quote", swap.output, true],
+          ],
+          (n) => n.toFixed(4),
+        );
+        put(
+          "detail",
+          "Pool starts with " +
+            num(reserve / 10) +
+            " tokens. The input fee is " +
+            usd(swap.feePaid) +
+            ".",
+        );
+        put(
+          "result",
+          usd(amount) +
+            " in, " +
+            num(swap.output) +
+            " tokens out. Curve impact " +
+            pct(swap.impact) +
+            " with a " +
+            fee +
+            " bps fee and " +
+            usd(reserve) +
+            " in dollar reserves.",
+        );
+      }
+      const sliders = document.querySelectorAll("input[type=range]");
+      for (const slider of sliders) slider.oninput = render;
+      get("reset").onclick = () => {
+        for (const slider of sliders) slider.value = slider.defaultValue;
+        render();
+      };
+      render();
+    </script>
+  </body>
+</html>

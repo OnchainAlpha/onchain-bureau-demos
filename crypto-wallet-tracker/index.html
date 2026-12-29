@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Replay six transfers from a fictional wallet. Move the cutoff to see its running balance, then filter the ledger to trace incoming or outgoing tokens."
+    />
+    <title>Crypto wallet tracker | Onchain Bureau</title>
+    <link rel="stylesheet" href="../demo.css" />
+    <script src="model.js"></script>
+    <style>
+      .row,
+      .controls,
+      .choice {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .choice {
+        gap: 4px;
+      }
+      button {
+        padding: 7px 14px;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      .number {
+        color: var(--accent);
+        margin: 8px 0;
+      }
+      .warm {
+        color: var(--warm);
+      }
+      article,
+      .result {
+        overflow-wrap: anywhere;
+      }
+      article h2 {
+        margin-bottom: 4px;
+      }
+      .track {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .track .bar {
+        flex: 1;
+      }
+      .track b {
+        display: block;
+      }
+      .track span:last-child {
+        font: 14px var(--mono);
+        text-align: right;
+      }
+      @media (max-width: 810px) {
+        .controls > * {
+          order: 0 !important;
+        }
+        .controls input[type="range"] {
+          flex-basis: 100%;
+        }
+        .choice button {
+          padding: 6px 10px;
+        }
+      }
+      #bars {
+        height: 150px;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+        align-items: end;
+      }
+      #bars div {
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: center;
+        gap: 4px;
+        height: 100%;
+        font: 13px var(--mono);
+        color: var(--subtle);
+      }
+      #bars b {
+        background: var(--accent);
+        border-radius: 3px;
+        width: 75%;
+        min-height: 2px;
+      }
+      #bars div:first-child b {
+        background: var(--line);
+      }
+      .entry {
+        display: grid;
+        grid-template-columns: 52px 1fr auto;
+        gap: 8px;
+        align-items: center;
+        border-top: 1px solid var(--line);
+        padding: 9px 0;
+      }
+      .entry strong {
+        font: 16px var(--mono);
+        color: var(--accent);
+      }
+      .entry strong.warm {
+        color: var(--warm);
+      }
+      #rows {
+        margin-top: 9px;
+      }
+      @media (max-width: 440px) {
+        #bars div {
+          font-size: 11px;
+        }
+        .entry {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a class="brand" href="https://onchainbureau.com/">
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 16 16"
+            width="32"
+            height="32"
+          >
+            <rect width="16" height="16" fill="#07090B" />
+            <path
+              fill="#F3F2ED"
+              d="M8,2L10.25,2C11.955,2 13,3.045 13,4.75L13,6.25L11.75,7.5L14,9L14,11.25C14,12.955 12.955,14 11.25,14L8,14ZM4.75,2L6,2L6,14L4.75,14C3.045,14 2,12.955 2,11.25L2,4.75C2,3.045 3.045,2 4.75,2Z"
+            />
+          </svg>
+          Onchain Bureau</a
+        ><span class="tag">Wallet activity / Demo</span>
+      </header>
+      <h1>Where did the <em>tokens</em> go?</h1>
+      <p class="lead">
+        Replay six transfers from a fictional wallet. Move the cutoff to see its running balance,
+        then filter the ledger to trace incoming or outgoing tokens.
+      </p>
+      <noscript>Turn on JavaScript to try this example.</noscript>
+      <div class="controls">
+        <div role="group" aria-label="Transfer filter" class="choice">
+          <button id="all">All</button><button id="received">Received</button
+          ><button id="sent">Sent</button>
+        </div>
+        <label for="cutoff">Replay through</label
+        ><input id="cutoff" type="range" min="0" max="6" value="6" /><output
+          id="until"
+          for="cutoff"
+        ></output>
+      </div>
+      <div class="grid">
+        <article>
+          <div class="row">
+            <h2>Studio wallet</h2>
+            <span class="tag">Opening · 500</span>
+          </div>
+          <div id="balance" class="number"></div>
+          <p id="flow"></p>
+          <div id="bars" aria-label="Balance after each transfer"></div>
+        </article>
+        <article>
+          <div class="row">
+            <h2>Transfer ledger</h2>
+            <span class="tag">Tokens</span>
+          </div>
+          <div id="rows"></div>
+        </article>
+      </div>
+      <p class="result" id="result" role="status"></p>
+      <p class="note">
+        This fictional ledger uses one token and omits fees. Filters change the rows shown, never
+        the wallet balance. No wallet connects and no funds move.
+      </p>
+    </main>
+    <footer>
+      <p>
+        Want the rest of the code?
+        <a href="mailto:info@onchainbureau.com?subject=GitHub%20%2F%20crypto-wallet-tracker"
+          >Email Onchain Bureau</a
+        >
+        or ask about joining <a href="https://t.me/web3bdhub">Web3 BD Hub</a> by referral.
+      </p>
+      <a href="https://onchainbureau.com/research/market-quality"
+        >Explore the market quality lab ↗</a
+      >
+    </footer>
+    <script>
+      const get = (id) => document.getElementById(id);
+      function element(tag, text = "", className = "") {
+        const node = document.createElement(tag);
+        node.textContent = text;
+        node.className = className;
+        return node;
+      }
+      let filter = "all";
+      const directions = { all: "", received: "incoming ", sent: "outgoing " };
+      function render() {
+        const cutoff = Number(get("cutoff").value);
+        const state = walletHistory(cutoff, filter);
+        const signed = (n) => (n > 0 ? "+" + n : String(n));
+        for (const id of Object.keys(directions))
+          get(id).setAttribute("aria-pressed", String(id === filter));
+        get("until").value = cutoff + " of 6";
+        get("balance").textContent = state.balance + " tokens";
+        get("flow").textContent = state.received + " received · " + state.sent + " sent";
+        get("bars").replaceChildren();
+        state.balances.forEach((value, i) => {
+          const column = element("div"),
+            bar = element("b");
+          bar.style.height = (value / 750) * 70 + "%";
+          column.append(element("span", value), bar, element("span", i ? "#" + i : "Start"));
+          get("bars").append(column);
+        });
+        get("rows").replaceChildren();
+        for (const row of state.rows) {
+          const entry = element("div", "", "entry");
+          entry.append(
+            element("span", row.time, "label"),
+            element("span", row.label),
+            element("strong", signed(row.amount), row.amount < 0 ? "warm" : ""),
+          );
+          get("rows").append(entry);
+        }
+        const n = state.rows.length;
+        if (!n) get("rows").append(element("p", "No matching transfers at this point."));
+        get("result").textContent =
+          n +
+          " " +
+          directions[filter] +
+          (n === 1 ? "transfer" : "transfers") +
+          " shown · " +
+          signed(state.visibleTotal) +
+          " tokens. Wallet balance remains " +
+          state.balance +
+          ".";
+      }
+      for (const id of Object.keys(directions))
+        get(id).onclick = () => {
+          filter = id;
+          render();
+        };
+      get("cutoff").oninput = render;
+      render();
+    </script>
+  </body>
+</html>
